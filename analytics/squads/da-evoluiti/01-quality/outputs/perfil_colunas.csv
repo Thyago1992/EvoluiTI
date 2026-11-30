@@ -1,0 +1,70 @@
+arquivo,coluna,tipo,nulos,unicos,zeros,min,max,media,valores_frequentes
+gastrocore_filiais_pe.csv,id_filial,inteiro,0,5,0,1,5,3.0,1 (1); 2 (1); 3 (1); 4 (1); 5 (1)
+gastrocore_filiais_pe.csv,codigo_unidade,texto,0,5,,,,,FIL-REC-01 (1); FIL-SUA-02 (1); FIL-CAR-03 (1); FIL-PET-04 (1); FIL-VIT-05 (1)
+gastrocore_filiais_pe.csv,nome_unidade,texto,0,5,,,,,Cozinha Central Recife Antigo (1); Cozinha Satélite Complexo Suape (1); Unidade Polo Caruaru (1); Unidade Vale Petrolina (1); Refeitório Industrial Vitória (1)
+gastrocore_filiais_pe.csv,regiao,texto,0,5,,,,,Metropolitana do Recife (1); Litoral Sul (1); Agreste Central (1); Sertão do São Francisco (1); Zona da Mata (1)
+gastrocore_filiais_pe.csv,cidade,texto,0,5,,,,,Recife (1); Ipojuca (1); Caruaru (1); Petrolina (1); Vitória de Santo Antão (1)
+gastrocore_filiais_pe.csv,uf,texto,0,1,,,,,PE (5)
+gastrocore_filiais_pe.csv,tipo_operacao,texto,0,5,,,,,Cozinha Central (Produção & Distribuição) (1); Cozinha Satélite (Termofinalização) (1); Produção Local Mista (1); Produção Local Hospitalar/Corporativa (1); Refeitório Satélite (Regeneração) (1)
+gastrocore_filiais_pe.csv,capacidade_refeicoes_dia,inteiro,0,5,0,1400,4500,2800.0,4500 (1); 3200 (1); 2800 (1); 2100 (1); 1400 (1)
+gastrocore_filiais_pe.csv,meta_cmv_percentual,decimal,0,5,0,32.5,35.0,33.6,32.5 (1); 34.0 (1); 33.0 (1); 35.0 (1); 33.5 (1)
+gastrocore_filiais_pe.csv,responsavel_tecnica,texto,0,5,,,,,Dra. Mariana Albuquerque (CRN-6 4521) (1); Dra. Camila Cavalcanti (CRN-6 7812) (1); Dr. Rodrigo Bezerra (CRN-6 9340) (1); Dra. Larissa Vasconcelos (CRN-6 6129) (1); Dra. Juliana Mendes (CRN-6 8841) (1)
+gastrocore_filiais_pe.csv,status_operacional,texto,0,1,,,,,Ativa (5)
+gastrocore_desperdicio_rdc216.csv,id_registro,inteiro,0,30,0,1,30,15.5,
+gastrocore_desperdicio_rdc216.csv,data_registro,data (texto AAAA-MM-DD),0,4,,2026-03-01,2026-03-04,,2026-03-01 (13); 2026-03-02 (9); 2026-03-03 (4); 2026-03-04 (4)
+gastrocore_desperdicio_rdc216.csv,id_filial,inteiro,0,4,0,1,4,2.03,1 (12); 2 (9); 3 (5); 4 (4)
+gastrocore_desperdicio_rdc216.csv,nome_filial,texto,0,4,,,,,Cozinha Central Recife Antigo (12); Cozinha Satelite Complexo Suape (9); Unidade Polo Caruaru (5); Unidade Vale Petrolina (4)
+gastrocore_desperdicio_rdc216.csv,turno,texto,0,3,,,,,Almoco (26); Jantar (3); Ceia (1)
+gastrocore_desperdicio_rdc216.csv,tipo_descarte,texto,0,3,,,,,Sobra Limpa (Nao Distribuida) (15); Resto Ingesta (Descarte Prato) (13); Perda em Pre-Preparo (Aparas) (2)
+gastrocore_desperdicio_rdc216.csv,peso_kg,decimal,0,30,0,8.5,58.4,28.32,
+gastrocore_desperdicio_rdc216.csv,custo_estimado_reais,decimal,0,18,13,0.0,434.0,133.5,
+gastrocore_desperdicio_rdc216.csv,refeicoes_produzidas_pax,inteiro,0,16,0,320,1920,1263.33,
+gastrocore_desperdicio_rdc216.csv,resto_ingesta_por_pax_gramas,decimal,0,13,17,0.0,56.88,15.11,
+gastrocore_desperdicio_rdc216.csv,temp_afericao_celsius,decimal,0,18,13,0.0,69.2,33.47,
+gastrocore_desperdicio_rdc216.csv,status_sanitario,texto,0,4,,,,,Conforme RDC 216 (13); Descarte Obrigatorio (13); Apara Organica (2); Risco Termico (<60C) (2)
+gastrocore_desperdicio_rdc216.csv,motivo_declarado,texto,0,29,,,,,Indice controlado dentro do padrao (2); Producao excedente de arroz com castanhas (1); Descarte natural de bandejas dos comensais (1); Cascas de legumes e aparas de peito de frango (1); Queda de temperatura no transporte Hot Box rota Litoral (1); Porcionamento excessivo reportado no self-service (1); Sobra de guarnicao legumes ao vapor (1); Dentro do indice aceitavel (<35g) (1); … +21
+gastrocore_consumo_cmv.csv,id_consumo,inteiro,0,20,0,1,20,10.5,
+gastrocore_consumo_cmv.csv,data_competencia,data (texto AAAA-MM-DD),0,4,,2026-03-01,2026-03-04,,2026-03-01 (12); 2026-03-02 (3); 2026-03-04 (3); 2026-03-03 (2)
+gastrocore_consumo_cmv.csv,id_filial,inteiro,0,4,0,1,4,1.8,1 (11); 2 (4); 3 (3); 4 (2)
+gastrocore_consumo_cmv.csv,nome_filial,texto,0,4,,,,,Cozinha Central Recife Antigo (11); Cozinha Satelite Complexo Suape (4); Unidade Polo Caruaru (3); Unidade Vale Petrolina (2)
+gastrocore_consumo_cmv.csv,categoria_insumo,texto,0,8,,,,,Hortifruti (6); Proteina Bovina (5); Proteina Ave (2); Graos e Cereais (2); Proteina Suina (2); Proteina Caprina/Bovina (1); Proteina Peixe (1); Laticinios (1)
+gastrocore_consumo_cmv.csv,nome_insumo,texto,0,17,,,,,Acem Bovina em Cubos (2); Lombo Suino Fatiado (2); Carne Moida Patinho (2); Peito de Frango Sem Osso (1); Arroz Parboilizado Tipo 1 (1); Feijao Carioca Selecionado (1); Batata Inglesa Lisa (1); Tomate Longa Vida (1); … +9
+gastrocore_consumo_cmv.csv,qtd_prevista_kg,decimal,0,18,0,70.0,420.0,204.0,
+gastrocore_consumo_cmv.csv,qtd_real_kg,decimal,0,20,0,72.0,432.0,220.0,
+gastrocore_consumo_cmv.csv,custo_unitario_kg,decimal,0,17,0,4.8,44.0,22.22,
+gastrocore_consumo_cmv.csv,cmv_orcado_reais,decimal,0,20,0,455.0,15840.0,5101.27,
+gastrocore_consumo_cmv.csv,cmv_realizado_reais,decimal,0,20,0,468.0,17512.0,5478.17,
+gastrocore_consumo_cmv.csv,desvio_cmv_reais,decimal,0,20,0,13.0,1672.0,376.89,
+gastrocore_consumo_cmv.csv,desvio_cmv_percentual,decimal,0,17,0,1.67,20.0,8.14,
+gastrocore_consumo_cmv.csv,classificacao_abc,texto,0,3,,,,,Curva A (12); Curva B (5); Curva C (3)
+gastrocore_consumo_cmv.csv,fator_correcao_teorico,decimal,0,11,0,1.0,1.35,1.16,
+gastrocore_consumo_cmv.csv,fator_correcao_real,decimal,0,16,0,1.02,1.62,1.26,
+gastrocore_consumo_cmv.csv,motivo_desvio,texto,0,20,,,,,Lote com teor de gordura e aponeurose superior a ficha (1); Variacao dentro da margem de tolerancia operacional (1); Rendimento estavel no cozimento a vapor (1); Tempo de remolho adequado (1); Tubérculos de calibre irregular geraram perda no descasque (1); Maturacao avancada com necessidade de descarte parcial (1); Perda termica e rediluição em caldeira satelite (1); Descongelamento com perda de exsudato (1); … +12
+gastrocore_processamento_proteinas.csv,data_processamento,data (texto AAAA-MM-DD),0,11,,2026-11-02,2026-11-14,,
+gastrocore_processamento_proteinas.csv,unidade_codigo,texto,0,3,,,,,IND-01 (9); HOSP-02 (5); ESC-03 (4)
+gastrocore_processamento_proteinas.csv,turno,texto,0,3,,,,,almoco (15); ceia (2); jantar (1)
+gastrocore_processamento_proteinas.csv,tipo_proteina,texto,0,6,,,,,BOVINA (7); AVES (5); SUINA (2); EMBUTIDOS (2); PESCADOS (1); MIUDOS (1)
+gastrocore_processamento_proteinas.csv,nome_proteina,texto,0,16,,,,,File de Frango Congelado (3); Acem Bovino Congelado (1); Coxa com Sobrecoxa (1); Carne Moida Congelada (1); Coxao Mole Resfriado (1); Bisteca Suina Congelada (1); File de Peixe Congelado (1); Costela Bovina Serrada (1); … +8
+gastrocore_processamento_proteinas.csv,peso_bruto_kg,decimal,0,16,0,15.0,60.0,33.0,
+gastrocore_processamento_proteinas.csv,peso_pos_descong_kg,decimal,0,18,0,15.0,56.0,30.93,
+gastrocore_processamento_proteinas.csv,apara_kg,decimal,0,16,0,0.4,8.5,3.33,
+gastrocore_processamento_proteinas.csv,rejeito_kg,decimal,0,16,0,0.2,11.5,2.27,
+gastrocore_processamento_proteinas.csv,peso_limpo_kg,decimal,0,18,0,13.5,38.0,25.32,
+gastrocore_processamento_proteinas.csv,perda_total_kg,decimal,0,18,0,0.8,23.0,7.68,
+gastrocore_processamento_proteinas.csv,perda_pct,decimal,0,17,0,4.0,38.33,21.26,
+gastrocore_processamento_proteinas.csv,fator_correcao_real,decimal,0,15,0,1.04,1.62,1.29,
+gastrocore_processamento_proteinas.csv,limite_perda_pct,decimal,0,13,0,5.0,35.0,21.44,
+gastrocore_processamento_proteinas.csv,status_perda,texto,0,3,,,,,DENTRO_DA_META (10); ACIMA_DO_LIMITE (7); CRITICO_DESCONGELAMENTO (1)
+gastrocore_requisicoes_compras.csv,tipo_movimento,texto,0,3,,,,,requisicao_estoque (8); solicitacao_compra (7); transferencia_unidade (3)
+gastrocore_requisicoes_compras.csv,data_solicitacao,data (texto AAAA-MM-DD),0,11,,2026-11-02,2026-11-13,,
+gastrocore_requisicoes_compras.csv,unidade_codigo,texto,0,3,,,,,IND-01 (9); HOSP-02 (5); ESC-03 (4)
+gastrocore_requisicoes_compras.csv,turno,texto,0,3,,,,,almoco (9); geral (7); ceia (2)
+gastrocore_requisicoes_compras.csv,categoria_item,texto,0,2,,,,,SECOS (11); PROTEINAS (7)
+gastrocore_requisicoes_compras.csv,nome_item,texto,0,15,,,,,Acucar Cristal 1kg (2); File de Frango Congelado (2); Arroz Parboilizado 1kg (2); Colorau (1); Feijao Carioca (1); Extrato de Tomate 1kg (1); Carne Moida Congelada (1); Acem Bovino Congelado (1); … +7
+gastrocore_requisicoes_compras.csv,unidade_medida,texto,0,4,,,,,KG (14); UNI (2); UND (1); GL (1)
+gastrocore_requisicoes_compras.csv,saldo_estoque,decimal,0,18,0,4.0,190.0,46.92,
+gastrocore_requisicoes_compras.csv,qtd_solicitada,decimal,0,17,0,1.2,200.0,65.34,
+gastrocore_requisicoes_compras.csv,qtd_entregue,decimal,0,12,7,0.0,70.0,17.12,
+gastrocore_requisicoes_compras.csv,qtd_pendente,decimal,0,12,7,0.0,200.0,48.22,
+gastrocore_requisicoes_compras.csv,valor_unit_estimado,decimal,0,15,0,4.45,89.0,20.21,
+gastrocore_requisicoes_compras.csv,valor_total_estimado,decimal,0,18,0,17.76,3948.0,993.75,

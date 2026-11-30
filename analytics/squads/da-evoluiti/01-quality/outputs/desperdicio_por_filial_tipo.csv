@@ -1,0 +1,10 @@
+filial,tipo,registros,peso_kg,custo_reais,g_por_pax_medio
+FIL-CAR-03,resto_ingesta,2,55.5,0.0,29.2
+FIL-CAR-03,sobra_limpa,3,29.0,406.0,10.08
+FIL-PET-04,resto_ingesta,2,48.1,0.0,28.96
+FIL-PET-04,sobra_limpa,2,27.9,390.6,16.82
+FIL-REC-01,pre_preparo,2,73.9,406.45,19.59
+FIL-REC-01,resto_ingesta,5,250.3,0.0,30.65
+FIL-REC-01,sobra_limpa,5,87.8,1220.0,10.58
+FIL-SUA-02,resto_ingesta,4,164.0,0.0,45.91
+FIL-SUA-02,sobra_limpa,5,113.0,1582.0,21.74

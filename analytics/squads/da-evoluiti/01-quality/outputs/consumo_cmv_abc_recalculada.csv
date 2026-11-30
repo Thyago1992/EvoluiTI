@@ -1,0 +1,18 @@
+nome_insumo,valor,abc_informada,acum_pct,abc_recalculada,diverge
+Acem Bovina em Cubos,21165.75,Curva A,19.3,Curva A,False
+Carne Moida Patinho,17748.0,Curva A,35.5,Curva A,False
+Alcatra Fatiada p/ Bife,17512.0,Curva A,51.5,Curva A,False
+Lombo Suino Fatiado,12768.0,Curva A,63.2,Curva A,False
+Peito de Frango Sem Osso,8553.6,Curva A,71.0,Curva A,False
+Carne de Sol de Primeira,8232.0,Curva A,78.5,Curva A,False
+File de Tilapia Fresco,7296.0,Curva A,85.1,Curva A,False
+Coxa e Sobrecoxa Desossada,4867.5,Curva A,89.6,Curva B,True
+Queijo Coalho em Cubos,3751.5,Curva A,93.0,Curva B,True
+Batata Inglesa Lisa,1760.8,Curva B,94.6,Curva B,False
+Arroz Parboilizado Tipo 1,1147.0,Curva B,95.7,Curva B,False
+Mandioca Manteiga Macaxeira,1009.2,Curva B,96.6,Curva C,True
+Cenoura Tipo Extra,972.8,Curva B,97.5,Curva C,True
+Tomate Longa Vida,854.4,Curva C,98.2,Curva C,False
+Feijao Carioca Selecionado,823.2,Curva B,99.0,Curva C,True
+Abobora Jacarezinho,633.6,Curva C,99.6,Curva C,False
+Manga Tommy em Cubos (Salada),468.0,Curva C,100.0,Curva C,False

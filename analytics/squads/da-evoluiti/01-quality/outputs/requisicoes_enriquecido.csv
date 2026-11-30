@@ -1,0 +1,19 @@
+tipo_movimento,data_solicitacao,unidade_codigo,turno,categoria_item,nome_item,unidade_medida,saldo_estoque,qtd_solicitada,qtd_entregue,qtd_pendente,valor_unit_estimado,valor_total_estimado,valor_entregue,valor_pendente,pct_atendido,pendente_com_saldo,entregue_maior_que_saldo
+requisicao_estoque,2026-11-02,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,85.0,60.0,60.0,0.0,4.45,267.0,267.0,0.0,100.0,False,False
+requisicao_estoque,2026-11-02,IND-01,almoco,SECOS,Colorau,KG,4.5,1.2,1.2,0.0,14.8,17.76,17.76,0.0,100.0,False,False
+requisicao_estoque,2026-11-02,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,110.0,40.0,40.0,0.0,18.9,756.0,756.0,0.0,100.0,False,False
+requisicao_estoque,2026-11-03,HOSP-02,almoco,SECOS,Arroz Parboilizado 1kg,KG,190.0,80.0,70.0,10.0,6.1,488.0,427.0,61.0,87.5,True,False
+requisicao_estoque,2026-11-03,HOSP-02,almoco,SECOS,Feijao Carioca,KG,140.0,45.0,45.0,0.0,7.6,342.0,342.0,0.0,100.0,False,False
+transferencia_unidade,2026-11-04,ESC-03,almoco,SECOS,Extrato de Tomate 1kg,UNI,12.0,20.0,15.0,5.0,11.9,238.0,178.5,59.5,75.0,False,True
+transferencia_unidade,2026-11-04,IND-01,ceia,PROTEINAS,Carne Moida Congelada,KG,65.0,30.0,30.0,0.0,21.5,645.0,645.0,0.0,100.0,False,False
+solicitacao_compra,2026-11-05,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,22.0,120.0,0.0,120.0,32.9,3948.0,0.0,3948.0,0.0,False,False
+solicitacao_compra,2026-11-05,HOSP-02,geral,PROTEINAS,Coxa com Sobrecoxa,KG,18.0,90.0,0.0,90.0,13.4,1206.0,0.0,1206.0,0.0,False,False
+solicitacao_compra,2026-11-06,ESC-03,geral,SECOS,Arroz Parboilizado 1kg,KG,40.0,200.0,0.0,200.0,6.1,1220.0,0.0,1220.0,0.0,False,False
+solicitacao_compra,2026-11-06,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,25.0,180.0,0.0,180.0,4.45,801.0,0.0,801.0,0.0,False,False
+solicitacao_compra,2026-11-07,HOSP-02,geral,PROTEINAS,Bife do Vazio Congelado,KG,10.0,60.0,0.0,60.0,35.4,2124.0,0.0,2124.0,0.0,False,False
+requisicao_estoque,2026-11-09,IND-01,almoco,SECOS,Farinha de Mandioca,KG,55.0,25.0,25.0,0.0,6.8,170.0,170.0,0.0,100.0,False,False
+requisicao_estoque,2026-11-09,ESC-03,almoco,SECOS,Caldo de Galinha 1kg,UND,9.0,3.0,2.0,1.0,18.5,55.5,37.0,18.5,66.7,True,False
+solicitacao_compra,2026-11-10,IND-01,geral,PROTEINAS,Charque Dianteira,KG,8.0,50.0,0.0,50.0,40.9,2045.0,0.0,2045.0,0.0,False,False
+transferencia_unidade,2026-11-11,HOSP-02,almoco,SECOS,Azeite Composto,GL,4.0,6.0,4.0,2.0,89.0,534.0,356.0,178.0,66.7,False,False
+solicitacao_compra,2026-11-12,ESC-03,geral,PROTEINAS,File de Frango Congelado,KG,15.0,150.0,0.0,150.0,18.9,2835.0,0.0,2835.0,0.0,False,False
+requisicao_estoque,2026-11-13,IND-01,ceia,SECOS,Cafe Tradicional 250g,UNI,32.0,16.0,16.0,0.0,12.2,195.2,195.2,0.0,100.0,False,False

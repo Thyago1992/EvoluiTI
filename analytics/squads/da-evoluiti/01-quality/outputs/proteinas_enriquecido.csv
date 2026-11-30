@@ -1,0 +1,19 @@
+data_processamento,unidade_codigo,turno,tipo_proteina,nome_proteina,peso_bruto_kg,peso_pos_descong_kg,apara_kg,rejeito_kg,peso_limpo_kg,perda_total_kg,perda_pct,fator_correcao_real,limite_perda_pct,status_perda,degelo_kg,degelo_pct,apara_pct,rejeito_pct,pontos_acima_limite,conservacao
+2026-11-02,IND-01,almoco,AVES,File de Frango Congelado,40.0,36.8,3.2,1.6,32.0,8.0,20.0,1.25,25.0,DENTRO_DA_META,3.2,8.0,8.0,4.0,-5.0,congelado
+2026-11-02,IND-01,almoco,BOVINA,Acem Bovino Congelado,50.0,46.5,8.5,4.0,34.0,16.0,32.0,1.47,30.0,ACIMA_DO_LIMITE,3.5,7.0,17.0,8.0,2.0,congelado
+2026-11-03,HOSP-02,almoco,AVES,Coxa com Sobrecoxa,35.0,32.5,2.8,3.1,26.6,8.4,24.0,1.32,26.0,DENTRO_DA_META,2.5,7.14,8.0,8.86,-2.0,não informado no nome
+2026-11-03,ESC-03,almoco,BOVINA,Carne Moida Congelada,30.0,27.9,0.4,0.5,27.0,3.0,10.0,1.11,15.0,DENTRO_DA_META,2.1,7.0,1.33,1.67,-5.0,congelado
+2026-11-04,IND-01,almoco,BOVINA,Coxao Mole Resfriado,45.0,45.0,5.2,1.8,38.0,7.0,15.56,1.18,18.0,DENTRO_DA_META,0.0,0.0,11.56,4.0,-2.44,resfriado
+2026-11-04,IND-01,jantar,SUINA,Bisteca Suina Congelada,28.0,25.8,2.9,2.1,20.8,7.2,25.71,1.35,25.0,ACIMA_DO_LIMITE,2.2,7.86,10.36,7.5,0.71,congelado
+2026-11-05,HOSP-02,almoco,PESCADOS,File de Peixe Congelado,24.0,19.2,0.6,0.4,18.2,5.8,24.17,1.32,22.0,ACIMA_DO_LIMITE,4.8,20.0,2.5,1.67,2.17,congelado
+2026-11-05,ESC-03,almoco,AVES,File de Frango Congelado,40.0,34.0,4.8,3.2,26.0,14.0,35.0,1.54,25.0,CRITICO_DESCONGELAMENTO,6.0,15.0,12.0,8.0,10.0,congelado
+2026-11-06,IND-01,almoco,BOVINA,Costela Bovina Serrada,60.0,56.0,7.5,11.5,37.0,23.0,38.33,1.62,35.0,ACIMA_DO_LIMITE,4.0,6.67,12.5,19.17,3.33,não informado no nome
+2026-11-06,HOSP-02,ceia,AVES,Asinha de Frango Congelada,18.0,16.9,0.5,0.7,15.7,2.3,12.78,1.15,15.0,DENTRO_DA_META,1.1,6.11,2.78,3.89,-2.22,congelado
+2026-11-09,IND-01,almoco,BOVINA,Bife do Vazio Congelado,42.0,39.2,5.8,1.9,31.5,10.5,25.0,1.33,24.0,ACIMA_DO_LIMITE,2.8,6.67,13.81,4.52,1.0,congelado
+2026-11-09,ESC-03,almoco,EMBUTIDOS,Calabresa Defumada,20.0,20.0,0.6,0.2,19.2,0.8,4.0,1.04,5.0,DENTRO_DA_META,0.0,0.0,3.0,1.0,-1.0,não informado no nome
+2026-11-10,HOSP-02,almoco,BOVINA,Alcatra Bovina Resfriada,32.0,32.0,3.8,1.0,27.2,4.8,15.0,1.18,16.0,DENTRO_DA_META,0.0,0.0,11.88,3.12,-1.0,resfriado
+2026-11-10,IND-01,ceia,MIUDOS,Figado Bovino Resfriado,22.0,22.0,3.1,1.5,17.4,4.6,20.91,1.26,20.0,ACIMA_DO_LIMITE,0.0,0.0,14.09,6.82,0.91,resfriado
+2026-11-11,ESC-03,almoco,AVES,File de Frango Congelado,38.0,35.3,2.5,1.2,31.6,6.4,16.84,1.2,25.0,DENTRO_DA_META,2.7,7.11,6.58,3.16,-8.16,congelado
+2026-11-12,IND-01,almoco,BOVINA,Charque Dianteira,25.0,25.0,3.9,1.6,19.5,5.5,22.0,1.28,22.0,DENTRO_DA_META,0.0,0.0,15.6,6.4,0.0,não informado no nome
+2026-11-13,HOSP-02,almoco,SUINA,Costela Suina Congelada,30.0,27.6,2.8,4.2,20.6,9.4,31.33,1.46,28.0,ACIMA_DO_LIMITE,2.4,8.0,9.33,14.0,3.33,congelado
+2026-11-14,IND-01,almoco,EMBUTIDOS,Bacon Defumado em Manta,15.0,15.0,1.1,0.4,13.5,1.5,10.0,1.11,10.0,DENTRO_DA_META,0.0,0.0,7.33,2.67,0.0,não informado no nome
