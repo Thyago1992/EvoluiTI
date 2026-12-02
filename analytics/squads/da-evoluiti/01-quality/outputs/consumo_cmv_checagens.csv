@@ -1,0 +1,7 @@
+,linhas_ok,linhas
+orcado = prevista x custo,20,20
+realizado = real x custo,20,20
+desvio = realizado - orcado,20,20
+desvio % = desvio/orcado*100,20,20
+FC real ~ FC teo x real/prevista,20,20
+FC teorico >= 1 e FC real >= 1,20,20

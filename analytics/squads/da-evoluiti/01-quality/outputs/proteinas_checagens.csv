@@ -1,0 +1,9 @@
+,linhas_ok,linhas
+PL = pos_descong - apara - rejeito,18,18
+perda_total = PB - PL,18,18
+perda_pct = perda/PB*100,18,18
+FC = PB/PL (2 casas),18,18
+PB >= PL,18,18
+FC >= 1,18,18
+pos_descong <= PB,18,18
+status coerente (perda <= limite -> DENTRO),18,18

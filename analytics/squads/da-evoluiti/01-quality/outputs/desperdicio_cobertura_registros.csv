@@ -1,0 +1,17 @@
+data_registro,filial,turno,pre_preparo,resto_ingesta,sobra_limpa
+2026-03-01,FIL-CAR-03,Almoco,0,1,1
+2026-03-01,FIL-PET-04,Almoco,0,1,1
+2026-03-01,FIL-REC-01,Almoco,1,1,1
+2026-03-01,FIL-REC-01,Jantar,0,1,1
+2026-03-01,FIL-SUA-02,Almoco,0,1,1
+2026-03-01,FIL-SUA-02,Ceia,0,1,0
+2026-03-01,FIL-SUA-02,Jantar,0,0,1
+2026-03-02,FIL-CAR-03,Almoco,0,1,1
+2026-03-02,FIL-PET-04,Almoco,0,1,1
+2026-03-02,FIL-REC-01,Almoco,1,1,1
+2026-03-02,FIL-SUA-02,Almoco,0,1,1
+2026-03-03,FIL-REC-01,Almoco,0,1,1
+2026-03-03,FIL-SUA-02,Almoco,0,1,1
+2026-03-04,FIL-CAR-03,Almoco,0,0,1
+2026-03-04,FIL-REC-01,Almoco,0,1,1
+2026-03-04,FIL-SUA-02,Almoco,0,0,1

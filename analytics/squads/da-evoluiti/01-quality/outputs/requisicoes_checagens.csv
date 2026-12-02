@@ -1,0 +1,4 @@
+,linhas_ok,linhas
+pendente = solicitada - entregue,18,18
+total = solicitada x unitario,18,18
+entregue <= solicitada,18,18
