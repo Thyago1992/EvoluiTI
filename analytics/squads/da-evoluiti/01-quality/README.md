@@ -23,6 +23,7 @@
 | `outputs/desperdicio_cobertura_registros.csv`, `outputs/requisicoes_x_proteinas.csv`, `outputs/consumo_cmv_abc_recalculada.csv`, `outputs/dominios_entre_arquivos.csv` | Tabelas de apoio dos achados |
 | `figs/` | Os 4 gráficos deste relatório |
 | `perguntas_rt.md` | Perguntas de negócio para a nutricionista RT |
+| `perguntas_rt_grupo.md` | Versão curta das mesmas perguntas, para enviar no grupo |
 
 Como rodar, a partir da raiz do repositório:
 

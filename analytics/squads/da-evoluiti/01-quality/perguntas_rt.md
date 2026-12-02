@@ -1,6 +1,6 @@
 # Perguntas de negócio para a nutricionista RT
 
-Saem da análise exploratória da Sprint 1 ([README](README.md)). Cada pergunta diz o que vimos nos dados e por que a resposta muda a análise. As marcadas com ★ travam a Sprint 2 e são as primeiras a levar.
+Saem da análise exploratória da Sprint 1 ([README](README.md)). Cada pergunta diz o que vimos nos dados e por que a resposta muda a análise. As marcadas com ★ travam a Sprint 2 e são as primeiras a levar. Há uma versão curta, para enviar no grupo, em [`perguntas_rt_grupo.md`](perguntas_rt_grupo.md).
 
 ## Antes de tudo
 
