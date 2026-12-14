@@ -1,0 +1,8 @@
+tipologia_cozinha,turno,linhas,nao_conformes,pct_nao_conforme
+Central,almoco,4,0,0.0
+Central,jantar,1,1,100.0
+Hospitalar/corporativa,almoco,2,0,0.0
+Producao local mista,almoco,3,1,33.3
+Satelite,almoco,4,3,75.0
+Satelite,jantar,1,0,0.0
+Satelite,ceia,1,1,100.0

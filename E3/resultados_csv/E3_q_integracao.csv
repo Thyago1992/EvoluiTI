@@ -1,0 +1,18 @@
+n,teste,resultado,esperado,status
+1,linhas desperdicio,30,30,ok
+2,linhas cmv,20,20,ok
+3,linhas filiais,5,5,ok
+4,linhas proteinas,18,18,ok
+5,linhas requisicoes,18,18,ok
+6,id_registro duplicado (desperdicio),0,0,ok
+7,id_consumo duplicado (cmv),0,0,ok
+8,id_filial duplicado (filiais),0,0,ok
+9,desperdicio sem filial no cadastro,0,0,ok
+10,cmv sem filial no cadastro,0,0,ok
+11,nome_filial diferente do cadastro (desperdicio),9,0,atencao
+12,nome_filial diferente do cadastro (cmv),4,0,atencao
+13,grao com mais de um pax,0,0,ok
+14,dia x filial com balanca e sem CMV,3,0,atencao
+15,dia x filial com CMV e sem balanca,0,0,ok
+16,filiais sem nenhum fato,1,0,atencao
+17,codigos IND/HOSP/ESC presentes em filiais,0,0,ok
