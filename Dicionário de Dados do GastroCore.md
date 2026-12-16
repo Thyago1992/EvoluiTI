@@ -2,7 +2,7 @@
 
 *Versão 0.4.0 · explicado em linguagem simples*
 
-Responsável: Thyago (thyago.antonio) · 01/12/2026 · Projeto Integrador APONTI / CESIC Tecnologias
+Responsável: Thyago (thyago.antonio) · 01/12/2026, revisado em 16/12/2026 com a base de 6 meses e o gastrocore_schema.json 2.2.0 · Projeto Integrador APONTI / CESIC Tecnologias
 
 ### Sumário
 
@@ -33,9 +33,10 @@ Se você nunca trabalhou com banco de dados, comece pela seção 3: ela explica 
 - Quase tudo gira em torno de uma tabela: **kitchen_units** (as unidades, ou cozinhas). Nove tabelas estão ligadas a ela com proteção do sistema.
 - Outras **7 ligações** (15 campos) existem só por combinação: o sistema não confere se o código apontado existe. Isso permite registros 'órfãos' (que apontam para algo que não existe).
 - O documento de especificação (o arquivo JSON) **bate com o banco** em nomes de tabelas, identificadores, ligações e listas de valores aceitos. Ele só deixa de mencionar 23 campos secundários.
-- As diferenças sérias estão em **dois arquivos de exemplo (CSV)**: carnes do açougue e pedidos ao estoque. Eles não seguem a estrutura que o próprio JSON descreve.
+- Os **8 arquivos de dados (CSV)** da base de 6 meses (18/06 a 14/12/2026) seguem exatamente as colunas que o JSON 2.2.0 descreve. A correspondência entre as filiais (FIL-*) e as unidades do sistema (IND-01, HOSP-02, ESC-03) agora está no próprio cadastro de filiais.
+- Os CSVs **não são cópias das tabelas** do banco: têm outros nomes de colunas e trazem informações que o banco não tem (refeições servidas, faturamento por turno). A ligação entre cada CSV e a tabela mais próxima está na seção 6.
 - **14 campos de data ou hora** estão gravados como texto, o que exige conversão antes de qualquer cálculo com datas.
-- Os dados de exemplo trazem **7 senhas escritas de forma legível**. A tabela de usuários não deve ir para relatórios.
+- Os dados de exemplo trazem **7 senhas escritas de forma legível**, apesar de o cabeçalho do schema.sql dizer que o seed foi sanitizado. A tabela de usuários não deve ir para relatórios.
 
 | O que foi verificado | Resultado |
 | --- | --- |
@@ -47,8 +48,9 @@ Se você nunca trabalhou com banco de dados, comece pela seção 3: ela explica 
 | Campos do banco que o JSON não menciona | 23, em 9 tabelas |
 | Datas e horas gravadas como texto | 14 campos, em 10 tabelas |
 | Senhas legíveis nos dados de exemplo | 7, no campo password_hash da tabela app_users |
+| Colunas dos 8 CSVs × JSON 2.2.0 | 8 de 8 idênticas, na mesma ordem |
 
-> Fontes conferidas: schema.sql versão 0.4.0 (a 'planta' do banco), gastrocore_schema.json versão 2.1.0 (documento de especificação) e o Dicionário de Dados v0.4.0 da CESIC (PDF), todos do Portal APONTI.
+> Fontes conferidas: schema.sql versão 0.4.0 (a 'planta' do banco, sem mudança na atualização), gastrocore_schema.json versão 2.2.0 (documento de especificação, atualizado em 16/12/2026), os 8 CSVs de 6 meses, as respostas da CESIC às dúvidas da turma e o Dicionário de Dados v0.4.0 (PDF), todos do Portal APONTI.
 
 ## 3. Palavras que você vai encontrar
 
@@ -71,7 +73,7 @@ Se você nunca trabalhou com banco de dados, comece pela seção 3: ela explica 
 | Dados agrupados (JSON) | Um formato que guarda várias informações dentro de um único campo, como uma lista de lotes com número, validade e quantidade. |
 | schema.sql | O arquivo que cria o banco de dados. É a 'planta' oficial das tabelas. |
 | gastrocore_schema.json | O documento de especificação da CESIC que descreve as tabelas e os arquivos de exemplo. |
-| CSV | Arquivo de planilha simples, em texto. A CESIC forneceu 5 CSVs com dados de exemplo. |
+| CSV | Arquivo de planilha simples, em texto. A CESIC forneceu 8 CSVs com 6 meses de dados de exemplo (18/06 a 14/12/2026). |
 | Camadas Silver e Gold | Etapas do tratamento de dados: na Silver os dados são limpos e conferidos; na Gold ficam prontos para análise e relatórios. |
 | Permissão de acesso (RLS) | Regra que define quem pode ler ou alterar cada tabela. Nos dados de exemplo, qualquer pessoa pode ler e alterar as 15 tabelas. |
 
@@ -296,7 +298,7 @@ Colunas das tabelas de campos:
 
 **O que guarda:** Cada vez que comida descartada é pesada na balança. Separa três tipos: sobra limpa (comida pronta que não foi servida), resto-ingesto (o que volta nos pratos) e pré-preparo (cascas e aparas). Também calcula quanto isso custou.
 
-**Exemplo:** Almoço de 01/03 em Recife: 52,1 kg de resto nos pratos para 1.850 refeições = 28 g por pessoa, dentro da meta de 35 g. (Dado real do CSV de desperdício.)
+**Exemplo:** Almoço de 18/06 em Recife: 55,8 kg de resto nos pratos para 1.801 refeições servidas = 31 g por pessoa, dentro da meta de 35 g. (Dado real do CSV de desperdício.)
 
 **Ligações:** unit_id → kitchen_units, sem proteção, embora o campo seja obrigatório.
 
@@ -308,7 +310,7 @@ Colunas das tabelas de campos:
 | `period` | Turno da pesagem (almoço, jantar, ceia). Texto livre. | Texto | sim | — | sim |
 | `operation_type` | Tipo de operação da unidade no momento da pesagem. Texto livre. | Texto | sim | — | sim |
 | `unit_name` | Nome da unidade, copiado no registro (repete o que já está na tabela de unidades). | Texto | sim | — | sim |
-| `category` | Tipo de descarte. Resto por pessoa = peso do resto-ingesto ÷ número de refeições (meta: até 35 g). Esta tabela não tem o número de refeições: ele vem do cardápio planejado. Valores aceitos: pre_preparo, sobra_limpa, resto_ingesto. | Texto | sim | — | sim |
+| `category` | Tipo de descarte. Resto por pessoa = peso do resto-ingesto ÷ número de refeições SERVIDAS (meta: até 35 g, regra da CESIC). Esta tabela não tem o número de refeições: nos CSVs ele vem em refeicoes_servidas_pax e no cardápio (pax_servido). Valores aceitos: pre_preparo, sobra_limpa, resto_ingesto. | Texto | sim | — | sim |
 | `item_or_recipe_name` | Nome da preparação ou do insumo descartado, em texto (não aponta para as fichas técnicas). | Texto | sim | — | sim |
 | `weight_kg` | Peso descartado, em kg. Deve ser maior que zero. | Número | sim | — | sim |
 | `gastronorm_count` | Quantas cubas (recipientes padrão de cozinha industrial, GN) foram pesadas. | Número | não | — | sim |
@@ -345,7 +347,7 @@ Colunas das tabelas de campos:
 
 **O que guarda:** As entregas de comida em caixas térmicas para outras cozinhas e clientes, com a temperatura na saída e na chegada.
 
-**Exemplo:** Em 01/03, a comida que chegou a Suape estava a 58,4 °C, abaixo de 60 °C, por queda de temperatura no transporte. (Dado real do CSV de desperdício.)
+**Exemplo:** Em 23/06, a expedição em Hot Box para Suape, com 49 minutos de rota, foi aferida a 58,2 °C, abaixo do mínimo de 65 °C; a ação foi reaquecer ou descartar. (Dado real do CSV de termometria.)
 
 **Ligações:** unit_id → kitchen_units, protegida.
 
@@ -372,7 +374,7 @@ Colunas das tabelas de campos:
 
 **O que guarda:** Tudo o que é comprado e guardado: alimentos, descartáveis, produtos de limpeza, utensílios e equipamentos. Guarda quanto tem em estoque, quanto custa e os lotes.
 
-**Exemplo:** Arroz parboilizado na HOSP-02: 190 kg em estoque, a R$ 6,10 o quilo. (Dado real do CSV de requisições.)
+**Exemplo:** Arroz parboilizado na Cozinha Central Recife (lote L26-106-A): 132 kg a R$ 6,10 o quilo, validade 26/02/2027. (Dado real do CSV de estoque por lote.)
 
 **Ligações:** unit_id → kitchen_units, protegida; stock_movements → ingredients, via ingredient_id e batch_id, sem proteção; protein_processing_logs → ingredients, via ingredient_id, sem proteção.
 
@@ -431,7 +433,7 @@ Colunas das tabelas de campos:
 
 **O que guarda:** O que acontece com cada lote de carne no açougue: peso ao chegar, perda ao descongelar, aparas, partes descartadas e peso final limpo. Daí sai o fator de correção real (FC), que mostra quanto se perde.
 
-**Exemplo:** Acém na IND-01 em 02/11: 50 kg brutos viraram 34 kg limpos. Perda de 32%, acima do limite de 30%. FC real = 50 ÷ 34 = 1,47. (Dado real do CSV do açougue.)
+**Exemplo:** Acém na Cozinha Central Recife (IND-01) em 18/06: 36,99 kg brutos viraram 25,79 kg limpos. Perda de 30,3%, acima do limite de 30%. FC real = 36,99 ÷ 25,79 = 1,43. (Dado real do CSV do açougue.)
 
 **Ligações:** unit_id → kitchen_units, protegida; ingredient_id → ingredients, sem proteção.
 
@@ -465,7 +467,7 @@ Colunas das tabelas de campos:
 
 **O que guarda:** Os pedidos de insumos: pedido ao estoque na véspera do cardápio (D-1), transferência entre unidades ou pedido de compra. Os itens de cada pedido ficam num formato agrupado (JSON).
 
-**Exemplo:** Em 02/11, a IND-01 pediu 60 kg de açúcar cristal ao estoque para o almoço. (Dado real do CSV de requisições.)
+**Exemplo:** Em 25/07, a Unidade Polo Caruaru (ESC-03) pediu 34,5 kg de açúcar cristal ao estoque para o almoço e recebeu tudo. (Dado real do CSV de requisições.)
 
 **Ligações:** source_unit_id (quem pede) → kitchen_units, protegida; target_unit_id (quem recebe) → kitchen_units, sem proteção; menu_plan_id → daily_menu_plans, sem proteção.
 
@@ -579,9 +581,9 @@ Colunas das tabelas de campos:
 
 ## 6. Comparação com o documento de especificação (JSON)
 
-O documento de especificação (gastrocore_schema.json) está de acordo com o banco de dados: mesmas tabelas, mesmos identificadores, mesmas ligações protegidas e mesmas listas de valores aceitos. Ele não cita nenhum campo inexistente. Só deixa de mencionar 23 campos secundários, a maioria datas de registro, nomes copiados e observações.
+O documento de especificação (gastrocore_schema.json, versão 2.2.0) está de acordo com o banco de dados: mesmas tabelas, mesmos identificadores, mesmas ligações protegidas e mesmas listas de valores aceitos. A parte que descreve o banco não mudou da versão 2.1.0 para a 2.2.0. Ele não cita nenhum campo inexistente. Só deixa de mencionar 23 campos secundários, a maioria datas de registro, nomes copiados e observações.
 
-As diferenças sérias estão nos arquivos de exemplo (CSV) de carnes e de pedidos, que não seguem a estrutura que o próprio JSON descreve.
+A versão 2.2.0 também passou a descrever 8 CSVs de 6 meses, regras de negócio e os indicadores oficiais. Os 8 arquivos recebidos batem com essa descrição. As diferenças que restam estão entre os CSVs e as tabelas do banco.
 
 ### Tabela por tabela
 
@@ -604,17 +606,33 @@ As diferenças sérias estão nos arquivos de exemplo (CSV) de carnes e de pedid
 | stock_requisitions | 18 | 11 | source_unit_name, target_unit_name, approved_by, separated_at, returned_at, notes, created_at | iguais | 2 de 2 iguais |
 | Total | 211 | 188 | 23 | 9 de 9 | 18 de 18 |
 
+### Os 8 CSVs × o JSON 2.2.0 × as tabelas do banco
+
+> Nome dos arquivos sem o prefixo gastrocore_ e a extensão .csv.
+
+| CSV | Linhas | Colunas × JSON | Tabela do banco mais próxima | O que o CSV tem a mais ou a menos |
+| --- | --- | --- | --- | --- |
+| filiais_pe | 5 | 15 de 15 iguais | kitchen_units | Cadastro de filiais (FIL-*) com a correspondência para IND-01, HOSP-02 e ESC-03, segmento, preço por pax e Hot Box. O banco só tem as 3 unidades IND/HOSP/ESC. |
+| desperdicio_rdc216 | 4.864 | 20 de 20 iguais | waste_records | Tem refeições produzidas e servidas, prato, causa padronizada e transporte; o banco não tem o número de refeições. |
+| consumo_cmv | 8.644 | 21 de 21 iguais | nenhuma (o banco não guarda CMV por insumo) | CMV orçado × realizado por insumo e turno, faturamento do turno e CMV %. |
+| cardapios_faturamento | 2.162 | 22 de 22 iguais | daily_menu_plans | Pratos em texto (o banco usa códigos de fichas técnicas), pax previsto e servido, faturamento, CMV %, margem e semáforos. |
+| processamento_proteinas | 438 | 19 de 19 iguais | protein_processing_logs | Mesmo assunto, com nomes de colunas em português; o status inclui CRITICO_DESCONGELAMENTO, que o banco não aceita. |
+| requisicoes_compras | 438 | 19 de 19 iguais | stock_requisitions | Uma linha por item (o banco guarda os itens numa lista JSON); não tem o código do pedido nem a unidade de destino. |
+| estoque_lotes | 130 | 18 de 18 iguais | ingredients (lista de lotes) | Um lote por linha, com fornecedor, validade, dias para vencer e status FEFO. |
+| termometria_rdc216 | 4.143 | 15 de 15 iguais | temperature_logs e hot_box_deliveries | Junta balcão, câmaras e Hot Box num arquivo só, com tempo de rota e ação corretiva. |
+
+> O número de linhas do JSON conta as linhas duplicadas que vieram nos arquivos (17 no total). Sem elas, a base tem 4.860 pesagens, 8.640 registros de CMV e 2.160 cardápios (5 filiais × 180 dias × os turnos de cada filial).
+
 ### Outras diferenças encontradas
 
-| Onde | O que existe de verdade | O que o JSON diz | Impacto e o que fazer |
+| Onde | O que existe de verdade | O que o JSON ou a CESIC diz | Impacto e o que fazer |
 | --- | --- | --- | --- |
-| CSV de carnes do açougue | 18 linhas; 14 das 18 colunas descritas no JSON não existem (exemplo: id_processo, corte_proteina) | 15 linhas e outra estrutura de colunas | Alto. Ler o arquivo pela estrutura real, não pela do JSON. |
-| CSV de pedidos ao estoque | 15 das 18 colunas descritas no JSON não existem (exemplo: codigo_requisicao, filial_destino) | Outra estrutura de colunas | Alto. O arquivo não tem o código do pedido nem a unidade de destino. |
-| CSVs de desperdício, CMV e filiais | Colunas e número de linhas iguais ao JSON | Iguais | Nenhum. |
-| Nomes das unidades nos dados de exemplo | 'Unidade Industrial Metalmecânica (Fábrica Alpha)' etc. | 'Fábrica Alpha' etc. | Baixo. Cruzar sempre pelo id ou pelo código, nunca pelo nome. |
-| Códigos das unidades nos CSVs | Carnes e pedidos usam IND-01, HOSP-02, ESC-03; o CSV de filiais usa FIL-REC-01 a FIL-VIT-05 | Só IND, HOSP e ESC nos dados de exemplo | Alto. Sem uma tabela de correspondência, os dois grupos não se cruzam. |
+| Unidades do banco × filiais dos CSVs | 5 filiais (FIL-*) para 3 unidades: Recife, Suape e Vitória → IND-01; Caruaru → ESC-03; Petrolina → HOSP-02 | Mapeamento oficial em regras_negocio_esclarecimentos e nas colunas codigo_erp_unidade e segmento_uan | Resolvido. Cruzar os CSVs por id_filial; usar codigo_erp_unidade só para ligar ao banco. |
+| Nomes das unidades | 'Unidade Industrial Metalmecânica (Fábrica Alpha)' no banco; 'Cozinha Central Recife Antigo' nos CSVs | 'Fábrica Alpha' etc. | Baixo. Cruzar sempre pelo id ou pelo código, nunca pelo nome. |
+| Valores dos CSVs × valores aceitos pelo banco | BOVINA, Sobra Limpa (Nao Distribuida), requisicao_estoque, CRITICO_DESCONGELAMENTO, GL | O banco aceita bovino, sobra_limpa, requisicao_d1, só 2 status e não aceita galão | Médio. Converter na carga (tabela de conversão da base tratada). |
 | Nota fiscal eletrônica (NF-e) | O cabeçalho do schema.sql cita 'XML NF-e', mas não há tabela de notas fiscais | Não cita | Médio. A NF-e só aparece no campo document_number do histórico de estoque. |
-| Versão | Banco na versão 0.4.0 | Arquivo na versão 2.1.0, descrevendo o banco 0.4.0 | Nenhum. |
+| Segurança do seed | 7 senhas legíveis em app_users.password_hash e acesso público às 15 tabelas | Cabeçalho do schema.sql: 'seed sanitizado sem credenciais administrativas' | Alto. Nunca levar app_users para bases ou relatórios; avisar a CESIC. |
+| Versão | Banco na versão 0.4.0 | Arquivo na versão 2.2.0, descrevendo o banco 0.4.0 | Nenhum. |
 
 O Dicionário de Dados da CESIC (PDF) mostra as mesmas ligações protegidas do banco: waste_records e stock_movements aparecem só com o identificador, e stock_requisitions aparece com a ligação no campo source_unit_id.
 
@@ -626,8 +644,8 @@ Nenhum destes riscos impede a análise. Mas cada um pede uma regra de limpeza na
 | --- | --- | --- | --- |
 | 1 | Ligações sem proteção aceitam registros órfãos | 15 campos em 6 tabelas (seção 4) | Conferir, em cada ligação, se todo código aponta para algo que existe (meta: zero órfãos). |
 | 2 | Datas e horas gravadas como texto | 14 campos em 10 tabelas | Converter para data ou data e hora e separar o que não converter. |
-| 3 | A pesagem não tem o número de refeições | waste_records | Calcular o resto por pessoa com o número de refeições do cardápio (planned_pax), ou com o número real, se existir, do mesmo dia, unidade e turno. |
-| 4 | Turno escrito de formas diferentes | 4 tabelas (campos shift e period) | Padronizar para almoco, jantar e ceia antes de cruzar as tabelas. |
+| 3 | A tabela de pesagens do banco não tem o número de refeições | waste_records | Usar as refeições SERVIDAS dos CSVs (refeicoes_servidas_pax ou pax_servido do cardápio), como manda a CESIC: resto g/pax = peso do resto ÷ refeições servidas. |
+| 4 | Turno escrito de formas diferentes | 4 tabelas (shift, period) e 5 CSVs ('Almoco', '  almoco ', 'JANTAR') | Padronizar para almoco, jantar e ceia antes de cruzar as tabelas. |
 | 5 | Histórico de estoque sem unidade | stock_movements | Descobrir a unidade pelo insumo (ingredients.unit_id). |
 | 6 | Situações digitadas em vez de calculadas | ingredients.status, hot_box_deliveries.status, temperature_logs.is_compliant, protein_processing_logs.status | Recalcular pela regra e comparar com o que foi digitado. |
 | 7 | Excluir uma unidade apaga o histórico da cozinha | kds_dish_status | Preferir marcar a unidade como inativa em vez de excluí-la. |
@@ -637,9 +655,11 @@ Nenhum destes riscos impede a análise. Mas cada um pede uma regra de limpeza na
 
 ## 8. Perguntas para a CESIC
 
-1. Qual é a correspondência entre os códigos IND-01, HOSP-02 e ESC-03 e as filiais FIL-REC-01 a FIL-VIT-05?
-2. Para os arquivos de carnes e de pedidos, qual estrutura vale: a do arquivo ou a do JSON?
-3. Onde fica o número real de refeições servidas por dia e turno? O sistema só tem a previsão (planned_pax) e médias.
-4. Em technical_sheets, qual campo de alérgenos vale: allergens ou allergens_summary?
-5. A falta de proteção em waste_records.unit_id, stock_movements.ingredient_id e kds_dish_status.recipe_id é proposital?
-6. Está prevista uma tabela de notas fiscais (NF-e)? O cabeçalho do schema.sql cita, mas ela não existe.
+Três perguntas da versão anterior foram respondidas pela CESIC em 16/12/2026: a correspondência entre FIL-* e IND/HOSP/ESC (agora no cadastro de filiais), a estrutura dos arquivos de carnes e pedidos (agora igual ao JSON) e o número real de refeições servidas (agora no CSV de desperdício e no de cardápios). Continuam abertas:
+
+1. Em technical_sheets, qual campo de alérgenos vale: allergens ou allergens_summary?
+2. A falta de proteção em waste_records.unit_id, stock_movements.ingredient_id e kds_dish_status.recipe_id é proposital?
+3. Está prevista uma tabela de notas fiscais (NF-e)? O cabeçalho do schema.sql cita, mas ela não existe.
+4. O cabeçalho do schema.sql diz que o seed foi sanitizado, mas app_users ainda traz 7 senhas legíveis. Pode ser corrigido?
+5. O banco vai ganhar o status CRITICO_DESCONGELAMENTO e a unidade galão, ou a conversão (acima_do_limite; litro) é definitiva?
+6. Existe tabela no banco para o CMV por insumo e para o faturamento por turno, ou esses dados só existem nos CSVs?
