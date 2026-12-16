@@ -1,6 +1,0 @@
-codigo_unidade,nome_filial,tipologia_cozinha,linhas,nao_conformes,pct_nao_conforme,resto_medio_g_pax,desvio_cmv_medio_pct,meta_cmv_percentual
-FIL-SUA-02,Cozinha Satélite Complexo Suape,Satelite,6,4,66.7,45.9,8.4,34.0
-FIL-CAR-03,Unidade Polo Caruaru,Producao local mista,3,1,33.3,29.2,11.9,33.0
-FIL-REC-01,Cozinha Central Recife Antigo,Central,5,1,20.0,30.6,6.9,32.5
-FIL-PET-04,Unidade Vale Petrolina,Hospitalar/corporativa,2,0,0.0,29.0,6.4,35.0
-FIL-VIT-05,Refeitório Industrial Vitória,Refeitorio regeneracao,0,0,,,,33.5
