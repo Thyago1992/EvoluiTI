@@ -1,0 +1,13 @@
+rank,nome_insumo,categoria_insumo,cmv_real_reais,desvio_reais,desvio_pct,deriva_fc_media,participacao_pct,acumulado_pct,classe_abc_desvio,classe_abc_cmv
+1,Acem Bovino em Cubos,Proteina Bovina,1010074.09,70607.27,7.52,0.093,13.0,13.0,A,Curva A
+2,Coxa e Sobrecoxa Desossada,Proteina Ave,1010300.13,70492.32,7.5,0.088,13.0,26.0,A,Curva A
+3,Peito de Frango Sem Osso,Proteina Ave,1011041.37,69865.19,7.42,0.082,12.9,38.9,A,Curva A
+4,Alcatra Fatiada p/ Bife,Proteina Bovina,1010601.24,68691.04,7.29,0.087,12.7,51.6,A,Curva A
+5,File de Tilapia Fresco,Proteina Peixe,1006138.54,67825.44,7.23,0.079,12.5,64.1,A,Curva A
+6,Lombo Suino Fatiado,Proteina Suina,1003070.16,67584.0,7.22,0.081,12.5,76.5,A,Curva A
+7,Batata Inglesa Lisa,Hortifruti,257787.64,21921.98,9.29,0.107,4.0,80.6,B,Curva B
+8,Feijao Carioca Selecionado,Graos e Cereais,257639.9,21635.71,9.17,0.091,4.0,84.6,B,Curva B
+9,Mandioca Manteiga Macaxeira,Hortifruti,256926.97,21162.87,8.98,0.115,3.9,88.5,B,Curva B
+10,Abobora Jacarezinho,Hortifruti,253146.35,21035.46,9.06,0.121,3.9,92.3,B,Curva C
+11,Arroz Parboilizado Tipo 1,Graos e Cereais,255565.62,20981.45,8.94,0.089,3.9,96.2,C,Curva B
+12,Tomate Longa Vida,Hortifruti,255378.85,20614.66,8.78,0.102,3.8,100.0,C,Curva C

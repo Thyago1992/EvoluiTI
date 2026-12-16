@@ -1,0 +1,9 @@
+tipologia,turno,linhas,nao_conformes,pct_nao_conforme
+escolar,almoco,180,32,17.8
+escolar,jantar,180,89,49.4
+hospitalar,almoco,180,21,11.7
+hospitalar,jantar,180,95,52.8
+hospitalar,ceia,180,180,100.0
+industrial,almoco,540,80,14.8
+industrial,jantar,360,200,55.6
+industrial,ceia,360,360,100.0

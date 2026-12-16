@@ -1,0 +1,11 @@
+tipo_movimento,codigo_unidade,movimentos,valor_solicitado,valor_entregue,atendimento_valor_pct,entregas_incoerentes
+requisicao_estoque,FIL-CAR-03,62,33157.91,31507.24,95.0,0
+requisicao_estoque,FIL-PET-04,61,32413.19,30996.38,95.6,1
+requisicao_estoque,FIL-REC-01,62,31809.8,30656.79,96.4,0
+solicitacao_compra,FIL-CAR-03,26,12531.25,0.0,0.0,0
+solicitacao_compra,FIL-PET-04,26,12785.32,0.0,0.0,0
+solicitacao_compra,FIL-REC-01,25,14849.9,0.0,0.0,0
+solicitacao_compra,FIL-SUA-02,26,13756.85,0.0,0.0,0
+solicitacao_compra,FIL-VIT-05,25,11202.57,0.0,0.0,0
+transferencia_unidade,FIL-SUA-02,62,33733.3,32524.62,96.4,4
+transferencia_unidade,FIL-VIT-05,61,30597.29,28872.54,94.4,2

@@ -1,0 +1,3 @@
+recebe_transporte_hotbox,linhas,nao_conformes,pct_nao_conforme,sobra_limpa_g_pax_media,turnos_risco_termico
+false,1260,551,43.7,15.9,0
+true,900,506,56.2,15.9,275

@@ -1,0 +1,17 @@
+indicador,valor
+linhas_dia_filial_turno,2160.0
+dias_nao_conformes,1057.0
+pct_nao_conforme,48.9
+linhas_alvo_completo,2160.0
+turnos_resto_acima_35g,915.0
+turnos_cmv_acima_10pct,263.0
+resto_ingesto_g_pax_global,33.99
+desperdicio_total_kg,77649.1
+custo_desperdicio_reais_total,357098.7
+cmv_teorico_reais_total,7045253.47
+cmv_real_reais_total,7587670.86
+desvio_cmv_reais_total,542417.39
+desvio_cmv_pct_global,7.7
+faturamento_real_total,20495958.0
+cmv_pct_faturamento_global,37.02
+ic_termico_pct,96.69

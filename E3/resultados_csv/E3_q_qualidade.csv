@@ -1,0 +1,17 @@
+correcao,linhas
+desperdicio: linhas duplicadas removidas,4
+cmv: linhas duplicadas removidas,4
+cardapio: linhas duplicadas removidas,2
+desperdicio: turno lançado errado corrigido,2
+cmv: turno lançado errado corrigido,2
+desperdicio: peso com sinal invertido,3
+desperdicio: custo vazio preenchido,2
+desperdicio: refeições servidas 0 ou vazias,3
+desperdicio: temperatura sem vírgula (÷10),2
+cmv: custo unitário 0,3
+cmv: quantidade real negativa ou zero,3
+cmv: FC real < 1 recalculado,4
+cardapio: pax servido 0 ou maior que o previsto,3
+cardapio: custo do turno negativo ou vazio,2
+"proteinas: lançamento inválido (limpo > bruto), fora das médias",4
+"termometria: temperatura impossível ou vazia, fora do índice",5

@@ -1,0 +1,24 @@
+n,teste,resultado,esperado,status
+1,linhas desperdicio (com duplicadas),4864,4864,ok
+2,linhas cmv (com duplicadas),8644,8644,ok
+3,linhas cardapio (com duplicadas),2162,2162,ok
+4,linhas termometria (com duplicadas),4143,4143,ok
+5,linhas proteinas (com duplicadas),438,438,ok
+6,linhas requisicoes (com duplicadas),438,438,ok
+7,linhas estoque,130,130,ok
+8,linhas filiais,5,5,ok
+9,linhas duplicadas desperdicio,4,0,atencao
+10,linhas duplicadas cmv,4,0,atencao
+11,linhas duplicadas cardapio,2,0,atencao
+12,linhas duplicadas termometria,3,0,atencao
+13,linhas duplicadas proteinas,2,0,atencao
+14,linhas duplicadas requisicoes,2,0,atencao
+15,id_registro repetido (sem duplicadas),0,0,ok
+16,id_consumo repetido (sem duplicadas),0,0,ok
+17,id_cardapio repetido (sem duplicadas),0,0,ok
+18,id_filial órfão (todas as fontes),0,0,ok
+19,código ERP diferente do mapeamento da filial,0,0,ok
+20,nome_filial diferente do cadastro (com espaços),4,0,atencao
+21,turnos do cardápio sem pesagem,3,0,atencao
+22,turnos do cardápio sem CMV,3,0,atencao
+23,datas do cardápio fora do formato aaaa-mm-dd,3,0,atencao

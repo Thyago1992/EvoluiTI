@@ -1,0 +1,6 @@
+codigo_unidade,nome_filial,pax_servido,desperdicio_kg,desperdicio_g_pax,sobra_limpa_g_pax,custo_desperdicio_reais,custo_desperdicio_por_pax
+FIL-CAR-03,Unidade Polo Caruaru,193335,11851.9,61.3,15.4,55229.55,0.286
+FIL-PET-04,Unidade Vale Petrolina,294410,17374.0,59.0,15.9,80565.6,0.274
+FIL-REC-01,Cozinha Central Recife Antigo,418309,25989.3,62.1,16.1,123660.55,0.296
+FIL-SUA-02,Cozinha Satelite Complexo Suape,314239,16161.8,51.4,15.9,69844.6,0.222
+FIL-VIT-05,Refeitorio Industrial Vitoria,126550,6272.1,49.6,15.7,27798.4,0.22

@@ -1,0 +1,6 @@
+codigo_unidade,nome_filial,tipologia,tipo_operacao,recebe_transporte_hotbox,linhas,nao_conformes,pct_nao_conforme,por_resto,por_cmv,resto_g_pax,desvio_cmv_pct,cmv_pct_faturamento,meta_cmv_percentual
+FIL-CAR-03,Unidade Polo Caruaru,escolar,Producao Local Mista,false,360,121,33.6,93,39,33.2,7.65,36.6,33.0
+FIL-PET-04,Unidade Vale Petrolina,hospitalar,Producao Local Hospitalar/Corporativa,false,540,296,54.8,266,65,33.9,7.69,38.3,35.0
+FIL-REC-01,Cozinha Central Recife Antigo,industrial,Cozinha Central (Producao & Distribuicao),false,360,134,37.2,102,45,33.3,7.72,35.7,32.5
+FIL-SUA-02,Cozinha Satelite Complexo Suape,industrial,Cozinha Satelite (Termofinalizacao),true,540,306,56.7,274,69,35.6,7.69,37.5,34.0
+FIL-VIT-05,Refeitorio Industrial Vitoria,industrial,Refeitorio Satelite (Regeneracao),true,360,200,55.6,180,45,33.9,7.76,37.0,33.5
