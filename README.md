@@ -102,8 +102,8 @@ dia_nao_conforme = 0  caso contrário
 | E2 | Exploração e qualidade dos dados | Excel          | [`E2/`](E2/)                                     | ✅ Base de 6 meses           |
 | E3 | Integração e consultas           | SQL (DuckDB)   | [`E3/`](E3/)                                     | ✅ Base de 6 meses           |
 | E4 | Preparação das bases             | Python/Jupyter | [`E4/`](E4/)                                     | ✅ Base de 6 meses           |
-| E5 | Análise exploratória (EDA)       | Python         | —                                                | ⏳ A fazer                   |
-| E6 | Painel para a diretoria          | Power BI       | —                                                | ⏳ A fazer                   |
+| E5 | Análise exploratória (EDA)       | Python         | [`E5/`](E5/)                                     | ✅ Base de 6 meses           |
+| E6 | Painel para a diretoria          | Power BI       | -                                                | ⏳ A fazer                   |
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -111,6 +111,7 @@ dia_nao_conforme = 0  caso contrário
 
 - ✅ DuckDB 1.1+ (testado em 1.1.3 e 2.0.1)
 - ✅ Python 3 com pandas e NumPy
+- ✅ SciPy (testes estatísticos da E5)
 - ✅ Jupyter Notebook
 - ✅ Matplotlib
 - ✅ Microsoft Excel (fórmulas, tabelas dinâmicas e gráficos)
@@ -133,11 +134,11 @@ dia_nao_conforme = 0  caso contrário
 EvoluiTI/
 ├── README.md
 ├── Dicionário de Dados do GastroCore.md   # Diagnóstico do modelo: 15 tabelas, 211 campos
-├── GUIA_LOCALIZACAO_SPRINT1.md            # Glossário, dicionário da Sprint 1 e checklist
 ├── gastrocore_consolidado_tratado.xlsx    # 8 CSVs tratados, com legenda e log
 │
 ├── E1/                                    # Compreensão do negócio
 ├── E2/                                    # Exploração em Excel
+│   └── E2_exploracao.xlsx
 ├── E3/                                    # SQL + 22 resultados em CSV
 │   ├── E3_consultas_prato_certo.sql
 │   └── resultados_csv/
@@ -145,8 +146,11 @@ EvoluiTI/
 │   ├── E4_preparacao.ipynb
 │   ├── dicionario_dados.md
 │   └── dados_tratados/                    # Bases analítica e modelável, 8 tabelas limpas e log
+├── E5/                                    # Análise exploratória (EDA)
+│   ├── EDA_Desperdicio_CMV_Pernambuco.ipynb
+│   └── Relatorio_Analitico_EDA_Desperdicio_CMV_Pernambuco.docx
 │
-├── docs/                                  # Base da Sprint 1 (5 CSVs) e schema
+├── docs/                                  # Base da Sprint 1 (5 CSVs), schema.sql e schema JSON
 └── analytics/squads/da-evoluiti/
     └── 01-quality/                        # EDA de qualidade da Sprint 1
         ├── eda_01_quality.py
@@ -226,7 +230,17 @@ jupyter nbconvert --to notebook --execute --inplace E4/E4_preparacao.ipynb
 - 📁 As bases analítica e modelável, as 8 tabelas limpas, o dicionário e o log vão para `E4/dados_tratados/`
 - ✅ O notebook confere que chega nos mesmos números da E3 e para se algo divergir
 
-### 4. Rode a EDA de qualidade da Sprint 1
+### 4. Abra a EDA da E5
+
+```bash
+pip install pandas numpy scipy matplotlib jupyter
+jupyter notebook E5/EDA_Desperdicio_CMV_Pernambuco.ipynb
+```
+
+- 📓 O notebook já está executado, com as tabelas e os 5 gráficos
+- ⚠️ Ele parte das tabelas agregadas do relatório em Word. Para recalcular direto das 2.160 linhas, descomente a leitura de `gastrocore_consolidado_tratado.xlsx` na seção de leitura dos dados
+
+### 5. Rode a EDA de qualidade da Sprint 1
 
 ```bash
 pip install pandas matplotlib
@@ -257,6 +271,33 @@ Use **Dados > Obter Dados > De Texto/CSV** para manter os acentos (UTF-8, vírgu
 | `E3_q_conferencia`               | Números de controle que E2, E4 e E6 devem repetir      |
 
 > A lista completa dos 22 resultados está no [README da E3](E3/README.md).
+
+## 🔎 Resultados da E5
+
+A análise exploratória segue o roteiro indicadores → rankings e séries → cruzamentos com o alvo → combinações de fatores → gráficos → interpretação. O notebook está em [`E5/`](E5/), junto do relatório analítico em Word.
+
+| #  | Achado                                  | Evidência                                                                     |
+|----|-----------------------------------------|-------------------------------------------------------------------------------|
+| 1  | A ceia é o principal foco               | 48,5 g por refeição servida · 540 de 540 turnos não conformes                 |
+| 2  | Dias de evento geram picos              | 12 dias: 70,8% não conformes contra 47,4% · o almoço chega a 95 g em 3 filiais |
+| 3  | O desvio de CMV é uniforme              | 7,2% a 9,1% por categoria · FC real acima do teórico nas 8.640 linhas         |
+| 4  | Calabresa fora do limite no açougue     | 39 de 39 lotes · perda de cerca de 17% contra limite de 5%                    |
+| 5  | Risco térmico no transporte             | 30,6% abaixo de 60 °C em Suape e Vitória                                      |
+| 6  | Pax × sobra limpa depende dos eventos   | correlação de 0,28 no total e 0,00 sem os 12 dias de evento                   |
+| 7  | Aparas pesadas                          | 10,5 t · R$ 57,7 mil · 18,5 g por refeição, em uma só categoria e 3 filiais   |
+
+### 🧪 Hipóteses na E5
+
+| #  | Leitura                                                                                              |
+|----|------------------------------------------------------------------------------------------------------|
+| H1 | Sustentada: ceia 100%, jantar 53,3% e almoço 14,8% de turnos não conformes (V de Cramér 0,68)        |
+| H2 | Proteínas respondem por 76,6% do desvio em R$ do CMV                                                 |
+| H3 | Não separável: Hot Box, filial e presença de ceia andam juntos. O risco térmico em Suape e Vitória pede auditoria |
+| H4 | Sustentada nas 8.640 linhas, mas o FC real vem do próprio consumo e não é prova independente         |
+| H5 | Associação global fraca (V de Cramér 0,13). A correlação pax × sobra limpa some sem os dias de evento |
+| H6 | A diferença entre filiais acompanha a presença de ceia (a filial escolar não tem ceia)               |
+
+> ⚠️ **Limites:** 6 meses não separam sazonalidade de tendência (a taxa mensal fica entre 47,6% e 49,7%). Os turnos de um mesmo dia e filial não são independentes, então intervalos e p-valores podem ser otimistas. Tudo é **associação, não causa**.
 
 ## ✔ Regras de Negócio
 
@@ -307,10 +348,12 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 
 - [ ] Versionar os 8 CSVs da base de 6 meses e o JSON 2.2.0 (`docs/` ainda tem a base da Sprint 1)
 - [x] Refazer a E4 com a base de 6 meses
-- [ ] E5: análise exploratória das hipóteses
+- [x] E5: análise exploratória das hipóteses
+- [ ] E5: recalcular as tabelas direto do `gastrocore_consolidado_tratado.xlsx`, em vez das tabelas transcritas do relatório
 - [ ] E6: painel no Power BI, com tabela de nomes de exibição acentuados
 - [ ] Remover o arquivo vazio `E3/resultados_csv/teste`
 - [ ] Resolver os 42 valores pendentes com a CESIC
+- [ ] Validar com a CESIC os 150 turnos de fim de semana com menos de 150 pax e CMV de 47%
 
 ### ❓ Perguntas abertas à CESIC
 
@@ -320,6 +363,8 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 4. As senhas do seed serão removidas?
 5. O banco vai aceitar `CRITICO_DESCONGELAMENTO` e a unidade galão?
 6. Vai existir tabela para o CMV por insumo e o faturamento por turno?
+7. O limite de perda de 5% da calabresa está correto? Os 39 lotes passam de 17%
+8. A sobra de 22 g por refeição nos dias de evento é pesada ou lançada por regra? O desvio-padrão é de só 0,13
 
 ## 📖 Glossário
 
@@ -342,8 +387,9 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - 📄 [E1 · Compreensão do negócio](E1/E1_compreensao_negocio.md)
 - 📄 [E3 · README do SQL](E3/README.md)
 - 📄 [E4 · README da preparação](E4/README.md)
+- 📓 [E5 · Notebook da análise exploratória](E5/EDA_Desperdicio_CMV_Pernambuco.ipynb)
+- 📄 [E5 · Relatório analítico da EDA](E5/Relatorio_Analitico_EDA_Desperdicio_CMV_Pernambuco.docx)
 - 📄 [Diagnóstico do Modelo de Dados do GastroCore](<Dicionário de Dados do GastroCore.md>)
-- 📄 [Guia de Localização da Sprint 1](GUIA_LOCALIZACAO_SPRINT1.md)
 - 📄 [Sprint 1 · EDA de qualidade](analytics/squads/da-evoluiti/01-quality/README.md)
 - 📄 [Perguntas para a nutricionista RT](analytics/squads/da-evoluiti/01-quality/perguntas_rt.md)
 
