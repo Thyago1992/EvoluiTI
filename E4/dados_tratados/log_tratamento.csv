@@ -1,0 +1,86 @@
+n,passo,problema,fonte,coluna,regra,linhas_afetadas,decisao,situacao
+1,1-verificar,,filiais,(todas),"vazios, duplicadas, ids e formato de data",0,5 linhas x 15 colunas; 0 células vazias; 0 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+2,1-verificar,,cardapio,(todas),"vazios, duplicadas, ids e formato de data",5,2162 linhas x 22 colunas; 1 células vazias; 2 linhas duplicadas; 3 datas fora de aaaa-mm-dd,checado
+3,1-verificar,,desperdicio,(todas),"vazios, duplicadas, ids e formato de data",4,4864 linhas x 20 colunas; 2167 células vazias; 4 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+4,1-verificar,,cmv,(todas),"vazios, duplicadas, ids e formato de data",4,8644 linhas x 21 colunas; 0 células vazias; 4 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+5,1-verificar,,proteinas,(todas),"vazios, duplicadas, ids e formato de data",2,438 linhas x 19 colunas; 4 células vazias; 2 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+6,1-verificar,,requisicoes,(todas),"vazios, duplicadas, ids e formato de data",2,438 linhas x 19 colunas; 2 células vazias; 2 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+7,1-verificar,,estoque,(todas),"vazios, duplicadas, ids e formato de data",0,130 linhas x 18 colunas; 0 células vazias; 0 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+8,1-verificar,,termometria,(todas),"vazios, duplicadas, ids e formato de data",3,4143 linhas x 15 colunas; 3 células vazias; 3 linhas duplicadas; 0 datas fora de aaaa-mm-dd,checado
+9,1-verificar,,todas,chaves,id_filial órfão (7 fontes),0,Checado,checado
+10,1-verificar,,todas,chaves,código ERP diferente do cadastro,0,Checado,checado
+11,1-verificar,,todas,chaves,nome_filial diferente do cadastro,4,Resolvido na limpeza (seção 3),checado
+12,1-verificar,,todas,chaves,turnos do cardápio sem pesagem (antes de tratar),3,Resolvido na limpeza (seção 3),checado
+13,1-verificar,,todas,chaves,turnos do cardápio sem CMV (antes de tratar),3,Resolvido na limpeza (seção 3),checado
+14,1-verificar,,todas,chaves,turnos com pesagem fora do cardápio (antes de tratar),3,Resolvido na limpeza (seção 3),checado
+15,1-verificar,,todas,chaves,turnos com CMV fora do cardápio (antes de tratar),4,Resolvido na limpeza (seção 3),checado
+16,2-selecionar,,schema.sql,app_users,dados de usuários fora das saídas,0,"Não é lido: nenhuma saída tem usuários, senhas ou PINs",checado
+17,2-selecionar,,"termometria, proteinas, requisicoes, estoque",(fonte),grão diferente de dia x filial x turno,5149,"Ficam nas tabelas limpas; os resumos por filial, equipamento e lote estão na E3",checado
+18,2-selecionar,,filiais,responsavel_tecnica,dado de pessoa fora das bases,5,Mantida só na tabela limpa de filiais,tratado
+19,2-selecionar,,"desperdicio, cmv","motivo_declarado, motivo_desvio",texto livre fora das bases,13508,Mantidos nas tabelas limpas; a base usa causa_padronizada,tratado
+20,3-limpar,#1,cardapio,(linha inteira),linha 100% duplicada,2,Removida a segunda ocorrência,tratado
+21,3-limpar,#1,desperdicio,(linha inteira),linha 100% duplicada,4,Removida a segunda ocorrência,tratado
+22,3-limpar,#1,cmv,(linha inteira),linha 100% duplicada,4,Removida a segunda ocorrência,tratado
+23,3-limpar,#1,proteinas,(linha inteira),linha 100% duplicada,2,Removida a segunda ocorrência,tratado
+24,3-limpar,#1,requisicoes,(linha inteira),linha 100% duplicada,2,Removida a segunda ocorrência,tratado
+25,3-limpar,#1,termometria,(linha inteira),linha 100% duplicada,3,Removida a segunda ocorrência,tratado
+26,3-limpar,,filiais,tipologia,tipologia = segmento_uan (CESIC),5,"industrial, hospitalar, escolar; o tipo de operação fica em tipo_operacao",tratado
+27,3-limpar,#7,cardapio,data_competencia,data dd/mm/aaaa no meio de aaaa-mm-dd,3,Convertida para data,tratado
+28,3-limpar,#2,cardapio,turno,"minúsculas, sem espaços",2160,"almoco, jantar, ceia",tratado
+29,3-limpar,#2,desperdicio,turno,"minúsculas, sem espaços",4860,"almoco, jantar, ceia",tratado
+30,3-limpar,#3,desperdicio,turno,refeições produzidas iguais às de outro turno do cardápio,2,Turno corrigido para o turno cujos números batem,tratado
+31,3-limpar,#19,desperdicio,tipo_descarte,rótulo longo -> domínio de waste_records.category,4860,"sobra_limpa, resto_ingesto, pre_preparo",contornado
+32,3-limpar,#6,desperdicio,nome_filial,nome com espaços nas bordas,4,Coluna descartada: a filial vem do cadastro por id_filial,tratado
+33,3-limpar,#8,desperdicio,peso_kg,peso negativo (custo e g/pax confirmam o valor positivo),3,Sinal corrigido,tratado
+34,3-limpar,#9,desperdicio,custo_estimado_reais,custo vazio,2,"peso x R$ 14,00 (preço de todas as sobras limpas)",tratado
+35,3-limpar,#9,desperdicio,refeicoes_servidas_pax,refeições servidas 0 ou vazias,3,Refeições servidas das outras pesagens do mesmo turno,tratado
+36,3-limpar,#10,desperdicio,temp_afericao_celsius,temperatura > 100 °C com status conforme,2,Dividida por 10 (vírgula perdida),tratado
+37,3-limpar,#11,desperdicio,temp_afericao_celsius,"sobra limpa a −18,5 °C (impossível para comida quente)",1,Mantida e marcada (temp_valida = False); fica fora da menor temperatura do turno,parcial
+38,3-limpar,,desperdicio,temp_afericao_celsius,resto-ingesto com temperatura,0,Checado: o resto vem sem temperatura (a RDC 216 não exige aferição do resto),checado
+39,3-limpar,,desperdicio,resto_ingesta_por_pax_gramas,g/pax da origem = peso x 1000 ÷ refeições servidas,0,Checado: 2156 de 2156 restos válidos batem; a base recalcula com o pax servido corrigido,checado
+40,3-limpar,#2,cmv,turno,"minúsculas, sem espaços",8640,"almoco, jantar, ceia",tratado
+41,3-limpar,#3,cmv,turno,faturamento do turno igual ao de outro turno do cardápio,2,Turno corrigido para o turno cujo faturamento bate,tratado
+42,3-limpar,#9,cmv,custo_unitario_kg,custo unitário 0,3,Preço usual do insumo (o mesmo das outras linhas),tratado
+43,3-limpar,#8,cmv,qtd_real_kg,quantidade real negativa,2,Sinal corrigido (CMV realizado ÷ custo confirma),tratado
+44,3-limpar,#9,cmv,qtd_real_kg,quantidade real zero,1,CMV realizado ÷ custo unitário,tratado
+45,3-limpar,,cmv,"cmv_orcado_reais, cmv_realizado_reais","orçado = prevista x custo; realizado = real x custo (tolerância do arredondamento a 0,1 kg)",0,Contas conferidas depois das correções,checado
+46,3-limpar,#12,cmv,fator_correcao_real,FC real < 1 (regra do CESIC: FC >= 1),4,Recalculado: FC teórico x qtd real ÷ qtd prevista,tratado
+47,3-limpar,#4,cmv,classificacao_abc,"classe com grafia irregular ou trocada ('a', '  B', 'curva c ')",4,Padronizada pela Curva ABC do insumo,tratado
+48,3-limpar,,cmv,categoria_insumo,texto -> snake_case; grupo_insumo e tipo_proteina novos,8640,6 categorias em 3 grupos; tipo_proteina no domínio do schema.sql,tratado
+49,3-limpar,#9,cardapio,pax_servido,pax servido 0 ou maior que o previsto,3,Refeições servidas da balança no mesmo turno (faturamento ÷ preço confirma),tratado
+50,3-limpar,#9,cardapio,custo_total_realizado_reais,custo do turno negativo ou vazio,2,Soma do CMV realizado do turno (o CMV % da própria linha confirma),tratado
+51,3-limpar,,cardapio,"cmv_percentual, margem_bruta_percentual, semáforos",custo ÷ faturamento; faixas 32/36 (CMV) e 30/55 (margem),2,Recalculados depois das correções; 2 semáforos de CMV e 0 de margem mudam,tratado
+52,3-limpar,,desperdicio,peso_kg,peso 0 com pax servido >= 300,0,Checado: nenhum caso nesta base,checado
+53,3-limpar,,desperdicio,peso_kg,peso x 1000 ÷ pax servido > 500 g,0,Checado: nenhum caso nesta base,checado
+54,3-limpar,,desperdicio,peso_kg,soma das pesagens do turno > 500 g por refeição,0,Checado: nenhum turno descarta mais do que produziu,checado
+55,3-limpar,,desperdicio,pax_produzido,mesmas refeições produzidas em todas as pesagens do turno,0,Checado: refeições consistentes dentro do turno,checado
+56,3-limpar,,desperdicio,temp_afericao_celsius,sobra limpa abaixo de 60 °C,274,Mantidas; o risco térmico do turno vem do status sanitário 'risco_termico',checado
+57,3-limpar,,desperdicio,custo_estimado_reais,custo ÷ peso = preço padrão do tipo de descarte,0,Checado: preço único por tipo; resto sem custo (regra do CESIC),checado
+58,3-limpar,,desperdicio,pesagem_valida,pesagens válidas,4860,4860 de 4860 pesagens entram nas somas do turno,checado
+59,3-limpar,#19,proteinas,tipo_proteina,"BOVINA, PESCADOS... -> bovino, peixe... (schema.sql)",436,Domínio do schema,contornado
+60,3-limpar,#19,proteinas,status_perda,CRITICO_DESCONGELAMENTO não existe no schema,33,Vira acima_do_limite (CESIC); critico_descongelamento marca o caso,contornado
+61,3-limpar,#8,proteinas,apara_kg,apara negativa,2,Sinal corrigido (pós-descongelamento − rejeito − peso limpo confirma),tratado
+62,3-limpar,#13,proteinas,peso_limpo_kg,peso limpo maior que o bruto (FC < 1),4,Mantido e marcado; fica fora das médias de perda e FC,pendente
+63,3-limpar,#17,proteinas,"fornecedor, lote",fornecedor ou lote vazio,3,Mantido e marcado (sem_rastreio),pendente
+64,3-limpar,#19,requisicoes,tipo_movimento,-> domínio de stock_requisitions.kind,436,"requisicao_d1, transferencia, solicitacao_compra",contornado
+65,3-limpar,#5,requisicoes,unidade_medida,"KG, kg, UN, 'UN ', UND, UNI, GL, gl; unidade que não combina com a embalagem",5,"Padronizada pela embalagem (kg, un, l) em todas as linhas; unidade incoerente em 5 linha(s); 33 linhas de azeite em galão convertidas para litros",tratado
+66,3-limpar,#15,requisicoes,nome_item,azeite em frasco com preço e mínimo de outro item,2,Mantido e marcado; não convertido (o frasco de 500 ml não bate com os números),pendente
+67,3-limpar,#14,requisicoes,qtd_entregue,entregue maior que o pedido ou que o saldo,7,Mantido e marcado; aguarda o CESIC,pendente
+68,3-limpar,#16,requisicoes,data_validade,validade vazia ou anterior ao pedido,3,Mantido e marcado,pendente
+69,3-limpar,#9,estoque,saldo_lote,saldo negativo,2,Valor total do lote ÷ custo unitário,tratado
+70,3-limpar,#5,estoque,unidade_medida,unidade misturada ou incoerente com a embalagem,1,Padronizada pela embalagem em todas as linhas; unidade incoerente em 1 linha(s); 9 lotes de azeite em galão em litros,tratado
+71,3-limpar,#15,estoque,capacidade_embalagem_desc,lote em frasco com os números do galão,1,Mantido e marcado; não convertido,pendente
+72,3-limpar,#16,estoque,data_validade,validade vazia ou anterior ao recebimento,2,Mantido e marcado,pendente
+73,3-limpar,,estoque,dias_para_vencer,validade − 14/12/2026,2,Divergências são as mesmas linhas de validade incoerente; valor original mantido,checado
+74,3-limpar,#10,termometria,temperatura_celsius,temperatura > 100 °C na cadeia quente com status conforme,2,Dividida por 10 (vírgula perdida),tratado
+75,3-limpar,#11,termometria,temperatura_celsius,"−45 °C, 999 °C ou vazia",5,Vira vazio (não medido); a aferição fica fora do índice térmico,parcial
+76,3-limpar,#18,termometria,tempo_rota_min,tempo de rota negativo ou zero com transporte,2,Mantido e marcado,pendente
+77,3-limpar,,termometria,turno,turno das aferições,0,Checado: todas as aferições são do almoço,checado
+78,3-limpar,,todas,data x id_filial x turno,"turnos com pesagem ou CMV fora do cardápio, e vice-versa",0,Checado depois da limpeza: as três fontes cobrem os mesmos 2.160 turnos,checado
+79,4-integrar,,base,(grão),"cardápio + balança + CMV + cadastro por id_filial, data e turno",2160,2160 turnos; 5 filiais; 180 dias; 0 sem pesagem de resto; 0 sem CMV,checado
+80,5-construir,,base,"erro_pax, erro_pax_pct",pax previsto − pax servido (cardápio),2160,Erro real de previsão (substitui o proxy da base de março),tratado
+81,5-construir,,base,*_g_pax,peso x 1000 ÷ refeições servidas,2160,Regra do CESIC: por refeição servida,tratado
+82,5-construir,,base,"cmv_pct_faturamento, margem_bruta_pct",custo ÷ faturamento real do cardápio,2160,Fórmulas e faixas oficiais (substitui a margem de cenário da base de março),tratado
+83,5-construir,,base,dia_nao_conforme,resto > 35 g por refeição servida OU desvio de CMV do turno > 10%,1057,1057 de 2160 turnos (48.9%) não conformes,tratado
+84,5-construir,,base,(conferência),E4 x E3_vw_dia_filial_turno e E3_q_conferencia,58,42 colunas iguais nos 2.160 turnos e 16 números de controle iguais,checado
+85,6-formatar,,base_modelavel,(colunas),sem colunas que definem ou reconstroem o alvo,33,38 colunas; 33 removidas da analítica,tratado
