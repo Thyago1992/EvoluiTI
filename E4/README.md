@@ -1,195 +1,199 @@
-# Prato Certo · E4 · Preparação dos dados
+# E4 · Preparação dos dados · Prato Certo
 
-Projeto Integrador APONTI · Desafio CESIC / GastroCore ERP
+Projeto Integrador APONTI · Desafio CESIC / GastroCore ERP · base de 6 meses (18/06 a 14/12/2026)
 
-A E4 transforma os 5 CSVs brutos do CESIC em uma **base analítica** (EDA e dashboard) e uma **base modelável** (Módulo 7). Também gera o dicionário de dados e o log com cada decisão de tratamento. Parte do diagnóstico da E2 (`E2_exploracao.xlsx`) e segue o encaminhamento que a aba Problemas_qualidade deu para cada problema.
+A E4 transforma os 8 CSVs brutos do CESIC em uma **base analítica** (EDA e painel) e uma **base modelável** (Módulo 7), no grão **dia × filial × turno**. Também gera as 8 tabelas limpas, o dicionário de dados e o log com cada decisão de tratamento. A camada de qualidade é a mesma da E3 e da planilha `gastrocore_consolidado_tratado.xlsx`, e o notebook confere que chega nos mesmos números da E3.
 
-## Estrutura
+## Conteúdo
 
 ```
-dados_brutos/                      5 CSVs do CESIC, como vieram (nunca editados)
-notebooks/E4_preparacao.ipynb      todo o tratamento, do bruto às bases
-dados_tratados/
-  base_analitica.csv               16 linhas x 66 colunas · dia x filial x turno · completa
-  base_modelavel.csv               16 linhas x 38 colunas · sem as colunas que definem o alvo
-  dicionario_dados.csv             dicionário das duas bases (mesmo conteúdo do .md)
-  log_tratamento.csv               59 decisões: regra, linhas afetadas, decisão e situação
-  tabelas_limpas/                  as 5 fontes limpas, no grão original
-dicionario_dados.md                dicionário em formato de leitura
-README.md                          este arquivo
+E4/
+├── E4_preparacao.ipynb              todo o tratamento, do bruto às bases (já executado)
+├── README.md                        este arquivo
+├── dicionario_dados.md              dicionário das duas bases
+└── dados_tratados/
+    ├── base_analitica.csv           2.160 turnos x 71 colunas · completa
+    ├── base_modelavel.csv           2.160 turnos x 38 colunas · sem as colunas que definem o alvo
+    ├── dicionario_dados.csv         o mesmo dicionário, em CSV
+    ├── log_tratamento.csv           85 decisões: problema (#1 a #19), regra, linhas afetadas, situação
+    └── tabelas_limpas/              as 8 fontes depois da camada de qualidade, no grão original
 ```
 
 ## Como rodar
 
+Na raiz do repositório, com os 8 CSVs originais em `dados_brutos/` (os mesmos da E3):
+
 ```bash
 pip install pandas numpy jupyter
-jupyter nbconvert --to notebook --execute notebooks/E4_preparacao.ipynb
+jupyter nbconvert --to notebook --execute --inplace E4/E4_preparacao.ipynb
 ```
 
-Ou abra o notebook e rode todas as células. Ele lê só `dados_brutos/` e grava só em `dados_tratados/` e `dicionario_dados.md`. No início e no fim, confere o hash SHA-256 dos 5 CSVs brutos: se algum mudar, o notebook para com erro.
+Ou abra o notebook e rode todas as células. Ele lê só `dados_brutos/` e `E3/resultados_csv/` e grava só em `E4/`. Leva menos de 1 minuto. No início e no fim, confere o hash SHA-256 dos 8 CSVs brutos: se algum mudar, o notebook para com erro.
 
-## O grão e o alvo
+## Grão, alvo e números de controle
 
-Cada linha das duas bases é um **dia × filial × turno com pesagem**: 16 linhas, de 4 dias (01 a 04/03/2026) e 4 filiais. É o mesmo grão da aba Alvo_1a_leitura da E2.
+Cada linha das duas bases é um **turno do cardápio** (dia × filial × turno): 2.160 turnos em 180 dias e 5 filiais. O cardápio é a espinha; pesagens e CMV são somados por turno e entram por `id_filial` + data + turno.
 
-**Alvo:** `dia_nao_conforme = 1` quando o resto-ingesto passa de 35 g/pax **ou** o desvio de CMV do dia passa de 10%. Quando o turno não tem uma das medidas, o alvo usa só a outra (3 turnos sem pesagem de resto, 3 sem CMV no dia). Resultado: 6 de 16 linhas não conformes, igual à E2. O notebook confere essa igualdade com um `assert`.
+**Alvo:** `dia_nao_conforme = 1` quando o resto-ingesto passa de **35 g por refeição servida** ou o desvio de CMV do turno passa de **10%**. Os 2.160 turnos têm as duas medidas.
+
+A seção 5.2 do notebook compara a E4 com a E3 e para se algo divergir: as 42 colunas da `E3_vw_dia_filial_turno.csv` saem iguais nos 2.160 turnos, e os 16 números de `E3_q_conferencia.csv` também.
+
+| Indicador | Valor |
+| --- | --- |
+| Turnos não conformes | 1.057 de 2.160 (48,9%): 794 só resto, 142 só CMV, 121 os dois |
+| Por turno | ceia 100% · jantar 53,3% · almoço 14,8% |
+| Resto-ingesto global | 33,99 g por refeição servida |
+| Desvio de CMV global | 7,70% (R$ 542.417,39) |
+| CMV % do faturamento | 37,02% |
 
 ## Decisões de tratamento
 
-O notebook segue sete seções. A tabela abaixo mostra onde está cada passo do plano.
+O notebook segue sete seções:
 
 | Seção do notebook | Passo do plano |
 | --- | --- |
 | 1. Verificar a qualidade dos dados | 1. Inspecionar |
 | 2. Selecionar os dados | Separação das bases |
-| 3. Limpar os dados (3.1 a 3.6) | 2. Padronizar |
-| 3. Limpar os dados (3.7 e 3.8) | 3. Tratar pesagens |
+| 3. Limpar os dados (3.1 a 3.6 e 3.8) | 2. Padronizar |
+| 3. Limpar os dados (3.7) | 3. Tratar pesagens |
 | 4. Integrar os dados e 5. Construir os dados | 4. Derivar variáveis |
 | 6. Formatar as bases | Separação das bases |
 | 7. Documentar | Dicionário de dados e README |
 
 ### 1. Verificar a qualidade dos dados
 
-Dimensões, tipos, nulos, duplicados (linha inteira e chave) e categorias de cada fonte. Não há nulos nem duplicados. O problema está nos **zeros que querem dizer "não medido"** e nas grafias diferentes entre fontes.
+Dimensões, tipos, vazios, duplicados, período e perfil de cada coluna das 8 fontes, mais as checagens entre fontes: ids órfãos, código ERP, nome de filial e cobertura dos turnos. Resultado: 17 linhas duplicadas, 3 datas dd/mm, turnos com grafia irregular ou lançados no turno errado, nomes de filial com espaços e valores que não fecham (sinais, zeros, vazios, temperaturas impossíveis). Não há id órfão nem código ERP diferente do cadastro.
 
 ### 2. Selecionar os dados
 
-O critério é o grão do alvo (dia × filial × turno das filiais de Pernambuco). Entra nas bases o que tem chave com esse grão e ajuda a explicar o alvo.
-
 | O quê | Decisão | Por quê |
 | --- | --- | --- |
-| Desperdício, CMV e filiais | Entram nas bases | Mesmas filiais e datas (01 a 04/03/2026) |
-| Açougue e requisições | Só tabelas limpas | Unidades IND/HOSP/ESC (nov/2026), sem chave com as filiais de PE |
+| Cardápio, desperdício, CMV e filiais | Entram nas bases | Têm o grão dia × filial × turno (ou somam até ele) |
+| Termometria | Só tabela limpa | Todas as aferições são do almoço: no grão, jantar e ceia ficariam sem medida |
+| Açougue, requisições e estoque | Só tabelas limpas | Grão de lote, de pedido D-1 ou foto de estoque, não de turno servido |
 | `app_users` do `schema.sql` | Não é lido | Senhas legíveis no seed |
-| Filial 5 (Vitória) | Fora das bases | Sem pesagem nem consumo |
-| `responsavel_tecnica` | Fora das bases | Dado de pessoa; não explica o alvo |
-| `motivo_declarado`, `motivo_desvio` | Fora das bases | Texto livre, quase um valor por linha |
-| `nome_filial` dos fatos | Descartada | Repete o cadastro e diverge dele |
+| `responsavel_tecnica`, `motivo_declarado`, `motivo_desvio` | Fora das bases | Dado de pessoa e texto livre; a causa padronizada já cobre |
+| CMV %, margem e semáforos da origem | Recalculados | Dependem do custo e do pax que a limpeza corrige |
 
 ### 3. Limpar os dados
 
-**3.1 a 3.6: padronizar categorias, filiais e unidades**
+Só se corrige o que a própria linha (ou outra fonte) confirma. O que não dá para corrigir com segurança fica **marcado** e sai das médias.
 
-| O quê | Decisão |
-| --- | --- |
-| Datas | Texto `AAAA-MM-DD` vira tipo data |
-| Turno | `Almoco/Jantar/Ceia` vira `almoco/jantar/ceia`, igual às outras fontes. `geral` (compras) é mantido |
-| Filial | O nome nos fatos é descartado, porque diverge do cadastro ("Satelite" × "Satélite"). A filial vem sempre do cadastro por `id_filial` |
-| Tipologia | É o tipo de operação da filial (`cozinha_central`, `cozinha_satelite`...). A tipologia industrial/hospitalar/escolar do roteiro não existe nas filiais de PE |
-| Categorias de insumo | Ficam em `snake_case`. O novo `grupo_insumo` (proteinas, hortifruti, graos_cereais, laticinios, secos) é comum a CMV, açougue e requisições |
-| Tipo de proteína | Segue o domínio do `schema.sql` (bovino, aves, suino, peixe...) no CMV e no açougue. "Proteina Caprina/Bovina" (carne de sol) vira `bovino` de forma provisória |
-| Tipo de descarte, status, movimento | Viram os valores aceitos pelo `schema.sql` (`sobra_limpa`, `resto_ingesto`, `pre_preparo`; `requisicao_d1`, `transferencia`...) |
-| Unidades | Pesos em kg e resto em g/pax. `KG → kg`; `UNI` e `UND → un`. Itens vendidos por unidade são convertidos para kg pela embalagem do nome ("Cafe 250g" = 0,25 kg). O galão (`GL`) aguarda o volume para virar L |
-| Contas truncadas na origem | Desvio %, FC real e resto por pax são recalculados com precisão total |
-| Curva ABC | Recalculada pelo CMV realizado (A até 80%, B até 95%). Mudam de classe os mesmos 5 insumos da E2 |
-| Status do açougue | `critico_descongelamento` não existe no banco. O status pela regra (perda ≤ limite) fica em `status_perda_regra`, e o original é mantido |
+| # | Problema | Decisão |
+| --- | --- | --- |
+| #1 | 17 linhas 100% duplicadas | Removidas |
+| #2 | Turno escrito de vários jeitos | Minúsculas sem espaço (almoco, jantar, ceia) |
+| #3 | 2 pesagens e 2 itens de CMV no turno errado | Turno corrigido pelo cardápio (refeições produzidas; faturamento) |
+| #4 | Classe ABC irregular ou trocada | Curva ABC do insumo (A até 80% do CMV realizado, B até 95%) |
+| #5 | Unidades misturadas e azeite em galão | kg, un e l pela embalagem; galão = 5 L (quantidades × 5, preço ÷ 5) |
+| #6 | Nome de filial com espaços | A filial vem do cadastro por `id_filial` |
+| #7 | 3 datas dd/mm/aaaa no cardápio | Convertidas |
+| #8 | Peso, quantidade e apara negativos | Sinal corrigido |
+| #9 | Custo 0 ou vazio, quantidade 0, pax servido 0 ou acima do previsto, custo do turno negativo, saldo negativo | Recuperados da própria linha ou de outra fonte (preço do insumo, CMV ÷ custo, peso × R$ 14,00, pax da balança, soma do CMV do turno, valor ÷ custo) |
+| #10 | Temperatura sem vírgula (645 °C) | Dividida por 10 |
+| #11 | Temperatura impossível ou vazia (−45 °C, 999 °C, −18,5 °C numa sobra) | Fora do índice térmico e da menor temperatura do turno |
+| #12 | FC real menor que 1 | Recalculado (FC teórico × real ÷ prevista) |
+| #13 | Peso limpo maior que o bruto (4 lotes) | Marcado; fora das médias de perda e FC |
+| #14 | Entrega maior que o pedido ou o saldo (7) | Marcado; aguarda o CESIC |
+| #15 | Azeite em frasco com números de outro item | Marcado; não convertido |
+| #16 | Validade vazia ou incoerente | Marcado |
+| #17 | Fornecedor ou lote vazio no açougue | Marcado |
+| #18 | Tempo de rota negativo ou zero com transporte | Marcado |
+| #19 | Valores fora do domínio do `schema.sql` | Convertidos (sobra_limpa, bovino, requisicao_d1...); CRITICO_DESCONGELAMENTO vira acima_do_limite, com a marca `critico_descongelamento` |
 
-**3.7 e 3.8: tratar as pesagens**
-
-Todas as regras rodam sobre todas as pesagens, mesmo as que não encontram nenhum caso nesta base. O log registra cada uma, para a base de 6 meses já chegar protegida.
+**Tratamento das pesagens (3.7).** As regras rodam sobre as 4.860 pesagens e ficam no log, mesmo quando não acham nenhum caso:
 
 | Regra | Casos | Decisão |
 | --- | --- | --- |
-| Peso negativo | 0 | Peso vira vazio; pesagem inválida |
-| Peso zero com pax ≥ 300 | 0 | Balança não usada, não desperdício zero: peso vira vazio |
-| Acima do produzido (> 500 g/pax, uma refeição inteira por pessoa) | 0 | Peso vira vazio; pesagem inválida. Os dados não trazem o peso produzido, por isso o critério é por pax |
-| Soma do turno acima de 500 g/pax | 0 | Checado |
-| Pax diferente no mesmo turno | 0 | Checado |
-| Temperatura 0,0 °C no resto de prato | 13 | Vira vazio (resto não é aferido) |
-| Resto por pax 0,0 em sobra e pré-preparo | 17 | Vira vazio (não se aplica) |
-| Resto por pax truncado | 2 | Recalculado: peso × 1000 ÷ pax |
-| Sobra abaixo de 60 °C | 2 | Mantidas e marcadas como risco térmico (as duas na Suape) |
-| Custo por kg fora do padrão | 1 | Custo original mantido; `custo_padrao_reais` ao lado |
-| Açougue: PB ≥ PL, FC ≥ 1, perda = soma das partes | 0 | Checado nos 18 lotes |
-| Requisição: entregue maior que o saldo | 1 | Mantida e marcada (ESC-03, extrato de tomate, 04/11) |
+| Peso negativo | 3 | Sinal corrigido (#8) |
+| Peso zero com 300 ou mais refeições servidas | 0 | Balança não usada: peso vira vazio |
+| Pesagem acima de 500 g por refeição servida (acima do produzido) | 0 | Peso vira vazio e a pesagem é marcada |
+| Soma do turno acima de 500 g por refeição | 0 | Checado |
+| Refeições produzidas diferentes no mesmo turno | 0 | Checado |
+| Sobra limpa abaixo de 60 °C | 274 | Mantidas; o risco térmico do turno vem do status sanitário |
+| Preço por kg fora do padrão | 0 | Checado: sobra R$ 14,00; pré-preparo R$ 5,50; resto sem custo (regra do CESIC) |
 
 ### 4. Integrar os dados
 
-As três fontes selecionadas viram uma tabela no grão dia × filial × turno com pesagem. As pesagens válidas são somadas por tipo de descarte no turno (tipo sem pesagem fica vazio, não zero). A filial entra pelo cadastro, e o CMV entra somado por dia × filial.
+O cardápio (2.160 turnos) recebe as pesagens válidas somadas por tipo de descarte, o CMV somado por turno e o cadastro da filial. Depois da limpeza, as três fontes cobrem exatamente os mesmos turnos: nenhum turno fica sem pesagem de resto nem sem CMV.
 
 ### 5. Construir os dados
 
-| Bloco | Variáveis | Como |
-| --- | --- | --- |
-| Calendário | dia do mês, dia da semana, fim de semana, semana ISO | Da data |
-| Turno | turno, ordem do turno | almoco 1, jantar 2, ceia 3 |
-| Tipologia | tipologia, capacidade, meta de CMV | Do cadastro |
-| Sobra limpa | kg, g/pax, menor temperatura, risco térmico | Soma das pesagens de sobra do turno |
-| Resto-ingesta | kg, g/pax, distância até a meta de 35 g | Pesagem de resto do turno |
-| CMV/pax | orçado e realizado por refeição | CMV do dia ÷ pax do dia |
-| Desvios | desvio de CMV (R$ e %), desvio de quantidade | Realizado − orçado, sobre o orçado |
-| Margem | margem bruta do cenário, orçada e realizada | 1 − CMV/pax ÷ R$ 15,40 |
-| Erro de pax | erro em refeições e em % | Pax − mediana da mesma filial e turno |
-| Alvo | `dia_nao_conforme` | Regra da E2 |
-
-Três escolhas que mudam a leitura:
-
-
-- **O CMV não tem turno na origem.** O desvio % do dia vale para todos os turnos do dia; os valores em R$ são rateados pelo peso do turno no pax do dia.
-- **O CMV/pax é parcial.** O CMV registrado cobre de 1 a 6 insumos por dia, não o cardápio inteiro. Por isso o CMV/pax vai de R$ 0,54 a R$ 12,13 e a margem do cenário fica entre 21% e 97%. Serve para comparar turnos, não como margem real.
-- **Margem e erro de pax são aproximações.** Não há faturamento nem pax previsto nos dados. A margem usa como preço a média dos 3 contratos do `schema.sql` (R$ 15,40), e o erro de pax compara o pax com o normal da filial e turno. Nos 3 turnos com uma só observação (jantar de Recife, jantar e ceia da Suape), o erro é 0 por construção.
+| Bloco | Variáveis |
+| --- | --- |
+| Calendário | mês, dia do mês, dia da semana (1 = segunda), fim de semana, semana ISO |
+| Turno e tipologia | ordem do turno; tipologia = segmento (industrial, hospitalar, escolar); tipo de operação; Hot Box |
+| Pax | erro de previsão (previsto − servido) em refeições e %; pax servido do dia; ocupação da capacidade |
+| Pesagens | sobra limpa, pré-preparo, resto e total em kg e em g por refeição servida; distância do resto até a meta; custo do desperdício por pax; menor temperatura da sobra; risco térmico; causa da sobra |
+| CMV e desvios | CMV orçado por pax previsto; peso das proteínas; FC teórico e real médios; CMV realizado por pax; desvio do turno (R$ e %); maior desvio de um insumo; desvio de quantidade |
+| Resultado | CMV orçado sobre o faturamento previsto; CMV % do faturamento; margem bruta; semáforos oficiais; acima da meta da filial |
+| Alvo | as duas condições, o motivo, a cobertura e `dia_nao_conforme` |
 
 ### 6. Formatar as bases
 
-A base modelável é a analítica menos 28 colunas. O motivo de cada uma está no dicionário (coluna "por que fica fora"):
+A base modelável é a analítica menos 33 colunas. O motivo de cada uma está no dicionário (coluna "por que fica fora"):
 
-1. **Regra do plano:** resto-ingesta, desvio de CMV e custo do desperdício.
-2. **Colunas que reconstroem o alvo:** o CMV realizado é o orçado mais o desvio, então qualquer coluna de CMV realizado, quantidade real, FC real ou margem realizada, junto com o orçado, devolve o desvio. Pela mesma lógica sai o desperdício total, que soma o resto.
-3. **Colunas que descrevem o cálculo do alvo:** `alvo_base`, `motivo_alvo`, os indicadores de pesagem de resto e de CMV e a contagem de pesagens.
-4. **Redundantes ou constantes:** código, rótulo, região e cidade repetem a filial; ano, mês e preço do cenário são constantes.
+1. **O que o plano manda tirar:** resto-ingesta, desvio de CMV e custo do desperdício.
+2. **O que reconstrói o alvo:** o custo realizado do turno é a soma do CMV realizado, e realizado − orçado = desvio. Por isso saem CMV realizado, custo do turno, CMV % do faturamento, margem, semáforos, meta, quantidade real e FC real. O desperdício total sai porque soma o resto.
+3. **O que descreve o cálculo do alvo:** as duas flags, o motivo, a cobertura e a contagem de pesagens.
+4. **Redundantes ou constantes:** código, nome e código ERP da filial; ano; mês e dia da semana em texto.
+5. **Diagnóstico depois do serviço:** a causa da sobra.
 
-`data` e `id_filial` ficam na modelável como chaves, para separar treino e teste por tempo ou por filial. Não devem entrar como variáveis.
+`data` e `id_filial` ficam como chaves para separar treino e teste, não como variáveis do modelo.
 
 **Para o Módulo 7:**
 
-- A sobra limpa e a temperatura também são medidas no fim do serviço. Se o modelo for prever antes do turno, elas não estarão disponíveis na hora da previsão.
-- Os vazios são reais (tipo sem pesagem, dia sem CMV). A imputação deve ser feita dentro do pipeline, ajustada só no treino.
-- São 16 linhas e 6 positivos: dá para montar e testar o pipeline, não para tirar conclusões.
+- **Linha de base por turno:** a ceia é não conforme em 100% dos turnos. Isso não é vazamento, é o padrão real. Mesmo assim, um modelo que só aprende "ceia" parece bom sem ajudar a operação, então vale compará-lo com essa linha de base.
+- **Sobra, temperatura, pax servido e erro de pax** são medidos no fim do serviço. Para prever antes do turno, use só o que se sabe antes: calendário, turno, filial, prato, pax previsto, CMV orçado e faturamento previsto.
+- **Separação temporal:** treinar nos primeiros meses e testar nos últimos, e deixar a imputação (pré-preparo vazio em 1.620 turnos) dentro do pipeline.
 
 ### 7. Documentar
 
-O dicionário (`dicionario_dados.md` e `.csv`) traz tipo, unidade, regra e o motivo de cada coluna fora da modelável. O `log_tratamento.csv` registra as 59 decisões, e o notebook confere no fim que `dados_brutos/` não mudou.
+O `dicionario_dados.md` e o `.csv` trazem tipo, unidade, regra e o motivo de cada coluna fora da modelável. O `log_tratamento.csv` registra as 85 decisões (39 tratadas, 32 checadas, 8 pendentes, 4 contornadas e 2 parciais), cada uma com o número do problema da planilha tratada.
 
-## Os 28 problemas da E2 e onde cada um foi tratado
+## Os 22 problemas da E2 e onde cada um foi tratado
 
-O número entre parênteses é a linha `n` de `log_tratamento.csv`.
+| # E2 | Problema | Na E4 |
+| --- | --- | --- |
+| 1 | Linhas 100% duplicadas | 3.1 (#1) |
+| 2 | Turno escrito de vários jeitos | 3.3 a 3.5 e 3.8 (#2) |
+| 3 | Lançamento no turno errado | 3.4 e 3.5 (#3) |
+| 4 | Pax servido 0, vazio ou maior que o previsto | 3.4 e 3.6 (#9) |
+| 5 | Custo do turno negativo ou vazio | 3.6 (#9) |
+| 6 | Senhas legíveis no `schema.sql` | 2: `app_users` não é lido |
+| 7 | Custo unitário 0 e quantidade negativa ou zero | 3.5 (#8, #9) |
+| 8 | FC real menor que 1 | 3.5 (#12) |
+| 9 | Peso negativo e custo vazio | 3.4 (#8, #9) |
+| 10 | Temperatura impossível | 3.4 e 3.8 (#10, #11) |
+| 11 | Unidades misturadas e azeite em galão | 3.8 (#5) |
+| 12 | Item com números de outro item | 3.8 (#15), marcado |
+| 13 | Peso limpo maior que o bruto | 3.8 (#13), marcado |
+| 14 | Entrega maior que o pedido ou o saldo | 3.8 (#14), marcado |
+| 15 | Data dd/mm/aaaa | 3.3 (#7) |
+| 16 | CSVs diferentes das tabelas do banco | 3.4, 3.8 (#19) |
+| 17 | Classe ABC escrita de 7 jeitos | 3.5 (#4) |
+| 18 | Nome da filial com espaços | 3.4 (#6) |
+| 19 | Validade incoerente ou vazia | 3.8 (#16), marcado |
+| 20 | Fornecedor ou lote vazio | 3.8 (#17), marcado |
+| 21 | Tempo de rota incoerente | 3.8 (#18), marcado |
+| 22 | O JSON conta as duplicadas | 1 e 3.1: as contagens das bases são sem duplicadas |
 
-| # | Problema (E2) | Na E4 | Situação |
-| --- | --- | --- | --- |
-| 1 | Dois grupos sem chave comum | Bases só com FIL-*; açougue e requisições ficam nas tabelas limpas (6) | Pendente: de-para do CESIC |
-| 2 | Volume e período curtos | Aviso no notebook e neste README | Pendente: base de 6 meses |
-| 3 | Sem pax previsto | `erro_pax_proxy` (55) | Contornado |
-| 4 | Sem faturamento nem preço por pax | Margem como cenário (57) | Contornado |
-| 5 e 6 | Açougue e requisições fora do layout do JSON | Tabelas limpas seguem o layout real dos arquivos | Tratado |
-| 7 | Senhas no `schema.sql` | `app_users` não é lido; nenhuma saída tem usuários ou senhas (7) | Tratado |
-| 8 | Vitória sem dados | Fica só na tabela de filiais (8) | Tratado |
-| 9 | Tipologia do roteiro ausente | Tipo de operação como tipologia (11) | Contornado |
-| 10 | Temperatura 0,0 °C | Vazio (37) | Tratado |
-| 11 | Resto 0,0 g/pax onde não se aplica | Vazio (38) | Tratado |
-| 12 | Resto com custo zero | Resto medido em kg e g/pax (42) | Tratado |
-| 13 | Custo por kg fora do padrão | `custo_padrao_reais` (41) | Contornado |
-| 14 | Turnos sem pesagem de resto | Alvo usa só o CMV (58) | Tratado |
-| 15 | CMV sem turno | Desvio % do dia + rateio por pax (56) | Tratado |
-| 16 | Dia × filial sem CMV | Alvo usa só o resto (53) | Tratado |
-| 17 | Curva ABC diferente | Recalculada (23) | Tratado |
-| 18 | Status fora do padrão | `status_perda_regra` (26) | Contornado |
-| 19 | Unidades misturadas | kg/un/gl e conversão para kg (29 a 31) | Parcial: volume do galão |
-| 20 | Entrega maior que o saldo | Linha marcada (50) | Pendente: saldo do CESIC |
-| 21 | Nome de filial diferente | Só `id_filial` (16, 24) | Tratado |
-| 22 | Turno com grafias diferentes | Minúsculas (12) | Tratado |
-| 23 | Resto por pax truncado | Recalculado (39) | Tratado |
-| 24 | Categorias fragmentadas | `grupo_insumo` e `tipo_proteina` (17, 18) | Tratado |
-| 25 | Desvio % e FC truncados | Recalculados (20, 21) | Tratado |
-| 26 | Proteínas fora do schema | Domínio do schema (25) | Tratado |
-| 27 | Tipo de movimento fora do schema | Domínio do schema (27) | Tratado |
-| 28 | Turno `geral` | Mantido (28) | Tratado |
+## O que mudou em relação à versão de março
+
+| Antes (base de março, 5 CSVs) | Agora (base de 6 meses, 8 CSVs) |
+| --- | --- |
+| 16 linhas (4 dias, 4 filiais) | 2.160 turnos (180 dias, 5 filiais) |
+| Resto por refeição produzida | Resto por refeição **servida** (regra do CESIC) |
+| Desvio de CMV do dia, rateado entre os turnos | Desvio de CMV **do turno** (o CMV agora tem turno) |
+| Margem de cenário (R$ 15,40, CMV parcial) | CMV % e margem **oficiais**, com o faturamento do cardápio |
+| Erro de pax por proxy (mediana) | Erro de pax **real** (previsto − servido) |
+| Tipologia = tipo de operação | Tipologia = **segmento** (industrial, hospitalar, escolar) |
+| Açougue e requisições sem chave com as filiais | Todas as fontes ligadas por `id_filial` e código ERP |
+| Galão sem conversão | Galão = 5 L |
 
 ## Pendências com o CESIC
 
-1. De-para entre IND-01, HOSP-02, ESC-03 e as filiais FIL-*.
-2. Base de 6 meses, com pax previsto e faturamento ou preço por refeição das filiais.
-3. Volume do galão do azeite (para converter `gl` em L).
-4. Saldo correto do extrato de tomate na ESC-03 em 04/11.
-5. Preço por kg da sobra do registro 1 (R$ 13,50 ou R$ 14,00).
-6. Se `critico_descongelamento` entra no banco ou vira `acima_do_limite`.
-7. Categoria exata da carne de sol (hoje `bovino`, provisório).
+1. Valor correto das 7 entregas acima do pedido ou do saldo (#14).
+2. Números certos das 2 requisições e do lote de azeite em frasco (#15).
+3. Validades vazias ou incoerentes (#16), fornecedor e lote vazios no açougue (#17) e tempos de rota incoerentes (#18).
+4. Os 4 lotes do açougue com peso limpo maior que o bruto (#13).
