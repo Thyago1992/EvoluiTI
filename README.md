@@ -101,7 +101,7 @@ dia_nao_conforme = 0  caso contrário
 | E1 | Compreensão do negócio           | Markdown / PDF | [`E1/`](E1/)                                     | ✅ Base de 6 meses           |
 | E2 | Exploração e qualidade dos dados | Excel          | [`E2/`](E2/)                                     | ✅ Base de 6 meses           |
 | E3 | Integração e consultas           | SQL (DuckDB)   | [`E3/`](E3/)                                     | ✅ Base de 6 meses           |
-| E4 | Preparação das bases             | Python/Jupyter | [`E4/`](E4/)                                     | ⚠️ Ainda na base de março    |
+| E4 | Preparação das bases             | Python/Jupyter | [`E4/`](E4/)                                     | ✅ Base de 6 meses           |
 | E5 | Análise exploratória (EDA)       | Python         | —                                                | ⏳ A fazer                   |
 | E6 | Painel para a diretoria          | Power BI       | —                                                | ⏳ A fazer                   |
 
@@ -142,6 +142,9 @@ EvoluiTI/
 │   ├── E3_consultas_prato_certo.sql
 │   └── resultados_csv/
 ├── E4/                                    # Notebook de preparação
+│   ├── E4_preparacao.ipynb
+│   ├── dicionario_dados.md
+│   └── dados_tratados/                    # Bases analítica e modelável, 8 tabelas limpas e log
 │
 ├── docs/                                  # Base da Sprint 1 (5 CSVs) e schema
 └── analytics/squads/da-evoluiti/
@@ -212,10 +215,16 @@ Get-Content E3\E3_consultas_prato_certo.sql | duckdb prato_certo.duckdb
 
 ### 3. Rode o notebook da E4
 
+Com os mesmos 8 CSVs em `dados_brutos/`:
+
 ```bash
 pip install pandas numpy jupyter
-jupyter nbconvert --to notebook --execute E4/E4_preparacao.ipynb
+jupyter nbconvert --to notebook --execute --inplace E4/E4_preparacao.ipynb
 ```
+
+- ⏱️ Leva poucos segundos
+- 📁 As bases analítica e modelável, as 8 tabelas limpas, o dicionário e o log vão para `E4/dados_tratados/`
+- ✅ O notebook confere que chega nos mesmos números da E3 e para se algo divergir
 
 ### 4. Rode a EDA de qualidade da Sprint 1
 
@@ -297,7 +306,7 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 ## 📌 Pendências
 
 - [ ] Versionar os 8 CSVs da base de 6 meses e o JSON 2.2.0 (`docs/` ainda tem a base da Sprint 1)
-- [ ] Refazer a E4 com a base de 6 meses
+- [x] Refazer a E4 com a base de 6 meses
 - [ ] E5: análise exploratória das hipóteses
 - [ ] E6: painel no Power BI, com tabela de nomes de exibição acentuados
 - [ ] Remover o arquivo vazio `E3/resultados_csv/teste`
