@@ -48,7 +48,7 @@ Cada seção do notebook indica a pergunta do PEA (P1 a P7) e a página do paine
 | H5 · erro de previsão aumenta a sobra | **Em parte:** 24,3 g na faixa de 6% ou mais, como no painel, mas 60 desses 76 turnos estão em 12 dias atípicos |
 | H6 · segmento muda o alvo | **Descartada:** a diferença some dentro do mesmo turno |
 
-**12 dias atípicos**, um a cada ~15 dias: neles, a previsão erra mais e a sobra sobe em todas as filiais, e o almoço de Recife, Suape e Caruaru chega a ~95 g de resto por refeição. A base não diz por quê; **a confirmar com a CESIC**.
+**12 dias atípicos**, um a cada ~15 dias (o Z-Score da [Sprint 3](../analytics/squads/da-evoluiti/03-gold-ml/README.md), calculado sobre o desperdício total por pax, aponta os mesmos 12 dias): neles, a previsão erra mais e a sobra sobe em todas as filiais, e o almoço de Recife, Suape e Caruaru chega a ~95 g de resto por refeição. A base não diz por quê; **a confirmar com a CESIC**.
 
 ## Pontos a confirmar com a CESIC
 
