@@ -11,7 +11,7 @@ Projeto Integrador APONTI · Desafio CESIC / GastroCore ERP · Módulo 3 · vers
 
 ## Como rodar
 
-Na raiz do projeto, com os 8 CSVs originais em `dados_brutos/` e a pasta `dados_tratados/` criada:
+Na raiz do projeto (os 8 CSVs originais já estão em `dados_brutos/`), com a pasta `dados_tratados/` criada:
 
 ```
 duckdb prato_certo.duckdb < E3/E3_consultas_prato_certo.sql
