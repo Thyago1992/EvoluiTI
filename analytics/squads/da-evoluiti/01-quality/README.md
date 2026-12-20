@@ -1,7 +1,7 @@
-# Sprint 1 · 01-quality: exploração dos 5 CSVs do GastroCore
+# Sprint 1 · 01-quality: Data Quality Gate e exploração dos CSVs do GastroCore
 
 > Análise exploratória dos dados sintéticos, antes de qualquer modelo: perfil de cada arquivo, comportamento dos números, o que parece estranho e as perguntas para validar com a nutricionista RT.
-> Complementa o [Guia de Localização da Sprint 1](../../../../GUIA_LOCALIZACAO_SPRINT1.md), que já traz o dicionário das colunas e o checklist de limpeza. Aqui não repetimos o dicionário: o foco é o que os números mostram.
+> O dicionário de dados validado está em [`Dicionário de Dados do GastroCore.md`](<../../../../Dicionário de Dados do GastroCore.md>), na raiz. Aqui não repetimos o dicionário: o foco é o gate e o que os números mostram.
 
 ## Resumo
 

@@ -5,6 +5,7 @@ Análise de dados de desperdício e custo de insumos em refeições coletivas, d
 ![Status](https://img.shields.io/badge/status-E1%20a%20E6%20entregues-brightgreen)
 ![Base](https://img.shields.io/badge/base-6%20meses-blue)
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-analytics-4169E1?logo=postgresql&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-explora%C3%A7%C3%A3o-217346?logo=microsoftexcel&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-painel-F2C811?logo=powerbi&logoColor=black)
@@ -121,7 +122,8 @@ As entregas E1 a E6 seguem o roteiro do APONTI. As sprints da CESIC ficam em `an
 
 ### Análise e Dados
 
-- ✅ DuckDB 1.1+ (testado em 1.1.3 e 2.0.1)
+- ✅ DuckDB 1.1+ (testado em 1.1.3 e 2.0.1): Bronze, Silver e Gold da E3 e da E6
+- ✅ PostgreSQL 14+ (testado no 16): schema `analytics` e views das Sprints 2 e 3
 - ✅ Python 3 com pandas e NumPy
 - ✅ SciPy (testes estatísticos da E5)
 - ✅ Jupyter Notebook
@@ -137,7 +139,8 @@ As entregas E1 a E6 seguem o roteiro do APONTI. As sprints da CESIC ficam em `an
 
 ### Metodologia
 
-- ✅ Arquitetura Medallion: bronze → qualidade (silver) → visão do grão (gold)
+- ✅ Arquitetura Medallion: bronze → qualidade (silver) → camada Gold em modelo estrela (E6), publicada no schema `analytics` do PostgreSQL (Sprint 2)
+- ✅ Sprints da CESIC organizadas em `analytics/squads/da-evoluiti/`, com branches `sprint-<S>/da-evoluiti/<tema>`
 - ✅ CRISP-DM nas etapas E1 a E6
 
 ## 🏗 Estrutura do Repositório
@@ -457,7 +460,10 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - 📄 [E6 · Planejamento Estratégico - Analytics (PDF)](E6/E6_PEA_Prato_Certo.pdf)
 - 📄 [E6 · Medidas DAX documentadas](E6/E6_medidas_dax.md)
 - 📄 [Diagnóstico do Modelo de Dados do GastroCore](<Dicionário de Dados do GastroCore.md>)
-- 📄 [Sprint 1 · EDA de qualidade](analytics/squads/da-evoluiti/01-quality/README.md)
+- 📄 [Sprint 1 · EDA de qualidade e Data Quality Gate](analytics/squads/da-evoluiti/01-quality/README.md)
+- 📄 [Sprint 2 · Star schema `analytics` no PostgreSQL](analytics/squads/da-evoluiti/02-star-schema/README.md)
+- 📄 [Sprint 3 · Views Gold, Curva ABC e Z-Score](analytics/squads/da-evoluiti/03-gold-ml/README.md)
+- 📄 [Sprint 4 · BI Executivo](analytics/squads/da-evoluiti/04-bi/README.md)
 - 📄 [Perguntas para a nutricionista RT](analytics/squads/da-evoluiti/01-quality/perguntas_rt.md)
 
 ## 📝 Licença

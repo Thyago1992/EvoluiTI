@@ -58,6 +58,8 @@ Se quiser montar tudo do zero, siga as seções 4 a 7.
 | `tema_prato_certo.json` | Tema de cores do painel (verde, âmbar e vermelho das faixas oficiais) |
 | `README.md` | Este guia |
 
+> **PostgreSQL:** as mesmas 11 tabelas também podem ser publicadas no schema `analytics` do PostgreSQL ([Sprint 2](../analytics/squads/da-evoluiti/02-star-schema/README.md)), com as views e algoritmos da [Sprint 3](../analytics/squads/da-evoluiti/03-gold-ml/README.md). O [README da Sprint 4](../analytics/squads/da-evoluiti/04-bi/README.md) explica como trocar a fonte do painel dos CSVs para `analytics.*`.
+
 ---
 
 ## 2. O modelo estrela
