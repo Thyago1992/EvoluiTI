@@ -4,7 +4,7 @@ Projeto Integrador APONTI · Desafio CESIC / GastroCore ERP · base de 6 meses (
 
 O painel responde, em uma tela por assunto, à pergunta do projeto: **onde nasce o desperdício e o gasto acima do previsto**. Ele usa um modelo estrela com 5 dimensões e 6 fatos, gerado em SQL a partir da camada de qualidade da E3.
 
-O Power BI Desktop só roda no Windows, então o arquivo `.pbix` é montado por você. Este guia traz tudo pronto para copiar e colar: as consultas de carga, os relacionamentos, as medidas DAX, o tema de cores, o desenho das 7 páginas e os números para conferir. A montagem leva de 3 a 4 horas.
+O painel pronto é o `E6_Prato_Certo.pbix` (8 páginas). Para usá-lo, siga a seção 0. Se quiser montar do zero, este guia traz tudo para copiar e colar: as consultas de carga, os relacionamentos, as 106 medidas DAX, o tema de cores, o desenho das 8 páginas e os números para conferir. O relatório didático (`E6_relatorio_painel.pdf`) explica cada página em linguagem simples.
 
 ---
 
@@ -17,7 +17,7 @@ O Power BI Desktop só roda no Windows, então o arquivo `.pbix` é montado por 
 4. [Carregar no Power BI](#4-carregar-no-power-bi)
 5. [Relacionamentos e ajustes do modelo](#5-relacionamentos-e-ajustes-do-modelo)
 6. [Medidas DAX](#6-medidas-dax)
-7. [As 7 páginas do painel](#7-as-7-páginas-do-painel)
+7. [As 8 páginas do painel](#7-as-8-páginas-do-painel)
 8. [Conferência dos números](#8-conferência-dos-números)
 9. [Cuidados de leitura](#9-cuidados-de-leitura)
 
@@ -49,7 +49,7 @@ Se quiser montar tudo do zero, siga as seções 4 a 7.
 | --- | --- |
 | `E6_gold.sql` | Cria as 11 tabelas Gold a partir da E3, confere os totais e grava os CSVs |
 | `dados_gold/*.csv` | As 11 tabelas prontas para o Power BI (UTF-8, vírgula, ponto decimal, datas AAAA-MM-DD) |
-| `E6_Prato_Certo.pbix` | Painel pronto, com as 7 páginas (precisa do passo 3 da seção 0) |
+| `E6_Prato_Certo.pbix` | Painel pronto, com as 8 páginas (precisa dos passos 3 e 6 da seção 0) |
 | `E6_modelo.tmdl` | Script com as 78 medidas e os 5 relacionamentos da `dim_tempo`, para colar na Exibição TMDL |
 | `E6_alertas.tmdl` | Script com as 28 medidas de alertas, comensais e anomalias (Z-score), para a Exibição TMDL |
 | `E6_medidas_dax.md` | As 106 medidas DAX documentadas (nome, o que calcula, formato e fórmula) |
@@ -758,7 +758,7 @@ Período selecionado =
 
 ---
 
-## 7. As 7 páginas do painel
+## 7. As 8 páginas do painel
 
 Tela 16:9 (1280 × 720). Em todas as páginas, a faixa de cima tem o título, a medida `Período selecionado` num cartão de texto e os filtros (segmentações):
 
@@ -767,7 +767,7 @@ Tela 16:9 (1280 × 720). Em todas as páginas, a faixa de cima tem o título, a 
 | Mês | `dim_tempo[mes_rotulo]` | Lista suspensa, seleção múltipla |
 | Unidade | `dim_unidade[nome_curto]` | Lista suspensa |
 | Segmento | `dim_unidade[segmento]` | Botões |
-| Turno | `dim_turno[turno_nome]` | Botões (fora das páginas 5 e 6) |
+| Turno | `dim_turno[turno_nome]` | Botões (fora das páginas 6 e 7) |
 
 Para os filtros valerem em todas as páginas: **Exibir → Sincronizar segmentações**.
 
@@ -814,7 +814,22 @@ Para os filtros valerem em todas as páginas: **Exibir → Sincronizar segmenta�
 | Centro abaixo | Colunas clusterizadas | Eixo `dim_unidade[segmento]`; valor `CMV %` | Cor por `Cor CMV %` |
 | Direita abaixo | Tabela | `dim_receita[nome_receita]` · `Faturamento` · `CMV %` · `Desvio de CMV %` · `% não conforme` | Filtro: `id_receita` ≠ 0. Ícones ou cor no CMV % por `Cor CMV %` |
 
-### Página 4 · Insumos e Curva ABC
+### Página 4 · Comensais
+
+*Pergunta: o previsto bate com o servido? O erro de previsão custa sobra?*
+
+| Posição | Visual | Campos | Formatação |
+| --- | --- | --- | --- |
+| Linha 1 (6 cartões) | Cartão | `Pax previsto` · `Pax servido` · `Erro de previsão %` · `Taxa de comparecimento %` · `Ocupação da capacidade %` · `Turnos com erro de 6% ou mais` | — |
+| Esquerda acima | Gráfico de linhas | Eixo `dim_tempo[mes_rotulo]`; valores `Pax previsto por dia` e `Pax servido por dia` | Título: "Refeições por dia: previsto × servido (média de cada mês)" |
+| Direita acima | Barras clusterizadas | Eixo `dim_unidade[nome_curto]`; valor `Erro de previsão %` | — |
+| Esquerda abaixo | Colunas clusterizadas | Eixo `fato_cardapio[faixa_erro_pax]`; valor `Sobra limpa (g/pax)` | Título: "Quanto mais erra a previsão, mais sobra (g/pax)" |
+| Centro abaixo | Matriz | Linhas `dim_unidade[nome_curto]`; colunas `dim_turno[turno_nome]`; valor `Erro de previsão %` | — |
+| Direita abaixo | Tabela | `dim_unidade[nome_curto]` · `Pax previsto` · `Pax servido` · `Taxa de comparecimento %` · `Ocupação da capacidade %` | Título: "Comensais por unidade" |
+
+As medidas desta página estão na pasta `10. Comensais` (Script 2).
+
+### Página 5 · Insumos e Curva ABC
 
 *Pergunta: quais insumos explicam o gasto acima do previsto? A ficha técnica está certa?*
 
@@ -827,7 +842,7 @@ Para os filtros valerem em todas as páginas: **Exibir → Sincronizar segmenta�
 | Centro abaixo | Barras clusterizadas | Eixo `dim_insumo[nome_insumo]`; valores `FC da ficha (médio)` e `FC real (médio)` | Título: "O FC real passa da ficha em todos os insumos" (hipótese H4) |
 | Direita abaixo | Barras clusterizadas | Eixo `fato_consumo[motivo_desvio]`; valor `Desvio por insumo (R$)` | Ordenar do maior para o menor |
 
-### Página 5 · Açougue e estoque
+### Página 6 · Açougue e estoque
 
 *Pergunta: quanto se perde ao limpar a carne e quanto dinheiro está parado em lotes vencidos?*
 
@@ -843,7 +858,7 @@ Sem o filtro de turno (**Editar interações**). O filtro de mês age no açougu
 | Esquerda abaixo | Tabela | `fato_proteinas[fornecedor]` · `Lotes processados` · `Perda no açougue %` · `% lotes acima do limite` | Ordenar pela perda |
 | Direita abaixo | Tabela | `fato_estoque[item]` · `dim_unidade[nome_curto]` · `fato_estoque[data_validade]` · `fato_estoque[dias_para_vencer]` · `Valor em estoque` · `fato_estoque[status_estoque]` | Filtro do visual: status Vencido ou Vencendo. Ordenar por dias para vencer |
 
-### Página 6 · Segurança térmica
+### Página 7 · Segurança térmica
 
 *Pergunta: a comida está na temperatura certa, inclusive a transportada?*
 
@@ -857,18 +872,25 @@ Sem o filtro de turno: em **Formatar → Editar interações**, desligue a segme
 | Esquerda abaixo | Gráfico de dispersão | Detalhes `fato_termometria[id_afericao]`; X `tempo_rota_min` (**Não resumir**); Y `temperatura_c` (**Não resumir**); legenda `fato_termometria[conforme]` | Filtro do visual: `equipamento` = "Expedição Hot Box". **Analytics → Linha constante Y = 65** |
 | Direita abaixo | Gráfico de linhas | Eixo `dim_tempo[mes_rotulo]`; valor `Conformidade térmica %`; legenda `fato_termometria[cadeia_termica]` | — |
 
-### Página 7 · Detalhe dos turnos
+### Página 8 · Não conformes e anomalias
 
-*Pergunta: quais turnos, exatamente, ficaram fora da meta?*
+*Pergunta: quais turnos ficaram fora da meta? Quais fogem do padrão da própria filial e turno?*
+
+| Posição | Visual | Campos | Formatação |
+| --- | --- | --- | --- |
+| Linha 1 (4 cartões) | Cartão | `Turnos não conformes` · `% não conforme` · `Anomalias de resto` · `Anomalias de desvio` | Número em vermelho por `Cor alerta anomalias resto` e `Cor alerta anomalias desvio` |
+| Direita acima | Colunas clusterizadas | Eixo `dim_unidade[nome_curto]`; valores `Anomalias de resto` e `Anomalias de desvio` | Título: "Anomalias por unidade (fora do padrão da própria filial e turno)" |
+
+A anomalia compara cada turno com o normal da **mesma filial e do mesmo turno** nos 180 dias (Z-score acima de +2, medidas da pasta `11. Anomalias`). A matriz e a tabela abaixo seguem o desenho original; a tabela ganha as colunas `Z resto (g/pax)` e `Z desvio CMV`, com fundo por `Fundo alerta Z resto` e `Fundo alerta Z desvio`.
 
 | Posição | Visual | Campos | Formatação |
 | --- | --- | --- | --- |
 | Acima | Matriz | Linhas `dim_unidade[nome_curto]` e, abaixo, `dim_turno[turno_nome]`; colunas `dim_tempo[mes_rotulo]`; valor `% não conforme` | **Cor da tela de fundo → Escala de cores** (verde no mínimo, vermelho no máximo) |
 | Abaixo | Tabela | `dim_tempo[data]` · `dim_unidade[nome_curto]` · `dim_turno[turno_nome]` · `dim_receita[nome_receita]` · `Pax previsto` · `Pax servido` · `Resto-ingesto (g/pax)` · `Desvio de CMV %` · `fato_cardapio[motivo_alvo]` | Filtro do visual: `fato_cardapio[dia_nao_conforme]` = 1. Ordenar por resto, do maior para o menor. Cor do resto por `Cor resto` |
 
-**Drill-through:** em **Construir visual → Drill-through**, arraste `dim_unidade[nome_curto]` e `dim_turno[turno_nome]`. Em qualquer gráfico das outras páginas, clique com o botão direito numa filial ou turno → **Drill-through → Detalhe dos turnos**.
+**Drill-through:** em **Construir visual → Drill-through**, arraste `dim_unidade[nome_curto]` e `dim_turno[turno_nome]`. Em qualquer gráfico das outras páginas, clique com o botão direito numa filial ou turno → **Drill-through → Não conformes e anomalias**.
 
-**Dica de navegação:** na página 1, adicione 6 botões (**Inserir → Botões → Navegador de páginas**) para levar às outras páginas.
+**Dica de navegação:** na página 1, adicione 7 botões (**Inserir → Botões → Navegador de páginas**) para levar às outras páginas.
 
 ---
 
@@ -981,6 +1003,19 @@ Com **todos os filtros limpos**, o painel tem de mostrar estes valores. Eles sã
 > A E3 mostra a sobra por faixa de erro de pax como **média dos turnos** (15,2 / 15,7 / 15,9 / 23,2). O painel mostra a **razão das somas** (kg total ÷ pax total), por isso a última faixa dá 24,3. As duas leituras apontam o mesmo salto.
 
 > **Detalhe da E5.** 60 dos 76 turnos com erro de 6% ou mais caem em 12 dias atípicos (um a cada ~15 dias). Fora desses dias, a sobra fica entre 15,0 e 15,7 g em todas as faixas. Por isso a E5 dá a H5 como **confirmada em parte**: errar a previsão custa sobra, mas o erro grande se concentra nesses dias.
+
+### Comensais e anomalias
+
+| Indicador | Valor |
+| --- | --- |
+| Pax previsto / servido | 1.394.540 / 1.346.843 |
+| Erro de previsão % / taxa de comparecimento | 3,4% / 96,6% |
+| Ocupação da capacidade | 53,4% |
+| Turnos com erro de 6% ou mais | 76 |
+| Anomalias de resto / de desvio (Z acima de +2) | 36 / 30 (todas entre os não conformes) |
+| Maior resto entre as anomalias | 107,8 g (Recife, 22/09), Z de +4,5 |
+
+> A E5 (seção 9 do `E5_eda.ipynb`) recalcula 18 desses números a partir da base da E4, e todos batem.
 
 ---
 
