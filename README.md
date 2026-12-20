@@ -106,6 +106,17 @@ dia_nao_conforme = 0  caso contrário
 | E5 | Análise exploratória (EDA)       | Python         | [`E5/`](E5/)                                     | ✅ Base de 6 meses           |
 | E6 | Painel para a diretoria          | Power BI       | [`E6/`](E6/)                                     | ✅ 8 páginas, 106 medidas    |
 
+## 🗂 Sprints do squad
+
+As entregas E1 a E6 seguem o roteiro do APONTI. As sprints da CESIC ficam em `analytics/squads/da-evoluiti/`:
+
+| Sprint | Pasta | O que tem | Situação |
+|--------|-------|-----------|----------|
+| 1 · Diagnóstico, Dicionário e Data Quality Gate | [`01-quality/`](analytics/squads/da-evoluiti/01-quality/) | `dq_gate.py` com PB ≥ PL, FC ≥ 1, vencidos, ruptura e chaves órfãs; dicionário em `Dicionário de Dados do GastroCore.md` | ✅ |
+| 2 · Medallion e Star Schema | [`02-star-schema/`](analytics/squads/da-evoluiti/02-star-schema/) | Schema `analytics` no PostgreSQL, idempotente (`IF NOT EXISTS` e `ON CONFLICT`) | ✅ · Kardex pendente |
+| 3 · Gold, Views e Algoritmos | [`03-gold-ml/`](analytics/squads/da-evoluiti/03-gold-ml/) | `vw_cmv_planejado_vs_real`, desperdício e conformidade térmica, Curva ABC 80/15/5, Z-Score | ✅ · previsão de compras pendente |
+| 4 · BI Executivo e Demo Day | [`04-bi/`](analytics/squads/da-evoluiti/04-bi/) | Painel Power BI da E6 e como ligá-lo ao schema `analytics` | ✅ · plano de economia pendente |
+
 ## 🛠 Tecnologias Utilizadas
 
 ### Análise e Dados
@@ -162,10 +173,10 @@ EvoluiTI/
 │
 ├── docs/                                  # Base da Sprint 1 (5 CSVs), schema.sql e schema JSON
 └── analytics/squads/da-evoluiti/
-    └── 01-quality/                        # EDA de qualidade da Sprint 1
-        ├── eda_01_quality.py
-        ├── outputs/
-        └── figs/
+    ├── 01-quality/                        # Sprint 1: EDA de qualidade e Data Quality Gate (dq_gate.py)
+    ├── 02-star-schema/                    # Sprint 2: schema analytics no PostgreSQL
+    ├── 03-gold-ml/                        # Sprint 3: views, Curva ABC e Z-Score
+    └── 04-bi/                             # Sprint 4: painel e conexão ao analytics
 ```
 
 ## 🗄 Os Dados
@@ -200,6 +211,7 @@ filiais.codigo_erp_unidade →  kitchen_units.code (IND-01, HOSP-02, ESC-03)
 - **SQL (E3):** DuckDB 1.1 ou superior, na linha de comando ou no DBeaver
 - **Python (E4, E5 e Sprint 1):** Python 3 e `pip`
 - **Power BI (E6):** Power BI Desktop (Windows)
+- **Sprints 2 e 3:** PostgreSQL 14 ou superior (testado no 16) e `psql`
 
 ### 1. Clone o repositório
 
@@ -267,7 +279,20 @@ duckdb prato_certo.duckdb < E6/E6_gold.sql
 - ✅ O script confere 17 totais contra a E3
 - 📊 Abra o `E6/E6_Prato_Certo.pbix` no Power BI Desktop (Windows) e siga a seção 0 do [README da E6](E6/README.md)
 
-### 6. Rode a EDA de qualidade da Sprint 1
+### 6. Rode as sprints do squad
+
+```bash
+python analytics/squads/da-evoluiti/01-quality/dq_gate.py                       # Sprint 1: Data Quality Gate
+createdb prato_certo
+psql -d prato_certo -f analytics/squads/da-evoluiti/02-star-schema/01_analytics_schema.sql
+psql -d prato_certo -f analytics/squads/da-evoluiti/02-star-schema/02_carga_gold.sql    # Sprint 2
+psql -d prato_certo -f analytics/squads/da-evoluiti/03-gold-ml/01_views_gold.sql
+psql -d prato_certo -f analytics/squads/da-evoluiti/03-gold-ml/02_conferencia.sql       # Sprint 3
+```
+
+- ✅ A conferência da Sprint 3 compara 15 números com a E3 e o painel e para se algum divergir
+
+### 7. Rode a EDA de qualidade da Sprint 1
 
 ```bash
 pip install pandas matplotlib
@@ -384,7 +409,10 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - [x] E6: painel no Power BI, com nomes de exibição acentuados, camada Gold, relatório e PEA
 - [ ] Atualizar o relatório analítico da E5 em Word com os resultados do notebook novo
 - [ ] Remover os arquivos vazios `E3/resultados_csv/teste` e `E6/teste`
-- [ ] Definir com a CESIC a regra do prejuízo evitável e da lista semanal de compras (Gold)
+- [ ] Sprint 2: Kardex (`stock_movements`) sem dados; definir a fonte do consumo real diário por unidade
+- [ ] Sprint 3: Previsão de Compras Sazonal; definir o per capita e o estoque válido
+- [ ] Sprint 4: plano de economia em R$ e kg para o Demo Day; definir a meta (o mesmo "prejuízo evitável" do PEA)
+- [ ] Sprint 4: trocar a fonte do painel dos CSVs para o schema `analytics` do PostgreSQL
 - [ ] Resolver os 42 valores pendentes com a CESIC
 - [ ] Validar com a CESIC os 150 turnos de fim de semana com menos de 150 pax e CMV de 48%
 - [ ] Módulo 7: árvore de decisão com a base modelável da E4, comparada com a linha de base "ceia = não conforme"

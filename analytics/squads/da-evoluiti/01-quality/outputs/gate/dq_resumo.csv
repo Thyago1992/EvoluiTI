@@ -1,0 +1,15 @@
+codigo,regra,fonte,obrigatoria,verificadas,inconsistencias,resultado,tratamento
+R01,PB >= PL (peso bruto maior ou igual ao limpo),proteinas,sim,438,4,reprovado,Lançamento marcado como inválido; fora das médias de perda e FC
+R02,FC >= 1 no açougue,proteinas,sim,438,4,reprovado,Vem do PB < PL: mesmo tratamento da R01
+R03,FC >= 1 no consumo (ficha e real),consumo,sim,8644,4,reprovado,FC real recalculado (FC ficha × qtd real ÷ qtd prevista)
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,sim,130,7,reprovado,Status 'vencido'; entra no valor em risco do painel
+R05,Lote vencido entregue em requisição,requisicoes,sim,438,1,reprovado,Marcado para auditoria
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,sim,130,8,reprovado,Flag abaixo_do_minimo na fato_estoque
+R07,Zero chaves órfãs (id_filial e unidade ERP contra o cadastro),7 fontes × filiais,sim,20819,0,aprovado,Nenhum tratamento necessário
+R08,Pesagem ou consumo sem turno no cardápio (dia × filial × turno),"desperdicio, consumo",sim,13508,1,reprovado,Turno corrigido pelo cardápio (pax previsto ou faturamento do turno)
+X01,Linha 100% duplicada,8 fontes,não,20824,17,alerta,Segunda ocorrência removida
+X02,Data fora do padrão AAAA-MM-DD,cardapio,não,2162,3,alerta,Convertida de DD/MM/AAAA
+X03,Saldo de estoque negativo,estoque,não,130,2,alerta,Sinal corrigido
+X04,FC diferente de PB ÷ PL,proteinas,não,438,0,aprovado,Recalculado
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,não,438,129,alerta,Informativo: é o gatilho da solicitação de compra
+X06,Validade antes do recebimento,estoque,não,130,2,alerta,Pendente com a CESIC; fora do valor vencido
