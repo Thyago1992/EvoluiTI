@@ -14,10 +14,10 @@ Projeto Integrador APONTI · Desafio CESIC / GastroCore ERP · Módulo 3 · vers
 Na raiz do projeto, com os 8 CSVs originais em `dados_brutos/` e a pasta `dados_tratados/` criada:
 
 ```
-duckdb prato_certo.duckdb < sql/E3_consultas_prato_certo.sql
+duckdb prato_certo.duckdb < E3/E3_consultas_prato_certo.sql
 ```
 
-As consultas rodam e os 22 CSVs são gravados em `dados_tratados/`. Funciona no DuckDB 1.1 ou superior (testado em 1.1.3 e 2.0.1), pela linha de comando ou num cliente como o DBeaver. Leva cerca de 3 segundos.
+As consultas rodam e os 22 CSVs são gravados em `dados_tratados/`. Depois, a E4 confere suas bases com esses resultados e o `E6/E6_gold.sql` monta a camada Gold no mesmo banco. Funciona no DuckDB 1.1 ou superior (testado em 1.1.3 e 2.0.1), pela linha de comando ou num cliente como o DBeaver. Leva cerca de 3 segundos.
 
 Para abrir um CSV no Excel com os acentos certos: Dados > Obter Dados > De Texto/CSV. O Power BI lê direto.
 

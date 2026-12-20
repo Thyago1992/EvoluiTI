@@ -2,7 +2,7 @@
 
 Análise de dados de desperdício e custo de insumos em refeições coletivas, desenvolvida no **Projeto Integrador APONTI** para o desafio **CESIC Tecnologias / GastroCore ERP**.
 
-![Status](https://img.shields.io/badge/status-em%20andamento-yellow)
+![Status](https://img.shields.io/badge/status-E1%20a%20E6%20entregues-brightgreen)
 ![Base](https://img.shields.io/badge/base-6%20meses-blue)
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white)
@@ -91,7 +91,8 @@ dia_nao_conforme = 0  caso contrário
 
 - ✅ **O turno é o fator mais forte:** a ceia passa da meta em todos os turnos (48,5 g por refeição).
 - ✅ **Proteínas** respondem por 76,6% da perda em R$ do CMV.
-- ✅ **Erro de pax ≥ 6%** vem com 23,2 g de sobra por refeição, contra 15 a 16 g nos demais.
+- ✅ **Erro de pax ≥ 6%** vem com 24,3 g de sobra por refeição, contra 15 a 16 g nos demais, mas 60 desses 76 turnos caem em **12 dias atípicos** (um a cada ~15 dias).
+- ✅ **A ficha técnica subestima a perda:** o fator de correção real passa o da ficha em todos os 12 insumos.
 - ✅ **O desvio de CMV quase não varia** (7,4% a 7,9%): quem move o alvo é o resto-ingesto.
 
 ## 📦 Entregas
@@ -103,7 +104,18 @@ dia_nao_conforme = 0  caso contrário
 | E3 | Integração e consultas           | SQL (DuckDB)   | [`E3/`](E3/)                                     | ✅ Base de 6 meses           |
 | E4 | Preparação das bases             | Python/Jupyter | [`E4/`](E4/)                                     | ✅ Base de 6 meses           |
 | E5 | Análise exploratória (EDA)       | Python         | [`E5/`](E5/)                                     | ✅ Base de 6 meses           |
-| E6 | Painel para a diretoria          | Power BI       | -                                                | ⏳ A fazer                   |
+| E6 | Painel para a diretoria          | Power BI       | [`E6/`](E6/)                                     | ✅ 8 páginas, 106 medidas    |
+
+## 🗂 Sprints do squad
+
+As entregas E1 a E6 seguem o roteiro do APONTI. As sprints da CESIC ficam em `analytics/squads/da-evoluiti/`:
+
+| Sprint | Pasta | O que tem | Situação |
+|--------|-------|-----------|----------|
+| 1 · Diagnóstico, Dicionário e Data Quality Gate | [`01-quality/`](analytics/squads/da-evoluiti/01-quality/) | `dq_gate.py` com PB ≥ PL, FC ≥ 1, vencidos, ruptura e chaves órfãs; dicionário em `Dicionário de Dados do GastroCore.md` | ✅ |
+| 2 · Medallion e Star Schema | [`02-star-schema/`](analytics/squads/da-evoluiti/02-star-schema/) | Schema `analytics` no PostgreSQL, idempotente (`IF NOT EXISTS` e `ON CONFLICT`) | ✅ · Kardex pendente |
+| 3 · Gold, Views e Algoritmos | [`03-gold-ml/`](analytics/squads/da-evoluiti/03-gold-ml/) | `vw_cmv_planejado_vs_real`, desperdício e conformidade térmica, Curva ABC 80/15/5, Z-Score | ✅ · previsão de compras pendente |
+| 4 · BI Executivo e Demo Day | [`04-bi/`](analytics/squads/da-evoluiti/04-bi/) | Painel Power BI da E6 e como ligá-lo ao schema `analytics` | ✅ · plano de economia pendente |
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -147,15 +159,24 @@ EvoluiTI/
 │   ├── dicionario_dados.md
 │   └── dados_tratados/                    # Bases analítica e modelável, 8 tabelas limpas e log
 ├── E5/                                    # Análise exploratória (EDA)
-│   ├── EDA_Desperdicio_CMV_Pernambuco.ipynb
-│   └── Relatorio_Analitico_EDA_Desperdicio_CMV_Pernambuco.docx
+│   ├── E5_eda.ipynb                       # EDA que lê a base da E4 (versão que vale)
+│   ├── resultados/                        # Hipóteses, bivariadas e dias atípicos
+│   └── EDA_... .ipynb e Relatorio_... .docx  # Versão anterior, mantida para histórico
+├── E6/                                    # Painel Power BI
+│   ├── E6_Prato_Certo.pbix
+│   ├── E6_gold.sql                        # Camada Gold: 5 dimensões e 6 fatos
+│   ├── dados_gold/                        # As 11 tabelas Gold em CSV
+│   ├── E6_modelo.tmdl · E6_alertas.tmdl   # Medidas DAX e relacionamentos
+│   ├── E6_medidas_dax.md                  # As 106 medidas documentadas
+│   ├── E6_relatorio_painel.pdf            # Relatório didático do painel
+│   └── E6_PEA_Prato_Certo.pdf             # Planejamento Estratégico - Analytics
 │
 ├── docs/                                  # Base da Sprint 1 (5 CSVs), schema.sql e schema JSON
 └── analytics/squads/da-evoluiti/
-    └── 01-quality/                        # EDA de qualidade da Sprint 1
-        ├── eda_01_quality.py
-        ├── outputs/
-        └── figs/
+    ├── 01-quality/                        # Sprint 1: EDA de qualidade e Data Quality Gate (dq_gate.py)
+    ├── 02-star-schema/                    # Sprint 2: schema analytics no PostgreSQL
+    ├── 03-gold-ml/                        # Sprint 3: views, Curva ABC e Z-Score
+    └── 04-bi/                             # Sprint 4: painel e conexão ao analytics
 ```
 
 ## 🗄 Os Dados
@@ -188,7 +209,9 @@ filiais.codigo_erp_unidade →  kitchen_units.code (IND-01, HOSP-02, ESC-03)
 ### Pré-requisitos
 
 - **SQL (E3):** DuckDB 1.1 ou superior, na linha de comando ou no DBeaver
-- **Python (E4 e Sprint 1):** Python 3 e `pip`
+- **Python (E4, E5 e Sprint 1):** Python 3 e `pip`
+- **Power BI (E6):** Power BI Desktop (Windows)
+- **Sprints 2 e 3:** PostgreSQL 14 ou superior (testado no 16) e `psql`
 
 ### 1. Clone o repositório
 
@@ -230,17 +253,46 @@ jupyter nbconvert --to notebook --execute --inplace E4/E4_preparacao.ipynb
 - 📁 As bases analítica e modelável, as 8 tabelas limpas, o dicionário e o log vão para `E4/dados_tratados/`
 - ✅ O notebook confere que chega nos mesmos números da E3 e para se algo divergir
 
-### 4. Abra a EDA da E5
+### 4. Rode a EDA da E5
+
+Depois da E4:
 
 ```bash
 pip install pandas numpy scipy matplotlib jupyter
-jupyter notebook E5/EDA_Desperdicio_CMV_Pernambuco.ipynb
+jupyter nbconvert --to notebook --execute --inplace E5/E5_eda.ipynb
 ```
 
-- 📓 O notebook já está executado, com as tabelas e os 5 gráficos
-- ⚠️ Ele parte das tabelas agregadas do relatório em Word. Para recalcular direto das 2.160 linhas, descomente a leitura de `gastrocore_consolidado_tratado.xlsx` na seção de leitura dos dados
+- 📓 Lê a base analítica e as tabelas limpas da E4; nada é digitado à mão
+- ✅ Confere a base com a E3 e 18 números do painel E6, e para se algo divergir
+- 📁 Grava as hipóteses, as bivariadas e os dias atípicos em `E5/resultados/`
 
-### 5. Rode a EDA de qualidade da Sprint 1
+### 5. Gere a camada Gold e abra o painel da E6
+
+Depois da E3, no mesmo banco:
+
+```bash
+mkdir -p dados_gold
+duckdb prato_certo.duckdb < E6/E6_gold.sql
+```
+
+- 📁 As 11 tabelas saem em `dados_gold/` (cópias versionadas em `E6/dados_gold/`)
+- ✅ O script confere 17 totais contra a E3
+- 📊 Abra o `E6/E6_Prato_Certo.pbix` no Power BI Desktop (Windows) e siga a seção 0 do [README da E6](E6/README.md)
+
+### 6. Rode as sprints do squad
+
+```bash
+python analytics/squads/da-evoluiti/01-quality/dq_gate.py                       # Sprint 1: Data Quality Gate
+createdb prato_certo
+psql -d prato_certo -f analytics/squads/da-evoluiti/02-star-schema/01_analytics_schema.sql
+psql -d prato_certo -f analytics/squads/da-evoluiti/02-star-schema/02_carga_gold.sql    # Sprint 2
+psql -d prato_certo -f analytics/squads/da-evoluiti/03-gold-ml/01_views_gold.sql
+psql -d prato_certo -f analytics/squads/da-evoluiti/03-gold-ml/02_conferencia.sql       # Sprint 3
+```
+
+- ✅ A conferência da Sprint 3 compara 15 números com a E3 e o painel e para se algum divergir
+
+### 7. Rode a EDA de qualidade da Sprint 1
 
 ```bash
 pip install pandas matplotlib
@@ -274,30 +326,34 @@ Use **Dados > Obter Dados > De Texto/CSV** para manter os acentos (UTF-8, vírgu
 
 ## 🔎 Resultados da E5
 
-A análise exploratória segue o roteiro indicadores → rankings e séries → cruzamentos com o alvo → combinações de fatores → gráficos → interpretação. O notebook está em [`E5/`](E5/), junto do relatório analítico em Word.
+O notebook [`E5/E5_eda.ipynb`](E5/E5_eda.ipynb) segue o roteiro: indicadores × metas → tempo → bivariada com o alvo → pax × sobra → pré-preparo e FC → anomalias, e fecha as hipóteses da E1.
 
 | #  | Achado                                  | Evidência                                                                     |
 |----|-----------------------------------------|-------------------------------------------------------------------------------|
 | 1  | A ceia é o principal foco               | 48,5 g por refeição servida · 540 de 540 turnos não conformes                 |
-| 2  | Dias de evento geram picos              | 12 dias: 70,8% não conformes contra 47,4% · o almoço chega a 95 g em 3 filiais |
-| 3  | O desvio de CMV é uniforme              | 7,2% a 9,1% por categoria · FC real acima do teórico nas 8.640 linhas         |
-| 4  | Calabresa fora do limite no açougue     | 39 de 39 lotes · perda de cerca de 17% contra limite de 5%                    |
-| 5  | Risco térmico no transporte             | 30,6% abaixo de 60 °C em Suape e Vitória                                      |
-| 6  | Pax × sobra limpa depende dos eventos   | correlação de 0,28 no total e 0,00 sem os 12 dias de evento                   |
-| 7  | Aparas pesadas                          | 10,5 t · R$ 57,7 mil · 18,5 g por refeição, em uma só categoria e 3 filiais   |
+| 2  | O alvo é estável no tempo               | 47,6% a 49,7% por mês, sem tendência semanal                                 |
+| 3  | 12 dias atípicos                        | Um a cada ~15 dias: previsão pior e sobra de 24 g em todas as filiais; almoço de ~95 g de resto em Recife, Suape e Caruaru |
+| 4  | O desvio de CMV é uniforme              | 7,2% a 9,1% por categoria · FC real acima da ficha nas 8.640 linhas          |
+| 5  | Embutidos fora do limite no açougue     | 39 de 39 lotes · perda de 17,4% contra limite de 5%                           |
+| 6  | Risco térmico no transporte             | Hot Box com 82,3% de conformidade · 275 turnos com sobra abaixo de 60 °C      |
+| 7  | Turnos pequenos de fim de semana        | 150 turnos com menos de 150 refeições e CMV médio de 48%                      |
 
 ### 🧪 Hipóteses na E5
 
-| #  | Leitura                                                                                              |
-|----|------------------------------------------------------------------------------------------------------|
-| H1 | Sustentada: ceia 100%, jantar 53,3% e almoço 14,8% de turnos não conformes (V de Cramér 0,68)        |
-| H2 | Proteínas respondem por 76,6% do desvio em R$ do CMV                                                 |
-| H3 | Não separável: Hot Box, filial e presença de ceia andam juntos. O risco térmico em Suape e Vitória pede auditoria |
-| H4 | Sustentada nas 8.640 linhas, mas o FC real vem do próprio consumo e não é prova independente         |
-| H5 | Associação global fraca (V de Cramér 0,13). A correlação pax × sobra limpa some sem os dias de evento |
-| H6 | A diferença entre filiais acompanha a presença de ceia (a filial escolar não tem ceia)               |
+| #  | Resultado | Leitura |
+|----|-----------|---------|
+| H1 | ✅ Confirmada | Ceia 100%, jantar 53,3% e almoço 14,8% de turnos não conformes (V de Cramér 0,68) |
+| H2 | 🟡 Em parte | 6 proteínas somam 76,5% do desvio em R$, mas são metade dos 12 insumos |
+| H3 | 🟡 Em parte | Só o risco térmico se sustenta; sobra e alvo não mudam dentro do mesmo turno |
+| H4 | ✅ Confirmada | FC real acima da ficha em 100% das linhas; 33,6% dos lotes do açougue acima do limite |
+| H5 | 🟡 Em parte | 24,3 g de sobra na faixa de erro de 6% ou mais, mas o efeito se concentra nos 12 dias atípicos |
+| H6 | ❌ Descartada | A diferença entre segmentos some dentro do mesmo turno (vem da ceia) |
 
-> ⚠️ **Limites:** 6 meses não separam sazonalidade de tendência (a taxa mensal fica entre 47,6% e 49,7%). Os turnos de um mesmo dia e filial não são independentes, então intervalos e p-valores podem ser otimistas. Tudo é **associação, não causa**.
+> ⚠️ **Limites:** 6 meses não separam sazonalidade de tendência. Os turnos de um mesmo dia e filial não são independentes, então p-valores podem ser otimistas. Tudo é **associação, não causa**.
+
+## 📊 Painel E6
+
+O [`E6_Prato_Certo.pbix`](E6/) tem 8 páginas, todas com filtros sincronizados de mês, unidade, segmento e turno: **Visão executiva**, **Desperdício**, **Custo e CMV**, **Comensais**, **Insumos e Curva ABC**, **Açougue e estoque**, **Segurança térmica** e **Não conformes e anomalias**. O que foge das regras da CESIC e da RDC 216 aparece em vermelho (ou âmbar, na faixa de atenção). O [relatório do painel](E6/E6_relatorio_painel.pdf) explica cada página, e o [PEA](E6/E6_PEA_Prato_Certo.pdf) liga as perguntas analíticas aos indicadores, dados e entregas.
 
 ## ✔ Regras de Negócio
 
@@ -349,11 +405,17 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - [ ] Versionar os 8 CSVs da base de 6 meses e o JSON 2.2.0 (`docs/` ainda tem a base da Sprint 1)
 - [x] Refazer a E4 com a base de 6 meses
 - [x] E5: análise exploratória das hipóteses
-- [ ] E5: recalcular as tabelas direto do `gastrocore_consolidado_tratado.xlsx`, em vez das tabelas transcritas do relatório
-- [ ] E6: painel no Power BI, com tabela de nomes de exibição acentuados
-- [ ] Remover o arquivo vazio `E3/resultados_csv/teste`
+- [x] E5: recalcular tudo direto da base da E4 (`E5/E5_eda.ipynb`)
+- [x] E6: painel no Power BI, com nomes de exibição acentuados, camada Gold, relatório e PEA
+- [ ] Atualizar o relatório analítico da E5 em Word com os resultados do notebook novo
+- [ ] Remover os arquivos vazios `E3/resultados_csv/teste` e `E6/teste`
+- [ ] Sprint 2: Kardex (`stock_movements`) sem dados; definir a fonte do consumo real diário por unidade
+- [ ] Sprint 3: Previsão de Compras Sazonal; definir o per capita e o estoque válido
+- [ ] Sprint 4: plano de economia em R$ e kg para o Demo Day; definir a meta (o mesmo "prejuízo evitável" do PEA)
+- [ ] Sprint 4: trocar a fonte do painel dos CSVs para o schema `analytics` do PostgreSQL
 - [ ] Resolver os 42 valores pendentes com a CESIC
-- [ ] Validar com a CESIC os 150 turnos de fim de semana com menos de 150 pax e CMV de 47%
+- [ ] Validar com a CESIC os 150 turnos de fim de semana com menos de 150 pax e CMV de 48%
+- [ ] Módulo 7: árvore de decisão com a base modelável da E4, comparada com a linha de base "ceia = não conforme"
 
 ### ❓ Perguntas abertas à CESIC
 
@@ -363,8 +425,8 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 4. As senhas do seed serão removidas?
 5. O banco vai aceitar `CRITICO_DESCONGELAMENTO` e a unidade galão?
 6. Vai existir tabela para o CMV por insumo e o faturamento por turno?
-7. O limite de perda de 5% da calabresa está correto? Os 39 lotes passam de 17%
-8. A sobra de 22 g por refeição nos dias de evento é pesada ou lançada por regra? O desvio-padrão é de só 0,13
+7. O limite de perda de 5% dos embutidos (calabresa) está correto? Os 39 lotes perdem cerca de 17%
+8. O que acontece nos 12 dias atípicos (um a cada ~15 dias), em que a previsão erra mais e o almoço de 3 filiais chega a ~95 g de resto?
 
 ## 📖 Glossário
 
@@ -387,8 +449,13 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - 📄 [E1 · Compreensão do negócio](E1/E1_compreensao_negocio.md)
 - 📄 [E3 · README do SQL](E3/README.md)
 - 📄 [E4 · README da preparação](E4/README.md)
-- 📓 [E5 · Notebook da análise exploratória](E5/EDA_Desperdicio_CMV_Pernambuco.ipynb)
-- 📄 [E5 · Relatório analítico da EDA](E5/Relatorio_Analitico_EDA_Desperdicio_CMV_Pernambuco.docx)
+- 📄 [E5 · README da análise exploratória](E5/README.md)
+- 📓 [E5 · Notebook da EDA](E5/E5_eda.ipynb)
+- 📄 [E5 · Relatório analítico (versão anterior)](E5/Relatorio_Analitico_EDA_Desperdicio_CMV_Pernambuco.docx)
+- 📄 [E6 · README do painel](E6/README.md)
+- 📄 [E6 · Relatório do painel (PDF)](E6/E6_relatorio_painel.pdf)
+- 📄 [E6 · Planejamento Estratégico - Analytics (PDF)](E6/E6_PEA_Prato_Certo.pdf)
+- 📄 [E6 · Medidas DAX documentadas](E6/E6_medidas_dax.md)
 - 📄 [Diagnóstico do Modelo de Dados do GastroCore](<Dicionário de Dados do GastroCore.md>)
 - 📄 [Sprint 1 · EDA de qualidade](analytics/squads/da-evoluiti/01-quality/README.md)
 - 📄 [Perguntas para a nutricionista RT](analytics/squads/da-evoluiti/01-quality/perguntas_rt.md)

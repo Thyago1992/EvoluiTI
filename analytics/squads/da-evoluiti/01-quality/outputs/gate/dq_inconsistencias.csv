@@ -1,0 +1,183 @@
+codigo,regra,fonte,chave,valor
+R01,PB >= PL (peso bruto maior ou igual ao limpo),proteinas,PROT-2607-053 · 2026-07-02,PB 27.74 < PL 29.96
+R01,PB >= PL (peso bruto maior ou igual ao limpo),proteinas,PROT-2608-170 · 2026-08-10,PB 34.93 < PL 37.72
+R01,PB >= PL (peso bruto maior ou igual ao limpo),proteinas,PROT-2610-330 · 2026-10-02,PB 23.94 < PL 25.86
+R01,PB >= PL (peso bruto maior ou igual ao limpo),proteinas,PROT-2611-478 · 2026-11-21,PB 42.39 < PL 45.78
+R02,FC >= 1 no açougue,proteinas,PROT-2607-053 · 2026-07-02,FC 0.93
+R02,FC >= 1 no açougue,proteinas,PROT-2608-170 · 2026-08-10,FC 0.93
+R02,FC >= 1 no açougue,proteinas,PROT-2610-330 · 2026-10-02,FC 0.93
+R02,FC >= 1 no açougue,proteinas,PROT-2611-478 · 2026-11-21,FC 0.93
+R03,FC >= 1 no consumo (ficha e real),consumo,141,FC ficha 1.18 · FC real 0.88
+R03,FC >= 1 no consumo (ficha e real),consumo,1121,FC ficha 1.18 · FC real 0.92
+R03,FC >= 1 no consumo (ficha e real),consumo,2851,FC ficha 1.0 · FC real 0.85
+R03,FC >= 1 no consumo (ficha e real),consumo,5201,FC ficha 1.1 · FC real 0.94
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0019,Azeite Composto · validade 2026-12-13 · saldo 6.6
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0025,Cafe Tradicional 250g · validade 2026-12-10 · saldo 26.4
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0029,Acem Bovino Congelado · validade 2026-12-10 · saldo 55.0
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0067,Acucar Cristal 1kg · validade 2026-12-13 · saldo 55.0
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0073,Extrato de Tomate 1kg · validade 2026-12-10 · saldo 19.8
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0115,Arroz Parboilizado 1kg · validade 2026-12-13 · saldo 132.0
+R04,Insumo vencido em estoque (validade antes de 14/12/2026),estoque,EST-0121,Farinha de Mandioca · validade 2026-12-10 · saldo 38.5
+R05,Lote vencido entregue em requisição,requisicoes,L-2610-878 · 2026-10-07 · Azeite Composto,validade 2026-01-10 antes da solicitação 2026-10-07
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0004,Acem Bovino Congelado · saldo 25.0 · mínimo 50.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0036,Charque Dianteira · saldo 16.25 · mínimo 25.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0042,Acucar Cristal 1kg · saldo 17.5 · mínimo 50.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0048,Extrato de Tomate 1kg · saldo 9.0 · mínimo 18.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0084,Coxa com Sobrecoxa · saldo 29.25 · mínimo 45.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0090,Arroz Parboilizado 1kg · saldo 42.0 · mínimo 120.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0096,Farinha de Mandioca · saldo 17.5 · mínimo 35.0
+R06,Ruptura no estoque (saldo <= estoque mínimo),estoque,EST-0128,Caldo de Galinha 1kg · saldo 6.5 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-102 · 2026-06-18 · Coxa com Sobrecoxa,saldo 34.1 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-109 · 2026-06-19 · Arroz Parboilizado 1kg,saldo 95.6 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-130 · 2026-06-22 · Acem Bovino Congelado,saldo 26.3 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-137 · 2026-06-23 · Charque Dianteira,saldo 17.8 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-144 · 2026-06-24 · Acucar Cristal 1kg,saldo 23.6 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-151 · 2026-06-25 · Extrato de Tomate 1kg,saldo 10.7 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-158 · 2026-06-26 · File de Frango Congelado,saldo 42.7 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-179 · 2026-06-29 · Azeite Composto,saldo 5.0 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2606-186 · 2026-06-30 · Cafe Tradicional 250g,saldo 11.0 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-193 · 2026-07-01 · Coxa com Sobrecoxa,saldo 23.3 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-200 · 2026-07-02 · Arroz Parboilizado 1kg,saldo 76.9 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-207 · 2026-07-03 · Farinha de Mandioca,saldo 16.9 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-228 · 2026-07-06 · Charque Dianteira,saldo 20.6 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-235 · 2026-07-07 · Acucar Cristal 1kg,saldo 28.8 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-242 · 2026-07-08 · Extrato de Tomate 1kg,saldo 10.8 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-249 · 2026-07-09 · File de Frango Congelado,saldo 33.7 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-256 · 2026-07-10 · Carne Moida Congelada,saldo 15.5 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-277 · 2026-07-13 · Cafe Tradicional 250g,saldo 13.2 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-284 · 2026-07-14 · Coxa com Sobrecoxa,saldo 40.4 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-291 · 2026-07-15 · Arroz Parboilizado 1kg,saldo 41.8 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-298 · 2026-07-16 · Farinha de Mandioca,saldo 14.6 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-305 · 2026-07-17 · Caldo de Galinha 1kg,saldo 4.6 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-326 · 2026-07-20 · Acucar Cristal 1kg,saldo 38.5 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-333 · 2026-07-21 · Extrato de Tomate 1kg,saldo 6.0 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-340 · 2026-07-22 · File de Frango Congelado,saldo 52.1 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-347 · 2026-07-23 · Carne Moida Congelada,saldo 27.7 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-354 · 2026-07-24 · Feijao Carioca,saldo 40.0 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-375 · 2026-07-27 · Coxa com Sobrecoxa,saldo 11.5 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-382 · 2026-07-28 · Arroz Parboilizado 1kg,saldo 105.4 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-389 · 2026-07-29 · Farinha de Mandioca,saldo 23.0 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-396 · 2026-07-30 · Caldo de Galinha 1kg,saldo 3.0 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2607-403 · 2026-07-31 · Acem Bovino Congelado,saldo 37.2 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-424 · 2026-08-03 · Extrato de Tomate 1kg,saldo 4.9 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-431 · 2026-08-04 · File de Frango Congelado,saldo 34.7 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-438 · 2026-08-05 · Carne Moida Congelada,saldo 32.4 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-445 · 2026-08-06 · Feijao Carioca,saldo 70.8 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-452 · 2026-08-07 · Azeite Composto,saldo 4.0 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-473 · 2026-08-10 · Arroz Parboilizado 1kg,saldo 55.6 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-480 · 2026-08-11 · Farinha de Mandioca,saldo 22.3 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-487 · 2026-08-12 · Caldo de Galinha 1kg,saldo 4.7 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-494 · 2026-08-13 · Acem Bovino Congelado,saldo 44.7 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-501 · 2026-08-14 · Charque Dianteira,saldo 20.5 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-522 · 2026-08-17 · File de Frango Congelado,saldo 24.0 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-529 · 2026-08-18 · Carne Moida Congelada,saldo 21.6 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-536 · 2026-08-19 · Feijao Carioca,saldo 66.8 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-543 · 2026-08-20 · Azeite Composto,saldo 2.3 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-550 · 2026-08-21 · Cafe Tradicional 250g,saldo 8.6 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-571 · 2026-08-24 · Farinha de Mandioca,saldo 25.7 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-578 · 2026-08-25 · Caldo de Galinha 1kg,saldo 6.7 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-585 · 2026-08-26 · Acem Bovino Congelado,saldo 40.6 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-592 · 2026-08-27 · Charque Dianteira,saldo 14.3 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-599 · 2026-08-28 · Acucar Cristal 1kg,saldo 33.7 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2608-620 · 2026-08-31 · Carne Moida Congelada,saldo 29.1 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-627 · 2026-09-01 · Feijao Carioca,saldo 43.9 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-634 · 2026-09-02 · Azeite Composto,saldo 4.3 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-641 · 2026-09-03 · Cafe Tradicional 250g,saldo 15.6 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-648 · 2026-09-04 · Coxa com Sobrecoxa,saldo 29.7 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-669 · 2026-09-07 · Caldo de Galinha 1kg,saldo 4.0 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-676 · 2026-09-08 · Acem Bovino Congelado,saldo 43.0 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-683 · 2026-09-09 · Charque Dianteira,saldo 7.4 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-690 · 2026-09-10 · Acucar Cristal 1kg,saldo 18.7 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-697 · 2026-09-11 · Extrato de Tomate 1kg,saldo 8.2 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-718 · 2026-09-14 · Feijao Carioca,saldo 59.2 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-725 · 2026-09-15 · Azeite Composto,saldo 3.6 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-732 · 2026-09-16 · Cafe Tradicional 250g,saldo 20.1 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-739 · 2026-09-17 · Coxa com Sobrecoxa,saldo 20.8 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-746 · 2026-09-18 · Arroz Parboilizado 1kg,saldo 105.8 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-767 · 2026-09-21 · Acem Bovino Congelado,saldo 14.2 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-774 · 2026-09-22 · Charque Dianteira,saldo 11.9 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-781 · 2026-09-23 · Acucar Cristal 1kg,saldo 15.3 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-788 · 2026-09-24 · Extrato de Tomate 1kg,saldo 8.5 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-795 · 2026-09-25 · File de Frango Congelado,saldo 46.3 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-816 · 2026-09-28 · Azeite Composto,saldo 4.9 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-823 · 2026-09-29 · Cafe Tradicional 250g,saldo 6.2 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-830 · 2026-09-30 · Coxa com Sobrecoxa,saldo 14.5 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-837 · 2026-10-01 · Arroz Parboilizado 1kg,saldo 106.0 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-844 · 2026-10-02 · Farinha de Mandioca,saldo 26.7 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-865 · 2026-10-05 · Charque Dianteira,saldo 8.1 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-872 · 2026-10-06 · Acucar Cristal 1kg,saldo 16.0 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-879 · 2026-10-07 · Extrato de Tomate 1kg,saldo 10.6 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-886 · 2026-10-08 · File de Frango Congelado,saldo 18.1 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-893 · 2026-10-09 · Carne Moida Congelada,saldo 14.1 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-914 · 2026-10-12 · Cafe Tradicional 250g,saldo 14.4 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-921 · 2026-10-13 · Coxa com Sobrecoxa,saldo 21.8 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-928 · 2026-10-14 · Arroz Parboilizado 1kg,saldo 48.9 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-935 · 2026-10-15 · Farinha de Mandioca,saldo 28.7 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-942 · 2026-10-16 · Caldo de Galinha 1kg,saldo 3.4 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-963 · 2026-10-19 · Acucar Cristal 1kg,saldo 42.6 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-970 · 2026-10-20 · Extrato de Tomate 1kg,saldo 15.2 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-977 · 2026-10-21 · File de Frango Congelado,saldo 33.9 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-984 · 2026-10-22 · Carne Moida Congelada,saldo 12.2 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-991 · 2026-10-23 · Feijao Carioca,saldo 67.5 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-112 · 2026-10-26 · Coxa com Sobrecoxa,saldo 18.3 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-119 · 2026-10-27 · Arroz Parboilizado 1kg,saldo 101.8 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-126 · 2026-10-28 · Farinha de Mandioca,saldo 12.1 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-133 · 2026-10-29 · Caldo de Galinha 1kg,saldo 2.5 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2610-140 · 2026-10-30 · Acem Bovino Congelado,saldo 16.6 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-161 · 2026-11-02 · Extrato de Tomate 1kg,saldo 7.2 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-168 · 2026-11-03 · File de Frango Congelado,saldo 33.4 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-175 · 2026-11-04 · Carne Moida Congelada,saldo 25.4 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-182 · 2026-11-05 · Feijao Carioca,saldo 59.1 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-189 · 2026-11-06 · Azeite Composto,saldo 2.4 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-210 · 2026-11-09 · Arroz Parboilizado 1kg,saldo 50.1 · mínimo 120.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-217 · 2026-11-10 · Farinha de Mandioca,saldo 25.6 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-224 · 2026-11-11 · Caldo de Galinha 1kg,saldo 5.3 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-231 · 2026-11-12 · Acem Bovino Congelado,saldo 21.8 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-238 · 2026-11-13 · Charque Dianteira,saldo 20.2 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-259 · 2026-11-16 · File de Frango Congelado,saldo 22.4 · mínimo 60.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-266 · 2026-11-17 · Carne Moida Congelada,saldo 12.8 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-273 · 2026-11-18 · Feijao Carioca,saldo 33.5 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-280 · 2026-11-19 · Azeite Composto,saldo 5.0 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-287 · 2026-11-20 · Cafe Tradicional 250g,saldo 21.2 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-308 · 2026-11-23 · Farinha de Mandioca,saldo 11.4 · mínimo 35.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-315 · 2026-11-24 · Caldo de Galinha 1kg,saldo 7.4 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-322 · 2026-11-25 · Acem Bovino Congelado,saldo 40.5 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-329 · 2026-11-26 · Charque Dianteira,saldo 16.0 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-336 · 2026-11-27 · Acucar Cristal 1kg,saldo 43.9 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2611-357 · 2026-11-30 · Carne Moida Congelada,saldo 34.6 · mínimo 40.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-364 · 2026-12-01 · Feijao Carioca,saldo 58.8 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-371 · 2026-12-02 · Azeite Composto,saldo 4.1 · mínimo 6.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-378 · 2026-12-03 · Cafe Tradicional 250g,saldo 7.8 · mínimo 24.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-385 · 2026-12-04 · Coxa com Sobrecoxa,saldo 30.7 · mínimo 45.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-406 · 2026-12-07 · Caldo de Galinha 1kg,saldo 3.7 · mínimo 10.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-413 · 2026-12-08 · Acem Bovino Congelado,saldo 30.5 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-420 · 2026-12-09 · Charque Dianteira,saldo 9.6 · mínimo 25.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-427 · 2026-12-10 · Acucar Cristal 1kg,saldo 15.7 · mínimo 50.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-434 · 2026-12-11 · Extrato de Tomate 1kg,saldo 9.3 · mínimo 18.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2612-455 · 2026-12-14 · Feijao Carioca,saldo 48.6 · mínimo 80.0
+X05,Ruptura na requisição (saldo <= estoque mínimo ao pedir),requisicoes,L-2609-788 · 2026-09-24 · Extrato de Tomate 1kg,saldo 8.5 · mínimo 18.0
+R08,Pesagem ou consumo sem turno no cardápio (dia × filial × turno),"desperdicio, consumo",consumo · 2026-09-08 · filial 5,turno '  Jantar'
+X01,Linha 100% duplicada,8 fontes,cardapio,linha repetida
+X01,Linha 100% duplicada,8 fontes,cardapio,linha repetida
+X01,Linha 100% duplicada,8 fontes,desperdicio,linha repetida
+X01,Linha 100% duplicada,8 fontes,desperdicio,linha repetida
+X01,Linha 100% duplicada,8 fontes,desperdicio,linha repetida
+X01,Linha 100% duplicada,8 fontes,desperdicio,linha repetida
+X01,Linha 100% duplicada,8 fontes,consumo,linha repetida
+X01,Linha 100% duplicada,8 fontes,consumo,linha repetida
+X01,Linha 100% duplicada,8 fontes,consumo,linha repetida
+X01,Linha 100% duplicada,8 fontes,consumo,linha repetida
+X01,Linha 100% duplicada,8 fontes,proteinas,linha repetida
+X01,Linha 100% duplicada,8 fontes,proteinas,linha repetida
+X01,Linha 100% duplicada,8 fontes,requisicoes,linha repetida
+X01,Linha 100% duplicada,8 fontes,requisicoes,linha repetida
+X01,Linha 100% duplicada,8 fontes,termometria,linha repetida
+X01,Linha 100% duplicada,8 fontes,termometria,linha repetida
+X01,Linha 100% duplicada,8 fontes,termometria,linha repetida
+X02,Data fora do padrão AAAA-MM-DD,cardapio,111,27/06/2026
+X02,Data fora do padrão AAAA-MM-DD,cardapio,741,18/08/2026
+X02,Data fora do padrão AAAA-MM-DD,cardapio,1521,22/10/2026
+X03,Saldo de estoque negativo,estoque,EST-0022,-4.5
+X03,Saldo de estoque negativo,estoque,EST-0097,-12.0
+X06,Validade antes do recebimento,estoque,EST-0009,recebido 2026-11-30 · validade 2026-10-31
+X06,Validade antes do recebimento,estoque,EST-0075,recebido 2026-11-23 · validade 2026-10-24

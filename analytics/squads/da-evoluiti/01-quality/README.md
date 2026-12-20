@@ -16,6 +16,7 @@
 
 | Arquivo | O que é |
 | --- | --- |
+| `dq_gate.py` | **Data Quality Gate** sobre a base de 6 meses (seção logo abaixo) |
 | `eda_01_quality.py` | Script reproduzível: lê os CSVs de `docs/`, grava `outputs/` e `figs/` e imprime todos os números usados aqui |
 | `outputs/perfil_arquivos.csv`, `outputs/perfil_colunas.csv` | Perfil de arquivos e colunas (tipo, nulos, únicos, zeros, faixas, valores) |
 | `outputs/*_checagens.csv` | Conferência das fórmulas, linha a linha, por arquivo |
@@ -31,6 +32,37 @@ Como rodar, a partir da raiz do repositório:
 pip install pandas matplotlib
 python analytics/squads/da-evoluiti/01-quality/eda_01_quality.py
 ```
+
+## Data Quality Gate (base de 6 meses)
+
+O `dq_gate.py` é o gate da Sprint 1: roda sobre os **8 CSVs da base de 6 meses** (`dados_brutos/`) e grava o relatório de inconsistências em `outputs/gate/`.
+
+```bash
+pip install pandas
+python analytics/squads/da-evoluiti/01-quality/dq_gate.py              # relatório
+python analytics/squads/da-evoluiti/01-quality/dq_gate.py --estrito    # termina com erro se uma regra obrigatória reprovar
+```
+
+| Código | Regra obrigatória da sprint | Inconsistências no dado bruto |
+| --- | --- | --- |
+| R01 | PB >= PL | 4 lotes |
+| R02, R03 | FC >= 1 (açougue e consumo) | 4 e 4 |
+| R04, R05 | Insumos vencidos (estoque em 14/12/2026 e lote vencido entregue em requisição) | 7 e 1 |
+| R06 | Ruptura: saldo <= estoque mínimo | 8 lotes |
+| R07 | Zero chaves órfãs (id_filial e unidade ERP contra o cadastro) | 0 ✅ |
+| R08 | Pesagem ou consumo sem turno no cardápio | 1 (consumo de jantar em Vitória, que não serve jantar) |
+
+Mais 6 regras de alerta: 17 duplicadas, 3 datas DD/MM/AAAA, 2 saldos negativos, FC × PB ÷ PL, 129 pedidos com saldo abaixo do mínimo e 2 lotes com validade antes do recebimento.
+
+| Arquivo em `outputs/gate/` | O que é |
+| --- | --- |
+| `dq_relatorio.md` | Resumo por regra, com o tratamento que a E3 e a E4 aplicam |
+| `dq_resumo.csv` | O mesmo resumo em CSV |
+| `dq_inconsistencias.csv` | Uma linha por registro reprovado, com a chave e o valor que falhou |
+
+"Reprovado" quer dizer que o dado bruto tem o problema. A camada de qualidade da E3 e a E4 tratam ou marcam cada caso, e os números batem com o painel (7 lotes vencidos, 8 abaixo do mínimo, 4 lançamentos inválidos no açougue).
+
+> As seções abaixo são a exploração da Sprint 1, feita sobre a base antiga de 5 CSVs em `docs/`.
 
 ## 1. Perfil dos 5 CSVs
 
