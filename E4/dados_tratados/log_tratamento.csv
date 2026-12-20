@@ -83,4 +83,7 @@ n,passo,problema,fonte,coluna,regra,linhas_afetadas,decisao,situacao
 82,5-construir,,base,"cmv_pct_faturamento, margem_bruta_pct",custo ÷ faturamento real do cardápio,2160,Fórmulas e faixas oficiais (substitui a margem de cenário da base de março),tratado
 83,5-construir,,base,dia_nao_conforme,resto > 35 g por refeição servida OU desvio de CMV do turno > 10%,1057,1057 de 2160 turnos (48.9%) não conformes,tratado
 84,5-construir,,base,(conferência),E4 x E3_vw_dia_filial_turno e E3_q_conferencia,58,42 colunas iguais nos 2.160 turnos e 16 números de controle iguais,checado
-85,6-formatar,,base_modelavel,(colunas),sem colunas que definem ou reconstroem o alvo,33,38 colunas; 33 removidas da analítica,tratado
+85,5-construir,,base,faixa_erro_pax,"erro de pax arredondado a 2 casas, cortes 2/4/6%",2160,Mesmas faixas da E3 e do painel E6,tratado
+86,5-construir,,base,"z_resto_g_pax, z_desvio_cmv, anomalia_*",Z-score por filial e turno; anomalia se Z > +2,66,Mesma regra das medidas Z do painel E6,tratado
+87,5-construir,,base,dia_atipico,resto médio do dia com Z > +2 nos 180 dias,12,Dias marcados para a E5 (seção 7),tratado
+88,6-formatar,,base_modelavel,(colunas),sem colunas que definem ou reconstroem o alvo,38,39 colunas; 38 removidas da analítica,tratado

@@ -12,10 +12,10 @@ E4/
 ├── README.md                        este arquivo
 ├── dicionario_dados.md              dicionário das duas bases
 └── dados_tratados/
-    ├── base_analitica.csv           2.160 turnos x 71 colunas · completa
-    ├── base_modelavel.csv           2.160 turnos x 38 colunas · sem as colunas que definem o alvo
+    ├── base_analitica.csv           2.160 turnos x 77 colunas · completa
+    ├── base_modelavel.csv           2.160 turnos x 39 colunas · sem as colunas que definem o alvo
     ├── dicionario_dados.csv         o mesmo dicionário, em CSV
-    ├── log_tratamento.csv           85 decisões: problema (#1 a #19), regra, linhas afetadas, situação
+    ├── log_tratamento.csv           88 decisões: problema (#1 a #19), regra, linhas afetadas, situação
     └── tabelas_limpas/              as 8 fontes depois da camada de qualidade, no grão original
 ```
 
@@ -127,15 +127,24 @@ O cardápio (2.160 turnos) recebe as pesagens válidas somadas por tipo de desca
 | Pesagens | sobra limpa, pré-preparo, resto e total em kg e em g por refeição servida; distância do resto até a meta; custo do desperdício por pax; menor temperatura da sobra; risco térmico; causa da sobra |
 | CMV e desvios | CMV orçado por pax previsto; peso das proteínas; FC teórico e real médios; CMV realizado por pax; desvio do turno (R$ e %); maior desvio de um insumo; desvio de quantidade |
 | Resultado | CMV orçado sobre o faturamento previsto; CMV % do faturamento; margem bruta; semáforos oficiais; acima da meta da filial |
+| Marcadores da E5 e do painel E6 (5.3) | faixa de erro de previsão (mesmos cortes do painel); Z-score do resto e do desvio de CMV por filial e turno; anomalias (Z acima de +2); dias atípicos |
 | Alvo | as duas condições, o motivo, a cobertura e `dia_nao_conforme` |
+
+**Marcadores para a E5 e o painel E6 (5.3).** A seção confere as contagens com o painel e para se não baterem:
+
+| Marcador | Resultado |
+| --- | --- |
+| `faixa_erro_pax` | menos de 2%: 681 · 2% a 4%: 690 · 4% a 6%: 713 · 6% ou mais: 76 turnos (o erro é arredondado a 2 casas, como na E3 e no Gold) |
+| `anomalia_resto` / `anomalia_desvio` | 36 / 30 turnos, todos entre os não conformes (mesma regra das medidas Z do painel) |
+| `dia_atipico` | 12 dias (144 turnos), um a cada ~15 dias, com resto médio do dia acima de 50 g |
 
 ### 6. Formatar as bases
 
-A base modelável é a analítica menos 33 colunas. O motivo de cada uma está no dicionário (coluna "por que fica fora"):
+A base modelável é a analítica menos 38 colunas. O motivo de cada uma está no dicionário (coluna "por que fica fora"):
 
 1. **O que o plano manda tirar:** resto-ingesta, desvio de CMV e custo do desperdício.
 2. **O que reconstrói o alvo:** o custo realizado do turno é a soma do CMV realizado, e realizado − orçado = desvio. Por isso saem CMV realizado, custo do turno, CMV % do faturamento, margem, semáforos, meta, quantidade real e FC real. O desperdício total sai porque soma o resto.
-3. **O que descreve o cálculo do alvo:** as duas flags, o motivo, a cobertura e a contagem de pesagens.
+3. **O que descreve o cálculo do alvo:** as duas flags, o motivo, a cobertura e a contagem de pesagens. Também saem os Z-scores, as anomalias e o dia atípico, que vêm do resto e do desvio de CMV.
 4. **Redundantes ou constantes:** código, nome e código ERP da filial; ano; mês e dia da semana em texto.
 5. **Diagnóstico depois do serviço:** a causa da sobra.
 
@@ -144,12 +153,12 @@ A base modelável é a analítica menos 33 colunas. O motivo de cada uma está n
 **Para o Módulo 7:**
 
 - **Linha de base por turno:** a ceia é não conforme em 100% dos turnos. Isso não é vazamento, é o padrão real. Mesmo assim, um modelo que só aprende "ceia" parece bom sem ajudar a operação, então vale compará-lo com essa linha de base.
-- **Sobra, temperatura, pax servido e erro de pax** são medidos no fim do serviço. Para prever antes do turno, use só o que se sabe antes: calendário, turno, filial, prato, pax previsto, CMV orçado e faturamento previsto.
+- **Sobra, temperatura, pax servido, erro de pax e a faixa de erro** são medidos no fim do serviço. Para prever antes do turno, use só o que se sabe antes: calendário, turno, filial, prato, pax previsto, CMV orçado e faturamento previsto.
 - **Separação temporal:** treinar nos primeiros meses e testar nos últimos, e deixar a imputação (pré-preparo vazio em 1.620 turnos) dentro do pipeline.
 
 ### 7. Documentar
 
-O `dicionario_dados.md` e o `.csv` trazem tipo, unidade, regra e o motivo de cada coluna fora da modelável. O `log_tratamento.csv` registra as 85 decisões (39 tratadas, 32 checadas, 8 pendentes, 4 contornadas e 2 parciais), cada uma com o número do problema da planilha tratada.
+O `dicionario_dados.md` e o `.csv` trazem tipo, unidade, regra e o motivo de cada coluna fora da modelável. O `log_tratamento.csv` registra as 88 decisões (42 tratadas, 32 checadas, 8 pendentes, 4 contornadas e 2 parciais), cada uma com o número do problema da planilha tratada.
 
 ## Os 22 problemas da E2 e onde cada um foi tratado
 
