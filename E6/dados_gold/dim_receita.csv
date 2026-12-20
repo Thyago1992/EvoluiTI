@@ -1,0 +1,12 @@
+id_receita,prato_origem,nome_receita,categoria,proteina_principal,turno_mais_comum,turnos_no_cardapio
+0,Pre-preparo de Proteinas e Hortifruti,Pré-preparo (sem prato),Pré-preparo,Não se aplica,,0
+1,Bife Acebolado c/ Arroz e Feijao,Bife Acebolado c/ Arroz e Feijão,Prato principal,Bovina,Almoço,220
+2,Caldo Verde c/ Carne Desfiada e Torradas,Caldo Verde c/ Carne Desfiada e Torradas,Prato principal,Bovina,Ceia,182
+3,Coxa e Sobrecoxa Assada c/ Macaxeira,Coxa e Sobrecoxa Assada c/ Macaxeira,Prato principal,Aves,Jantar,249
+4,Escondidinho de Carne Moida c/ Macaxeira,Escondidinho de Carne Moída c/ Macaxeira,Prato principal,Bovina,Ceia,177
+5,Estrogonofe de Frango c/ Arroz Integral,Estrogonofe de Frango c/ Arroz Integral,Prato principal,Aves,Jantar,239
+6,File de Tilapia ao Forno c/ Legumes,Filé de Tilápia ao Forno c/ Legumes,Prato principal,Peixe,Almoço,246
+7,Iscas de Acem ao Molho Ferrugem,Iscas de Acém ao Molho Ferrugem,Prato principal,Bovina,Jantar,232
+8,Lombo Suino Assado c/ Pure de Batata,Lombo Suíno Assado c/ Purê de Batata,Prato principal,Suína,Almoço,229
+9,Peito de Frango Grelhado ao Molho Ervas,Peito de Frango Grelhado ao Molho Ervas,Prato principal,Aves,Almoço,205
+10,Sopa Cremosa de Legumes c/ Frango,Sopa Cremosa de Legumes c/ Frango,Prato principal,Aves,Ceia,181

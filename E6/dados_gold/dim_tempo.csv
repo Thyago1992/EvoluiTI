@@ -1,0 +1,181 @@
+data,ano,mes_num,ano_mes,mes_abrev,mes_nome,mes_rotulo,trimestre,semana_iso,dia_mes,ordem_dia_semana,dia_semana,dia_semana_abrev,tipo_dia
+2026-06-18,2026,6,2026-06,Jun,Junho,Jun/26,2,25,18,4,Quinta,Qui,Dia útil
+2026-06-19,2026,6,2026-06,Jun,Junho,Jun/26,2,25,19,5,Sexta,Sex,Dia útil
+2026-06-20,2026,6,2026-06,Jun,Junho,Jun/26,2,25,20,6,Sábado,Sáb,Fim de semana
+2026-06-21,2026,6,2026-06,Jun,Junho,Jun/26,2,25,21,7,Domingo,Dom,Fim de semana
+2026-06-22,2026,6,2026-06,Jun,Junho,Jun/26,2,26,22,1,Segunda,Seg,Dia útil
+2026-06-23,2026,6,2026-06,Jun,Junho,Jun/26,2,26,23,2,Terça,Ter,Dia útil
+2026-06-24,2026,6,2026-06,Jun,Junho,Jun/26,2,26,24,3,Quarta,Qua,Dia útil
+2026-06-25,2026,6,2026-06,Jun,Junho,Jun/26,2,26,25,4,Quinta,Qui,Dia útil
+2026-06-26,2026,6,2026-06,Jun,Junho,Jun/26,2,26,26,5,Sexta,Sex,Dia útil
+2026-06-27,2026,6,2026-06,Jun,Junho,Jun/26,2,26,27,6,Sábado,Sáb,Fim de semana
+2026-06-28,2026,6,2026-06,Jun,Junho,Jun/26,2,26,28,7,Domingo,Dom,Fim de semana
+2026-06-29,2026,6,2026-06,Jun,Junho,Jun/26,2,27,29,1,Segunda,Seg,Dia útil
+2026-06-30,2026,6,2026-06,Jun,Junho,Jun/26,2,27,30,2,Terça,Ter,Dia útil
+2026-07-01,2026,7,2026-07,Jul,Julho,Jul/26,3,27,1,3,Quarta,Qua,Dia útil
+2026-07-02,2026,7,2026-07,Jul,Julho,Jul/26,3,27,2,4,Quinta,Qui,Dia útil
+2026-07-03,2026,7,2026-07,Jul,Julho,Jul/26,3,27,3,5,Sexta,Sex,Dia útil
+2026-07-04,2026,7,2026-07,Jul,Julho,Jul/26,3,27,4,6,Sábado,Sáb,Fim de semana
+2026-07-05,2026,7,2026-07,Jul,Julho,Jul/26,3,27,5,7,Domingo,Dom,Fim de semana
+2026-07-06,2026,7,2026-07,Jul,Julho,Jul/26,3,28,6,1,Segunda,Seg,Dia útil
+2026-07-07,2026,7,2026-07,Jul,Julho,Jul/26,3,28,7,2,Terça,Ter,Dia útil
+2026-07-08,2026,7,2026-07,Jul,Julho,Jul/26,3,28,8,3,Quarta,Qua,Dia útil
+2026-07-09,2026,7,2026-07,Jul,Julho,Jul/26,3,28,9,4,Quinta,Qui,Dia útil
+2026-07-10,2026,7,2026-07,Jul,Julho,Jul/26,3,28,10,5,Sexta,Sex,Dia útil
+2026-07-11,2026,7,2026-07,Jul,Julho,Jul/26,3,28,11,6,Sábado,Sáb,Fim de semana
+2026-07-12,2026,7,2026-07,Jul,Julho,Jul/26,3,28,12,7,Domingo,Dom,Fim de semana
+2026-07-13,2026,7,2026-07,Jul,Julho,Jul/26,3,29,13,1,Segunda,Seg,Dia útil
+2026-07-14,2026,7,2026-07,Jul,Julho,Jul/26,3,29,14,2,Terça,Ter,Dia útil
+2026-07-15,2026,7,2026-07,Jul,Julho,Jul/26,3,29,15,3,Quarta,Qua,Dia útil
+2026-07-16,2026,7,2026-07,Jul,Julho,Jul/26,3,29,16,4,Quinta,Qui,Dia útil
+2026-07-17,2026,7,2026-07,Jul,Julho,Jul/26,3,29,17,5,Sexta,Sex,Dia útil
+2026-07-18,2026,7,2026-07,Jul,Julho,Jul/26,3,29,18,6,Sábado,Sáb,Fim de semana
+2026-07-19,2026,7,2026-07,Jul,Julho,Jul/26,3,29,19,7,Domingo,Dom,Fim de semana
+2026-07-20,2026,7,2026-07,Jul,Julho,Jul/26,3,30,20,1,Segunda,Seg,Dia útil
+2026-07-21,2026,7,2026-07,Jul,Julho,Jul/26,3,30,21,2,Terça,Ter,Dia útil
+2026-07-22,2026,7,2026-07,Jul,Julho,Jul/26,3,30,22,3,Quarta,Qua,Dia útil
+2026-07-23,2026,7,2026-07,Jul,Julho,Jul/26,3,30,23,4,Quinta,Qui,Dia útil
+2026-07-24,2026,7,2026-07,Jul,Julho,Jul/26,3,30,24,5,Sexta,Sex,Dia útil
+2026-07-25,2026,7,2026-07,Jul,Julho,Jul/26,3,30,25,6,Sábado,Sáb,Fim de semana
+2026-07-26,2026,7,2026-07,Jul,Julho,Jul/26,3,30,26,7,Domingo,Dom,Fim de semana
+2026-07-27,2026,7,2026-07,Jul,Julho,Jul/26,3,31,27,1,Segunda,Seg,Dia útil
+2026-07-28,2026,7,2026-07,Jul,Julho,Jul/26,3,31,28,2,Terça,Ter,Dia útil
+2026-07-29,2026,7,2026-07,Jul,Julho,Jul/26,3,31,29,3,Quarta,Qua,Dia útil
+2026-07-30,2026,7,2026-07,Jul,Julho,Jul/26,3,31,30,4,Quinta,Qui,Dia útil
+2026-07-31,2026,7,2026-07,Jul,Julho,Jul/26,3,31,31,5,Sexta,Sex,Dia útil
+2026-08-01,2026,8,2026-08,Ago,Agosto,Ago/26,3,31,1,6,Sábado,Sáb,Fim de semana
+2026-08-02,2026,8,2026-08,Ago,Agosto,Ago/26,3,31,2,7,Domingo,Dom,Fim de semana
+2026-08-03,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,3,1,Segunda,Seg,Dia útil
+2026-08-04,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,4,2,Terça,Ter,Dia útil
+2026-08-05,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,5,3,Quarta,Qua,Dia útil
+2026-08-06,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,6,4,Quinta,Qui,Dia útil
+2026-08-07,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,7,5,Sexta,Sex,Dia útil
+2026-08-08,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,8,6,Sábado,Sáb,Fim de semana
+2026-08-09,2026,8,2026-08,Ago,Agosto,Ago/26,3,32,9,7,Domingo,Dom,Fim de semana
+2026-08-10,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,10,1,Segunda,Seg,Dia útil
+2026-08-11,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,11,2,Terça,Ter,Dia útil
+2026-08-12,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,12,3,Quarta,Qua,Dia útil
+2026-08-13,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,13,4,Quinta,Qui,Dia útil
+2026-08-14,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,14,5,Sexta,Sex,Dia útil
+2026-08-15,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,15,6,Sábado,Sáb,Fim de semana
+2026-08-16,2026,8,2026-08,Ago,Agosto,Ago/26,3,33,16,7,Domingo,Dom,Fim de semana
+2026-08-17,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,17,1,Segunda,Seg,Dia útil
+2026-08-18,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,18,2,Terça,Ter,Dia útil
+2026-08-19,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,19,3,Quarta,Qua,Dia útil
+2026-08-20,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,20,4,Quinta,Qui,Dia útil
+2026-08-21,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,21,5,Sexta,Sex,Dia útil
+2026-08-22,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,22,6,Sábado,Sáb,Fim de semana
+2026-08-23,2026,8,2026-08,Ago,Agosto,Ago/26,3,34,23,7,Domingo,Dom,Fim de semana
+2026-08-24,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,24,1,Segunda,Seg,Dia útil
+2026-08-25,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,25,2,Terça,Ter,Dia útil
+2026-08-26,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,26,3,Quarta,Qua,Dia útil
+2026-08-27,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,27,4,Quinta,Qui,Dia útil
+2026-08-28,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,28,5,Sexta,Sex,Dia útil
+2026-08-29,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,29,6,Sábado,Sáb,Fim de semana
+2026-08-30,2026,8,2026-08,Ago,Agosto,Ago/26,3,35,30,7,Domingo,Dom,Fim de semana
+2026-08-31,2026,8,2026-08,Ago,Agosto,Ago/26,3,36,31,1,Segunda,Seg,Dia útil
+2026-09-01,2026,9,2026-09,Set,Setembro,Set/26,3,36,1,2,Terça,Ter,Dia útil
+2026-09-02,2026,9,2026-09,Set,Setembro,Set/26,3,36,2,3,Quarta,Qua,Dia útil
+2026-09-03,2026,9,2026-09,Set,Setembro,Set/26,3,36,3,4,Quinta,Qui,Dia útil
+2026-09-04,2026,9,2026-09,Set,Setembro,Set/26,3,36,4,5,Sexta,Sex,Dia útil
+2026-09-05,2026,9,2026-09,Set,Setembro,Set/26,3,36,5,6,Sábado,Sáb,Fim de semana
+2026-09-06,2026,9,2026-09,Set,Setembro,Set/26,3,36,6,7,Domingo,Dom,Fim de semana
+2026-09-07,2026,9,2026-09,Set,Setembro,Set/26,3,37,7,1,Segunda,Seg,Dia útil
+2026-09-08,2026,9,2026-09,Set,Setembro,Set/26,3,37,8,2,Terça,Ter,Dia útil
+2026-09-09,2026,9,2026-09,Set,Setembro,Set/26,3,37,9,3,Quarta,Qua,Dia útil
+2026-09-10,2026,9,2026-09,Set,Setembro,Set/26,3,37,10,4,Quinta,Qui,Dia útil
+2026-09-11,2026,9,2026-09,Set,Setembro,Set/26,3,37,11,5,Sexta,Sex,Dia útil
+2026-09-12,2026,9,2026-09,Set,Setembro,Set/26,3,37,12,6,Sábado,Sáb,Fim de semana
+2026-09-13,2026,9,2026-09,Set,Setembro,Set/26,3,37,13,7,Domingo,Dom,Fim de semana
+2026-09-14,2026,9,2026-09,Set,Setembro,Set/26,3,38,14,1,Segunda,Seg,Dia útil
+2026-09-15,2026,9,2026-09,Set,Setembro,Set/26,3,38,15,2,Terça,Ter,Dia útil
+2026-09-16,2026,9,2026-09,Set,Setembro,Set/26,3,38,16,3,Quarta,Qua,Dia útil
+2026-09-17,2026,9,2026-09,Set,Setembro,Set/26,3,38,17,4,Quinta,Qui,Dia útil
+2026-09-18,2026,9,2026-09,Set,Setembro,Set/26,3,38,18,5,Sexta,Sex,Dia útil
+2026-09-19,2026,9,2026-09,Set,Setembro,Set/26,3,38,19,6,Sábado,Sáb,Fim de semana
+2026-09-20,2026,9,2026-09,Set,Setembro,Set/26,3,38,20,7,Domingo,Dom,Fim de semana
+2026-09-21,2026,9,2026-09,Set,Setembro,Set/26,3,39,21,1,Segunda,Seg,Dia útil
+2026-09-22,2026,9,2026-09,Set,Setembro,Set/26,3,39,22,2,Terça,Ter,Dia útil
+2026-09-23,2026,9,2026-09,Set,Setembro,Set/26,3,39,23,3,Quarta,Qua,Dia útil
+2026-09-24,2026,9,2026-09,Set,Setembro,Set/26,3,39,24,4,Quinta,Qui,Dia útil
+2026-09-25,2026,9,2026-09,Set,Setembro,Set/26,3,39,25,5,Sexta,Sex,Dia útil
+2026-09-26,2026,9,2026-09,Set,Setembro,Set/26,3,39,26,6,Sábado,Sáb,Fim de semana
+2026-09-27,2026,9,2026-09,Set,Setembro,Set/26,3,39,27,7,Domingo,Dom,Fim de semana
+2026-09-28,2026,9,2026-09,Set,Setembro,Set/26,3,40,28,1,Segunda,Seg,Dia útil
+2026-09-29,2026,9,2026-09,Set,Setembro,Set/26,3,40,29,2,Terça,Ter,Dia útil
+2026-09-30,2026,9,2026-09,Set,Setembro,Set/26,3,40,30,3,Quarta,Qua,Dia útil
+2026-10-01,2026,10,2026-10,Out,Outubro,Out/26,4,40,1,4,Quinta,Qui,Dia útil
+2026-10-02,2026,10,2026-10,Out,Outubro,Out/26,4,40,2,5,Sexta,Sex,Dia útil
+2026-10-03,2026,10,2026-10,Out,Outubro,Out/26,4,40,3,6,Sábado,Sáb,Fim de semana
+2026-10-04,2026,10,2026-10,Out,Outubro,Out/26,4,40,4,7,Domingo,Dom,Fim de semana
+2026-10-05,2026,10,2026-10,Out,Outubro,Out/26,4,41,5,1,Segunda,Seg,Dia útil
+2026-10-06,2026,10,2026-10,Out,Outubro,Out/26,4,41,6,2,Terça,Ter,Dia útil
+2026-10-07,2026,10,2026-10,Out,Outubro,Out/26,4,41,7,3,Quarta,Qua,Dia útil
+2026-10-08,2026,10,2026-10,Out,Outubro,Out/26,4,41,8,4,Quinta,Qui,Dia útil
+2026-10-09,2026,10,2026-10,Out,Outubro,Out/26,4,41,9,5,Sexta,Sex,Dia útil
+2026-10-10,2026,10,2026-10,Out,Outubro,Out/26,4,41,10,6,Sábado,Sáb,Fim de semana
+2026-10-11,2026,10,2026-10,Out,Outubro,Out/26,4,41,11,7,Domingo,Dom,Fim de semana
+2026-10-12,2026,10,2026-10,Out,Outubro,Out/26,4,42,12,1,Segunda,Seg,Dia útil
+2026-10-13,2026,10,2026-10,Out,Outubro,Out/26,4,42,13,2,Terça,Ter,Dia útil
+2026-10-14,2026,10,2026-10,Out,Outubro,Out/26,4,42,14,3,Quarta,Qua,Dia útil
+2026-10-15,2026,10,2026-10,Out,Outubro,Out/26,4,42,15,4,Quinta,Qui,Dia útil
+2026-10-16,2026,10,2026-10,Out,Outubro,Out/26,4,42,16,5,Sexta,Sex,Dia útil
+2026-10-17,2026,10,2026-10,Out,Outubro,Out/26,4,42,17,6,Sábado,Sáb,Fim de semana
+2026-10-18,2026,10,2026-10,Out,Outubro,Out/26,4,42,18,7,Domingo,Dom,Fim de semana
+2026-10-19,2026,10,2026-10,Out,Outubro,Out/26,4,43,19,1,Segunda,Seg,Dia útil
+2026-10-20,2026,10,2026-10,Out,Outubro,Out/26,4,43,20,2,Terça,Ter,Dia útil
+2026-10-21,2026,10,2026-10,Out,Outubro,Out/26,4,43,21,3,Quarta,Qua,Dia útil
+2026-10-22,2026,10,2026-10,Out,Outubro,Out/26,4,43,22,4,Quinta,Qui,Dia útil
+2026-10-23,2026,10,2026-10,Out,Outubro,Out/26,4,43,23,5,Sexta,Sex,Dia útil
+2026-10-24,2026,10,2026-10,Out,Outubro,Out/26,4,43,24,6,Sábado,Sáb,Fim de semana
+2026-10-25,2026,10,2026-10,Out,Outubro,Out/26,4,43,25,7,Domingo,Dom,Fim de semana
+2026-10-26,2026,10,2026-10,Out,Outubro,Out/26,4,44,26,1,Segunda,Seg,Dia útil
+2026-10-27,2026,10,2026-10,Out,Outubro,Out/26,4,44,27,2,Terça,Ter,Dia útil
+2026-10-28,2026,10,2026-10,Out,Outubro,Out/26,4,44,28,3,Quarta,Qua,Dia útil
+2026-10-29,2026,10,2026-10,Out,Outubro,Out/26,4,44,29,4,Quinta,Qui,Dia útil
+2026-10-30,2026,10,2026-10,Out,Outubro,Out/26,4,44,30,5,Sexta,Sex,Dia útil
+2026-10-31,2026,10,2026-10,Out,Outubro,Out/26,4,44,31,6,Sábado,Sáb,Fim de semana
+2026-11-01,2026,11,2026-11,Nov,Novembro,Nov/26,4,44,1,7,Domingo,Dom,Fim de semana
+2026-11-02,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,2,1,Segunda,Seg,Dia útil
+2026-11-03,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,3,2,Terça,Ter,Dia útil
+2026-11-04,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,4,3,Quarta,Qua,Dia útil
+2026-11-05,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,5,4,Quinta,Qui,Dia útil
+2026-11-06,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,6,5,Sexta,Sex,Dia útil
+2026-11-07,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,7,6,Sábado,Sáb,Fim de semana
+2026-11-08,2026,11,2026-11,Nov,Novembro,Nov/26,4,45,8,7,Domingo,Dom,Fim de semana
+2026-11-09,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,9,1,Segunda,Seg,Dia útil
+2026-11-10,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,10,2,Terça,Ter,Dia útil
+2026-11-11,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,11,3,Quarta,Qua,Dia útil
+2026-11-12,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,12,4,Quinta,Qui,Dia útil
+2026-11-13,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,13,5,Sexta,Sex,Dia útil
+2026-11-14,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,14,6,Sábado,Sáb,Fim de semana
+2026-11-15,2026,11,2026-11,Nov,Novembro,Nov/26,4,46,15,7,Domingo,Dom,Fim de semana
+2026-11-16,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,16,1,Segunda,Seg,Dia útil
+2026-11-17,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,17,2,Terça,Ter,Dia útil
+2026-11-18,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,18,3,Quarta,Qua,Dia útil
+2026-11-19,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,19,4,Quinta,Qui,Dia útil
+2026-11-20,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,20,5,Sexta,Sex,Dia útil
+2026-11-21,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,21,6,Sábado,Sáb,Fim de semana
+2026-11-22,2026,11,2026-11,Nov,Novembro,Nov/26,4,47,22,7,Domingo,Dom,Fim de semana
+2026-11-23,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,23,1,Segunda,Seg,Dia útil
+2026-11-24,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,24,2,Terça,Ter,Dia útil
+2026-11-25,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,25,3,Quarta,Qua,Dia útil
+2026-11-26,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,26,4,Quinta,Qui,Dia útil
+2026-11-27,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,27,5,Sexta,Sex,Dia útil
+2026-11-28,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,28,6,Sábado,Sáb,Fim de semana
+2026-11-29,2026,11,2026-11,Nov,Novembro,Nov/26,4,48,29,7,Domingo,Dom,Fim de semana
+2026-11-30,2026,11,2026-11,Nov,Novembro,Nov/26,4,49,30,1,Segunda,Seg,Dia útil
+2026-12-01,2026,12,2026-12,Dez,Dezembro,Dez/26,4,49,1,2,Terça,Ter,Dia útil
+2026-12-02,2026,12,2026-12,Dez,Dezembro,Dez/26,4,49,2,3,Quarta,Qua,Dia útil
+2026-12-03,2026,12,2026-12,Dez,Dezembro,Dez/26,4,49,3,4,Quinta,Qui,Dia útil
+2026-12-04,2026,12,2026-12,Dez,Dezembro,Dez/26,4,49,4,5,Sexta,Sex,Dia útil
+2026-12-05,2026,12,2026-12,Dez,Dezembro,Dez/26,4,49,5,6,Sábado,Sáb,Fim de semana
+2026-12-06,2026,12,2026-12,Dez,Dezembro,Dez/26,4,49,6,7,Domingo,Dom,Fim de semana
+2026-12-07,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,7,1,Segunda,Seg,Dia útil
+2026-12-08,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,8,2,Terça,Ter,Dia útil
+2026-12-09,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,9,3,Quarta,Qua,Dia útil
+2026-12-10,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,10,4,Quinta,Qui,Dia útil
+2026-12-11,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,11,5,Sexta,Sex,Dia útil
+2026-12-12,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,12,6,Sábado,Sáb,Fim de semana
+2026-12-13,2026,12,2026-12,Dez,Dezembro,Dez/26,4,50,13,7,Domingo,Dom,Fim de semana
+2026-12-14,2026,12,2026-12,Dez,Dezembro,Dez/26,4,51,14,1,Segunda,Seg,Dia útil

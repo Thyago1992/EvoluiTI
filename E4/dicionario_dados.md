@@ -2,8 +2,8 @@
 
 Gerado pelo `E4/E4_preparacao.ipynb`. Grão das duas bases: **dia × filial × turno** (2.160 turnos, 18/06 a 14/12/2026).
 
-- `dados_tratados/base_analitica.csv`: todas as 71 colunas abaixo.
-- `dados_tratados/base_modelavel.csv`: só as marcadas com **sim** na coluna *modelável* (38 colunas). `data` e `id_filial` ficam como chaves para separar treino e teste.
+- `dados_tratados/base_analitica.csv`: todas as 77 colunas abaixo.
+- `dados_tratados/base_modelavel.csv`: só as marcadas com **sim** na coluna *modelável* (39 colunas). `data` e `id_filial` ficam como chaves para separar treino e teste.
 - Vazio quer dizer "não medido" (tipo sem pesagem no turno), nunca zero.
 - Os números entre parênteses (#n) são os problemas da planilha `gastrocore_consolidado_tratado.xlsx`.
 
@@ -35,6 +35,7 @@ Gerado pelo `E4/E4_preparacao.ipynb`. Grão das duas bases: **dia × filial × t
 | `pax_servido` | inteiro | refeições | Pessoas que comeram no turno | cardápio; 0 ou > previsto vem da balança (#9) | sim |  |
 | `erro_pax` | inteiro | refeições | Erro de previsão (positivo = produziu mais do que serviu) | pax_previsto − pax_servido | sim |  |
 | `erro_pax_pct` | decimal | % | Erro de previsão sobre o previsto | erro_pax ÷ pax_previsto x 100 | sim |  |
+| `faixa_erro_pax` | texto | Menos de 2%, 2% a 4%, 4% a 6%, 6% ou mais | Faixa do erro de previsão de pax | erro_pax_pct arredondado a 2 casas (como E3 e E6) | sim |  |
 | `pax_servido_dia` | inteiro | refeições | Refeições servidas no dia pela filial | soma de pax_servido por data x filial | sim |  |
 | `ocupacao_capacidade_pct` | decimal | % | Refeições servidas no dia sobre a capacidade | pax_servido_dia ÷ capacidade x 100 | sim |  |
 | `n_pesagens` | inteiro |  | Pesagens válidas no turno | contagem em desperdício | não | conta a pesagem de resto |
@@ -75,6 +76,11 @@ Gerado pelo `E4/E4_preparacao.ipynb`. Grão das duas bases: **dia × filial × t
 | `semaforo_cmv` | texto | verde, ambar, vermelho | Faixa oficial do CMV % | cmv_pct_faturamento | não | vem do custo realizado |
 | `semaforo_margem` | texto | verde, ambar, vermelho | Faixa oficial da margem | margem_bruta_pct | não | vem do custo realizado |
 | `acima_meta_cmv` | 0/1 |  | 1 se o CMV % passou da meta contratual da filial | cmv_pct_faturamento > meta_cmv_percentual | não | vem do custo realizado |
+| `z_resto_g_pax` | decimal | desvios-padrão | Quanto o resto do turno está acima do normal da mesma filial e turno | Z-score por filial × turno, 180 dias (5.3) | não | Z-score do resto-ingesta (reconstrói o alvo) |
+| `z_desvio_cmv` | decimal | desvios-padrão | Quanto o desvio de CMV do turno está acima do normal da mesma filial e turno | Z-score por filial × turno, 180 dias (5.3) | não | Z-score do desvio de CMV (reconstrói o alvo) |
+| `anomalia_resto` | 0/1 |  | 1 se o Z do resto passa de +2 | z_resto_g_pax > 2 | não | vem do Z do resto-ingesta |
+| `anomalia_desvio` | 0/1 |  | 1 se o Z do desvio de CMV passa de +2 | z_desvio_cmv > 2 | não | vem do Z do desvio de CMV |
+| `dia_atipico` | 0/1 |  | 1 nos 12 dias em que o resto médio do dia foge do padrão dos 180 dias | Z do resto médio do dia > 2 (5.3) | não | vem do resto-ingesta médio do dia |
 | `flag_resto_acima_35g` | 0/1 | vazio = não medido | Componente do alvo: resto acima de 35 g por refeição servida | resto_ingesto_g_pax > 35 | não | componente do alvo |
 | `flag_cmv_acima_10pct` | 0/1 | vazio = não medido | Componente do alvo: desvio de CMV do turno acima de 10% | desvio_cmv_pct > 10 | não | componente do alvo |
 | `motivo_alvo` | texto | so_resto, so_cmv, resto_e_cmv, conforme | Condição que fez o alvo valer 1 | flags do alvo | não | descreve por que o alvo é 1 |

@@ -1,0 +1,335 @@
+createOrReplace
+
+	table _Medidas
+
+		measure Turnos = COUNTROWS ( fato_cardapio )
+			formatString: #,0
+			displayFolder: 1. Alvo
+
+		measure 'Turnos não conformes' = SUM ( fato_cardapio[dia_nao_conforme] )
+			formatString: #,0
+			displayFolder: 1. Alvo
+
+		measure '% não conforme' = DIVIDE ( [Turnos não conformes], [Turnos] )
+			formatString: 0.0%
+			displayFolder: 1. Alvo
+
+		measure 'Turnos com resto > 35 g' = SUM ( fato_cardapio[flag_resto_acima_35g] )
+			formatString: #,0
+			displayFolder: 1. Alvo
+
+		measure 'Turnos com desvio > 10%' = SUM ( fato_cardapio[flag_cmv_acima_10pct] )
+			formatString: #,0
+			displayFolder: 1. Alvo
+
+		measure 'Pax previsto' = SUM ( fato_cardapio[pax_previsto] )
+			formatString: #,0
+			displayFolder: 1. Alvo
+
+		measure 'Pax servido' = SUM ( fato_cardapio[pax_servido] )
+			formatString: #,0
+			displayFolder: 1. Alvo
+
+		measure 'Erro de previsão %' = DIVIDE ( SUM ( fato_cardapio[erro_pax] ), [Pax previsto] )
+			formatString: 0.0%
+			displayFolder: 1. Alvo
+
+		measure 'Resto-ingesto (kg)' = SUM ( fato_cardapio[resto_ingesto_kg] )
+			formatString: #,0
+			displayFolder: 2. Desperdício
+
+		measure 'Sobra limpa (kg)' = SUM ( fato_cardapio[sobra_limpa_kg] )
+			formatString: #,0
+			displayFolder: 2. Desperdício
+
+		measure 'Resto-ingesto (g/pax)' = DIVIDE ( [Resto-ingesto (kg)] * 1000, [Pax servido] )
+			formatString: #,0.0
+			displayFolder: 2. Desperdício
+
+		measure 'Sobra limpa (g/pax)' = DIVIDE ( [Sobra limpa (kg)] * 1000, [Pax servido] )
+			formatString: #,0.0
+			displayFolder: 2. Desperdício
+
+		measure 'Meta resto (g/pax)' = 35
+			formatString: 0
+			displayFolder: 2. Desperdício
+
+		measure 'Desperdício (kg)' = SUM ( fato_desperdicio[peso_kg] )
+			formatString: #,0
+			displayFolder: 2. Desperdício
+
+		measure 'Desperdício (t)' = DIVIDE ( [Desperdício (kg)], 1000 )
+			formatString: #,0.0
+			displayFolder: 2. Desperdício
+
+		measure 'Desperdício (g/pax)' = DIVIDE ( [Desperdício (kg)] * 1000, [Pax servido] )
+			formatString: #,0.0
+			displayFolder: 2. Desperdício
+
+		measure 'Custo do desperdício' = SUM ( fato_desperdicio[custo_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 2. Desperdício
+
+		measure 'Turnos em risco térmico' = SUM ( fato_cardapio[flag_risco_termico] )
+			formatString: #,0
+			displayFolder: 2. Desperdício
+
+		measure Faturamento = SUM ( fato_cardapio[faturamento_real_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 3. Custo e CMV
+
+		measure 'Custo realizado' = SUM ( fato_cardapio[custo_total_realizado_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 3. Custo e CMV
+
+		measure 'CMV %' = DIVIDE ( [Custo realizado], [Faturamento] )
+			formatString: 0.0%
+			displayFolder: 3. Custo e CMV
+
+		measure 'Margem bruta %' = DIVIDE ( [Faturamento] - [Custo realizado], [Faturamento] )
+			formatString: 0.0%
+			displayFolder: 3. Custo e CMV
+
+		measure 'CMV orçado' = SUM ( fato_cardapio[cmv_orcado_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 3. Custo e CMV
+
+		measure 'CMV realizado' = SUM ( fato_cardapio[cmv_realizado_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 3. Custo e CMV
+
+		measure 'Desvio de CMV (R$)' = SUM ( fato_cardapio[desvio_cmv_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 3. Custo e CMV
+
+		measure 'Desvio de CMV %' = DIVIDE ( [Desvio de CMV (R$)], [CMV orçado] )
+			formatString: 0.0%
+			displayFolder: 3. Custo e CMV
+
+		measure 'Meta desvio CMV %' = 0.10
+			formatString: 0%
+			displayFolder: 3. Custo e CMV
+
+		measure 'Meta CMV % (contrato)' = DIVIDE ( SUMX ( VALUES ( dim_unidade[id_filial] ), CALCULATE ( MAX ( dim_unidade[meta_cmv_pct] ) ) * [Faturamento] ), [Faturamento] ) / 100
+			formatString: 0.0%
+			displayFolder: 3. Custo e CMV
+
+		measure 'CMV acima da meta (p.p.)' = ( [CMV %] - [Meta CMV % (contrato)] ) * 100
+			formatString: +0.0;-0.0;0.0
+			displayFolder: 3. Custo e CMV
+
+		measure 'Faixa CMV' = SWITCH ( TRUE (), ISBLANK ( [CMV %] ), BLANK (), [CMV %] <= 0.32, "Saudável", [CMV %] <= 0.36, "Atenção", "Crítico" )
+			displayFolder: 3. Custo e CMV
+
+		measure 'Faixa margem' = SWITCH ( TRUE (), ISBLANK ( [Margem bruta %] ), BLANK (), [Margem bruta %] > 0.55, "Verde", [Margem bruta %] >= 0.30, "Âmbar", "Vermelho" )
+			displayFolder: 3. Custo e CMV
+
+		measure 'Aferições válidas' = SUM ( fato_termometria[afericao_valida] )
+			formatString: #,0
+			displayFolder: 4. Temperatura
+
+		measure 'Aferições conformes' = SUM ( fato_termometria[conforme] )
+			formatString: #,0
+			displayFolder: 4. Temperatura
+
+		measure 'Aferições fora da faixa' = [Aferições válidas] - [Aferições conformes]
+			formatString: #,0
+			displayFolder: 4. Temperatura
+
+		measure 'Conformidade térmica %' = DIVIDE ( [Aferições conformes], [Aferições válidas] )
+			formatString: 0.0%
+			displayFolder: 4. Temperatura
+
+		measure 'Temperatura média (°C)' = AVERAGE ( fato_termometria[temperatura_c] )
+			formatString: #,0.0
+			displayFolder: 4. Temperatura
+
+		measure 'Tempo de rota médio (min)' = CALCULATE ( AVERAGE ( fato_termometria[tempo_rota_min] ), fato_termometria[houve_transporte] = "Sim" )
+			formatString: #,0.0
+			displayFolder: 4. Temperatura
+
+		measure 'CMV orçado (insumos)' = SUM ( fato_consumo[cmv_orcado_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 5. Insumos
+
+		measure 'CMV realizado (insumos)' = SUM ( fato_consumo[cmv_realizado_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 5. Insumos
+
+		measure 'Desvio por insumo (R$)' = SUM ( fato_consumo[desvio_cmv_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 5. Insumos
+
+		measure 'Desvio por insumo %' = DIVIDE ( [Desvio por insumo (R$)], [CMV orçado (insumos)] )
+			formatString: 0.0%
+			displayFolder: 5. Insumos
+
+		measure 'Participação no desvio %' = DIVIDE ( [Desvio por insumo (R$)], CALCULATE ( [Desvio por insumo (R$)], ALLSELECTED ( dim_insumo ) ) )
+			formatString: 0.0%
+			displayFolder: 5. Insumos
+
+		measure 'Desvio acumulado %' = VAR Atual = [Desvio por insumo (R$)] VAR Acumulado = CALCULATE ( SUMX ( FILTER ( VALUES ( dim_insumo[nome_insumo] ), [Desvio por insumo (R$)] >= Atual ), [Desvio por insumo (R$)] ), ALLSELECTED ( dim_insumo ) ) VAR Total = CALCULATE ( [Desvio por insumo (R$)], ALLSELECTED ( dim_insumo ) ) RETURN IF ( ISBLANK ( Atual ), BLANK (), DIVIDE ( Acumulado, Total ) )
+			formatString: 0.0%
+			displayFolder: 5. Insumos
+
+		measure 'Classe ABC (filtro atual)' = SWITCH ( TRUE (), ISBLANK ( [Desvio acumulado %] ), BLANK (), [Desvio acumulado %] <= 0.80, "A", [Desvio acumulado %] <= 0.95, "B", "C" )
+			displayFolder: 5. Insumos
+
+		measure 'Qtd prevista (kg)' = SUM ( fato_consumo[qtd_prevista_kg] )
+			formatString: #,0
+			displayFolder: 5. Insumos
+
+		measure 'Qtd real (kg)' = SUM ( fato_consumo[qtd_real_kg] )
+			formatString: #,0
+			displayFolder: 5. Insumos
+
+		measure 'FC da ficha (médio)' = AVERAGE ( fato_consumo[fc_ficha] )
+			formatString: 0.000
+			displayFolder: 5. Insumos
+
+		measure 'FC real (médio)' = AVERAGE ( fato_consumo[fc_real] )
+			formatString: 0.000
+			displayFolder: 5. Insumos
+
+		measure 'Deriva do FC' = [FC real (médio)] - [FC da ficha (médio)]
+			formatString: +0.000;-0.000;0.000
+			displayFolder: 5. Insumos
+
+		measure 'Lotes processados' = CALCULATE ( COUNTROWS ( fato_proteinas ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Peso bruto (kg)' = CALCULATE ( SUM ( fato_proteinas[peso_bruto_kg] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Peso limpo (kg)' = CALCULATE ( SUM ( fato_proteinas[peso_limpo_kg] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Perda no açougue (kg)' = CALCULATE ( SUM ( fato_proteinas[perda_total_kg] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Perda no açougue %' = DIVIDE ( [Perda no açougue (kg)], [Peso bruto (kg)] )
+			formatString: 0.0%
+			displayFolder: 6. Açougue
+
+		measure 'FC real do açougue' = DIVIDE ( [Peso bruto (kg)], [Peso limpo (kg)] )
+			formatString: 0.00
+			displayFolder: 6. Açougue
+
+		measure 'Limite de perda % (ponderado)' = DIVIDE ( CALCULATE ( SUMX ( fato_proteinas, fato_proteinas[peso_bruto_kg] * fato_proteinas[limite_perda_pct] ), fato_proteinas[lancamento_valido] = 1 ), [Peso bruto (kg)] ) / 100
+			formatString: 0.0%
+			displayFolder: 6. Açougue
+
+		measure 'Lotes acima do limite' = CALCULATE ( [Lotes processados], fato_proteinas[status_perda] = "Acima do limite" )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure '% lotes acima do limite' = DIVIDE ( [Lotes acima do limite], [Lotes processados] )
+			formatString: 0.0%
+			displayFolder: 6. Açougue
+
+		measure 'Lotes críticos no degelo' = CALCULATE ( SUM ( fato_proteinas[critico_descongelamento] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Perda no degelo (kg)' = CALCULATE ( SUM ( fato_proteinas[perda_degelo_kg] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Aparas (kg)' = CALCULATE ( SUM ( fato_proteinas[apara_kg] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Rejeito (kg)' = CALCULATE ( SUM ( fato_proteinas[rejeito_kg] ), fato_proteinas[lancamento_valido] = 1 )
+			formatString: #,0
+			displayFolder: 6. Açougue
+
+		measure 'Valor em estoque' = SUM ( fato_estoque[valor_reais] )
+			formatString: \R\$ #,0
+			displayFolder: 7. Estoque
+
+		measure 'Lotes em estoque' = COUNTROWS ( fato_estoque )
+			formatString: #,0
+			displayFolder: 7. Estoque
+
+		measure 'Valor vencido' = CALCULATE ( [Valor em estoque], fato_estoque[status_estoque] = "Vencido" )
+			formatString: \R\$ #,0
+			displayFolder: 7. Estoque
+
+		measure 'Valor vencendo' = CALCULATE ( [Valor em estoque], fato_estoque[status_estoque] = "Vencendo" )
+			formatString: \R\$ #,0
+			displayFolder: 7. Estoque
+
+		measure 'Valor em risco' = [Valor vencido] + [Valor vencendo]
+			formatString: \R\$ #,0
+			displayFolder: 7. Estoque
+
+		measure '% do estoque em risco' = DIVIDE ( [Valor em risco], [Valor em estoque] )
+			formatString: 0.0%
+			displayFolder: 7. Estoque
+
+		measure 'Lotes abaixo do mínimo' = SUM ( fato_estoque[abaixo_do_minimo] )
+			formatString: #,0
+			displayFolder: 7. Estoque
+
+		measure 'Lotes pendentes com a CESIC' = SUM ( fato_estoque[pendente_cesic] )
+			formatString: #,0
+			displayFolder: 7. Estoque
+
+		measure 'Cor CMV %' = SWITCH ( TRUE (), ISBLANK ( [CMV %] ), BLANK (), [CMV %] <= 0.32, "#2E7D32", [CMV %] <= 0.36, "#F2A900", "#C62828" )
+			displayFolder: 8. Cores
+
+		measure 'Cor margem' = SWITCH ( TRUE (), ISBLANK ( [Margem bruta %] ), BLANK (), [Margem bruta %] > 0.55, "#2E7D32", [Margem bruta %] >= 0.30, "#F2A900", "#C62828" )
+			displayFolder: 8. Cores
+
+		measure 'Cor resto' = IF ( ISBLANK ( [Resto-ingesto (g/pax)] ), BLANK (), IF ( [Resto-ingesto (g/pax)] > 35, "#C62828", "#2E7D32" ) )
+			displayFolder: 8. Cores
+
+		measure 'Fundo resto' = IF ( ISBLANK ( [Resto-ingesto (g/pax)] ), BLANK (), IF ( [Resto-ingesto (g/pax)] > 35, "#F8D7DA", "#D4EDDA" ) )
+			displayFolder: 8. Cores
+
+		measure 'Cor desvio CMV' = IF ( ISBLANK ( [Desvio de CMV %] ), BLANK (), IF ( [Desvio de CMV %] > 0.10, "#C62828", "#2E7D32" ) )
+			displayFolder: 8. Cores
+
+		measure 'Cor perda açougue' = IF ( ISBLANK ( [Perda no açougue %] ), BLANK (), IF ( [Perda no açougue %] > [Limite de perda % (ponderado)], "#C62828", "#2E7D32" ) )
+			displayFolder: 8. Cores
+
+		measure 'Cor classe ABC' = SWITCH ( [Classe ABC (filtro atual)], "A", "#C62828", "B", "#F2A900", "C", "#6C757D" )
+			displayFolder: 8. Cores
+
+		measure 'Período selecionado' = "De " & FORMAT ( MIN ( dim_tempo[data] ), "dd/mm/yyyy" ) & " a " & FORMAT ( MAX ( dim_tempo[data] ), "dd/mm/yyyy" )
+			displayFolder: 8. Cores
+
+		column Value
+			isHidden
+			formatString: 0
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Value]
+
+		partition _Medidas = calculated
+			mode: import
+			source = ROW ( "Value", BLANK () )
+
+	relationship rel_dim_tempo_fato_cardapio
+		fromColumn: fato_cardapio.data
+		toColumn: dim_tempo.data
+
+	relationship rel_dim_tempo_fato_desperdicio
+		fromColumn: fato_desperdicio.data
+		toColumn: dim_tempo.data
+
+	relationship rel_dim_tempo_fato_termometria
+		fromColumn: fato_termometria.data
+		toColumn: dim_tempo.data
+
+	relationship rel_dim_tempo_fato_consumo
+		fromColumn: fato_consumo.data
+		toColumn: dim_tempo.data
+
+	relationship rel_dim_tempo_fato_proteinas
+		fromColumn: fato_proteinas.data
+		toColumn: dim_tempo.data

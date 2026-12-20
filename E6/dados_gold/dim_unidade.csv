@@ -1,0 +1,6 @@
+id_filial,codigo_unidade,nome_unidade,nome_curto,cidade,regiao,segmento,tipo_operacao,unidade_erp,recebe_hotbox,capacidade_refeicoes_dia,meta_cmv_pct,preco_contrato_pax
+1,FIL-REC-01,Cozinha Central Recife Antigo,Recife,Recife,Metropolitana do Recife,Industrial,Cozinha Central (Produção & Distribuição),IND-01,Não,4500,32.5,14.5
+2,FIL-SUA-02,Cozinha Satélite Complexo Suape,Suape,Ipojuca,Litoral Sul,Industrial,Cozinha Satélite (Termofinalização),IND-01,Sim,3200,34.0,14.5
+3,FIL-CAR-03,Unidade Polo Caruaru,Caruaru,Caruaru,Agreste Central,Escolar,Produção Local Mista,ESC-03,Não,2800,33.0,12.8
+4,FIL-PET-04,Unidade Vale Petrolina,Petrolina,Petrolina,Sertão do São Francisco,Hospitalar,Produção Local Hospitalar/Corporativa,HOSP-02,Não,2100,35.0,18.9
+5,FIL-VIT-05,Refeitório Industrial Vitória,Vitória,Vitoria de Santo Antao,Zona da Mata,Industrial,Refeitório Satélite (Regeneração),IND-01,Sim,1400,33.5,14.5
