@@ -120,7 +120,7 @@ erDiagram
 
 ## 3. Gerar a camada Gold
 
-Os CSVs já estão em `E6/dados_gold/`. Para gerá-los de novo, na raiz do repositório, com os 8 CSVs originais em `dados_brutos/`:
+Os CSVs já estão em `E6/dados_gold/`. Para gerá-los de novo, na raiz do repositório (os 8 CSVs originais estão em `dados_brutos/`):
 
 ```bash
 mkdir -p dados_tratados dados_gold

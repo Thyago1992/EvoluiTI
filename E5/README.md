@@ -10,7 +10,9 @@ Equipe EvoluiTI · base de 6 meses (18/06 a 14/12/2026)
 | `resultados/E5_hipoteses.csv` | H1 a H6 da E1, cada uma confirmada ou descartada, com a evidência |
 | `resultados/E5_bivariadas_resumo.csv` | Força da associação de cada variável com o alvo (qui-quadrado e V de Cramér) |
 | `resultados/E5_dias_atipicos.csv` | Os 12 dias atípicos, com o resto médio do dia e o Z-score |
-| `EDA_Desperdicio_CMV_Pernambuco.ipynb` e `Relatorio_Analitico_...docx` | Versão anterior, mantida para histórico |
+| `E5_relatorio_analitico.md` | **Relatório analítico**: os resultados do notebook em texto corrido, com os gráficos comentados |
+| `resultados/figs/` | Os 5 gráficos do relatório, gravados pelo notebook |
+| `EDA_Desperdicio_CMV_Pernambuco.ipynb` e `Relatorio_Analitico_...docx` | Versão anterior (16/12), mantida para histórico |
 
 ## Como rodar
 

@@ -1,0 +1,439 @@
+tipo_movimento,data_solicitacao,unidade_codigo,turno,categoria_item,nome_item,unidade_medida,saldo_estoque,qtd_solicitada,qtd_entregue,qtd_pendente,valor_unit_estimado,valor_total_estimado,id_filial,nome_filial,estoque_minimo,lote,data_validade,capacidade_embalagem_desc
+requisicao_estoque,2026-06-18,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,128.1,25.2,25.2,0.0,18.90,476.28,1,Cozinha Central Recife Antigo,60.0,L-2606-100,2026-07-23,Caixa 20kg
+transferencia_unidade,2026-06-18,IND-01,ceia,PROTEINAS,Acem Bovino Congelado,KG,93.0,60.5,60.5,0.0,32.90,1990.45,2,Cozinha Satelite Complexo Suape,50.0,L-2606-101,2026-07-23,Caixa 20kg
+solicitacao_compra,2026-06-18,ESC-03,geral,PROTEINAS,Coxa com Sobrecoxa,KG,34.1,42.9,0.0,42.9,13.40,574.86,3,Unidade Polo Caruaru,45.0,L-2606-102,2026-07-23,Caixa 20kg
+transferencia_unidade,2026-06-19,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,55.3,31.7,31.7,0.0,21.50,681.55,2,Cozinha Satelite Complexo Suape,40.0,L-2606-107,2026-07-25,Pacote 5kg
+requisicao_estoque,2026-06-19,ESC-03,almoco,PROTEINAS,Charque Dianteira,KG,44.2,13.8,13.8,0.0,40.90,564.42,3,Unidade Polo Caruaru,25.0,L-2606-108,2026-07-25,Peca Vacuo 5kg
+solicitacao_compra,2026-06-19,HOSP-02,geral,SECOS,Arroz Parboilizado 1kg,KG,95.6,125.8,0.0,125.8,6.10,767.38,4,Unidade Vale Petrolina,120.0,L-2606-109,2026-09-18,Fardo 30kg
+requisicao_estoque,2026-06-20,ESC-03,almoco,SECOS,Feijao Carioca,KG,97.9,57.3,57.3,0.0,7.60,435.48,3,Unidade Polo Caruaru,80.0,L-2606-114,2026-09-20,Fardo 30kg
+requisicao_estoque,2026-06-21,HOSP-02,almoco,SECOS,Azeite Composto,GL,11.5,2.0,2.0,0.0,89.00,178.00,4,Unidade Vale Petrolina,6.0,L-2606-121,2026-09-22,Galao 5L
+transferencia_unidade,2026-06-22,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,57.4,12.0,12.0,0.0,12.20,146.40,5,Refeitorio Industrial Vitoria,24.0,L-2606-128,2026-09-24,Pacote 250g
+requisicao_estoque,2026-06-22,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,77.0,43.1,43.1,0.0,18.90,814.59,1,Cozinha Central Recife Antigo,60.0,L-2606-129,2026-07-31,Caixa 20kg
+solicitacao_compra,2026-06-22,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,26.3,24.5,0.0,24.5,32.90,806.05,2,Cozinha Satelite Complexo Suape,50.0,L-2606-130,2026-07-31,Caixa 20kg
+requisicao_estoque,2026-06-23,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,53.0,21.1,16.4,4.7,13.40,282.74,1,Cozinha Central Recife Antigo,45.0,L-2606-135,2026-08-02,Caixa 20kg
+transferencia_unidade,2026-06-23,IND-01,ceia,PROTEINAS,Carne Moida Congelada,KG,111.2,40.8,40.8,0.0,21.50,877.20,2,Cozinha Satelite Complexo Suape,40.0,L-2606-136,2026-08-02,Pacote 5kg
+solicitacao_compra,2026-06-23,ESC-03,geral,PROTEINAS,Charque Dianteira,KG,17.8,19.9,0.0,19.9,40.90,813.91,3,Unidade Polo Caruaru,25.0,L-2606-137,2026-08-02,Peca Vacuo 5kg
+transferencia_unidade,2026-06-24,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,317.9,70.3,70.3,0.0,6.10,428.83,2,Cozinha Satelite Complexo Suape,120.0,L-2606-142,2026-09-28,Fardo 30kg
+requisicao_estoque,2026-06-24,ESC-03,almoco,SECOS,Feijao Carioca,KG,228.0,63.5,63.5,0.0,7.60,482.60,3,Unidade Polo Caruaru,80.0,L-2606-143,2026-09-28,Fardo 30kg
+solicitacao_compra,2026-06-24,HOSP-02,geral,SECOS,Acucar Cristal 1kg,KG,23.6,22.5,0.0,22.5,4.45,100.13,4,Unidade Vale Petrolina,50.0,L-2606-144,2026-09-28,Fardo 30kg
+requisicao_estoque,2026-06-25,ESC-03,almoco,SECOS,Farinha de Mandioca,KG,70.7,18.7,18.7,0.0,6.80,127.16,3,Unidade Polo Caruaru,35.0,L-2606-149,2026-09-30,Saca 25kg
+requisicao_estoque,2026-06-25,HOSP-02,ceia,SECOS,Azeite Composto,GL,7.7,4.0,4.0,0.0,89.00,356.00,4,Unidade Vale Petrolina,6.0,L-2606-150,2026-09-30,Galao 5L
+solicitacao_compra,2026-06-25,IND-01,geral,SECOS,Extrato de Tomate 1kg,UN,10.7,17.1,0.0,17.1,11.90,203.49,5,Refeitorio Industrial Vitoria,18.0,L-2606-151,2026-09-30,Sache/Lata 1kg
+requisicao_estoque,2026-06-26,HOSP-02,almoco,SECOS,Caldo de Galinha 1kg,UN,27.2,8.8,8.8,0.0,18.50,162.80,4,Unidade Vale Petrolina,10.0,L-2606-156,2026-10-02,Pote 1kg
+transferencia_unidade,2026-06-26,IND-01,ceia,SECOS,Cafe Tradicional 250g,UN,56.2,10.3,7.6,2.7,12.20,125.66,5,Refeitorio Industrial Vitoria,24.0,L-2606-157,2026-10-02,Pacote 250g
+solicitacao_compra,2026-06-26,IND-01,geral,PROTEINAS,File de Frango Congelado,KG,42.7,32.5,0.0,32.5,18.90,614.25,1,Cozinha Central Recife Antigo,60.0,L-2606-158,2026-08-08,Caixa 20kg
+transferencia_unidade,2026-06-27,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,62.1,29.5,29.5,0.0,32.90,970.55,5,Refeitorio Industrial Vitoria,50.0,L-2606-163,2026-08-10,Caixa 20kg
+requisicao_estoque,2026-06-28,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,41.1,23.2,18.9,4.3,40.90,948.88,1,Cozinha Central Recife Antigo,25.0,L-2606-170,2026-08-12,Peca Vacuo 5kg
+transferencia_unidade,2026-06-29,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,57.1,45.2,45.2,0.0,4.45,201.14,2,Cozinha Satelite Complexo Suape,50.0,L-2606-177,2026-10-08,Fardo 30kg
+requisicao_estoque,2026-06-29,ESC-03,almoco,SECOS,Farinha de Mandioca,KG,70.6,15.2,13.1,2.1,6.80,103.36,3,Unidade Polo Caruaru,35.0,L-2606-178,2026-10-08,Saca 25kg
+solicitacao_compra,2026-06-29,HOSP-02,geral,SECOS,Azeite Composto,GL,5.0,6.0,0.0,6.0,89.00,534.00,4,Unidade Vale Petrolina,6.0,L-2606-179,2026-10-08,Galao 5L
+requisicao_estoque,2026-06-30,ESC-03,almoco,SECOS,Extrato de Tomate 1kg,UN,23.1,11.7,11.7,0.0,11.90,139.23,3,Unidade Polo Caruaru,18.0,L-2606-184,2026-10-10,Sache/Lata 1kg
+requisicao_estoque,2026-06-30,HOSP-02,ceia,SECOS,Caldo de Galinha 1kg,UN,22.3,7.9,7.9,0.0,18.50,146.15,4,Unidade Vale Petrolina,10.0,L-2606-185,2026-10-10,Pote 1kg
+solicitacao_compra,2026-06-30,IND-01,geral,SECOS,Cafe Tradicional 250g,UN,11.0,18.2,0.0,18.2,12.20,222.04,5,Refeitorio Industrial Vitoria,24.0,L-2606-186,2026-10-10,Pacote 250g
+requisicao_estoque,2026-07-01,HOSP-02,almoco,PROTEINAS,File de Frango Congelado,KG,147.9,24.0,18.1,5.9,18.90,453.60,4,Unidade Vale Petrolina,60.0,L-2607-191,2026-08-18,Caixa 20kg
+transferencia_unidade,2026-07-01,IND-01,ceia,PROTEINAS,Acem Bovino Congelado,KG,121.5,59.3,59.3,0.0,32.90,1950.97,5,Refeitorio Industrial Vitoria,50.0,L-2607-192,2026-08-18,Caixa 20kg
+solicitacao_compra,2026-07-01,IND-01,geral,PROTEINAS,Coxa com Sobrecoxa,KG,23.3,51.1,0.0,51.1,13.40,684.74,1,Cozinha Central Recife Antigo,45.0,L-2607-193,2026-08-18,Caixa 20kg
+transferencia_unidade,2026-07-02,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,48.3,14.0,14.0,0.0,21.50,301.00,5,Refeitorio Industrial Vitoria,40.0,L-2607-198,2026-08-20,Pacote 5kg
+requisicao_estoque,2026-07-02,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,39.2,26.8,26.8,0.0,40.90,1096.12,1,Cozinha Central Recife Antigo,25.0,L-2607-199,2026-08-20,Peca Vacuo 5kg
+solicitacao_compra,2026-07-02,IND-01,geral,SECOS,Arroz Parboilizado 1kg,KG,76.9,114.8,0.0,114.8,6.10,700.28,2,Cozinha Satelite Complexo Suape,120.0,L-2607-200,2026-10-14,Fardo 30kg
+requisicao_estoque,2026-07-03,IND-01,almoco,SECOS,Feijao Carioca,KG,180.1,83.7,83.7,0.0,7.60,636.12,1,Cozinha Central Recife Antigo,80.0,L-2607-205,2026-10-16,Fardo 30kg
+transferencia_unidade,2026-07-03,IND-01,ceia,SECOS,Acucar Cristal 1kg,KG,80.4,23.8,18.8,5.0,4.45,105.91,2,Cozinha Satelite Complexo Suape,50.0,L-2607-206,2026-10-16,Fardo 30kg
+solicitacao_compra,2026-07-03,ESC-03,geral,SECOS,Farinha de Mandioca,KG,16.9,24.8,0.0,24.8,6.80,168.64,3,Unidade Polo Caruaru,35.0,L-2607-207,2026-10-16,Saca 25kg
+transferencia_unidade,2026-07-04,IND-01,almoco,SECOS,Azeite Composto,UNI,16.4,4.0,2.9,1.1,89.00,356.00,2,Cozinha Satelite Complexo Suape,6.0,L-2607-212,2026-10-18,Galao 5L
+requisicao_estoque,2026-07-05,ESC-03,almoco,SECOS,Cafe Tradicional 250g,UN,47.0,12.7,10.7,2.0,12.20,154.94,3,Unidade Polo Caruaru,24.0,L-2607-219,2026-10-20,Pacote 250g
+requisicao_estoque,2026-07-06,HOSP-02,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,130.1,26.7,26.7,0.0,13.40,357.78,4,Unidade Vale Petrolina,45.0,L-2607-226,2026-08-28,Caixa 20kg
+transferencia_unidade,2026-07-06,IND-01,ceia,PROTEINAS,Carne Moida Congelada,KG,57.6,37.3,37.3,0.0,21.50,801.95,5,Refeitorio Industrial Vitoria,40.0,L-2607-227,2026-08-28,Pacote 5kg
+solicitacao_compra,2026-07-06,IND-01,geral,PROTEINAS,Charque Dianteira,KG,20.6,23.6,0.0,23.6,40.90,965.24,1,Cozinha Central Recife Antigo,25.0,L-2607-228,2026-08-28,Peca Vacuo 5kg
+transferencia_unidade,2026-07-07,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,160.5,49.0,37.3,11.7,6.10,298.90,5,Refeitorio Industrial Vitoria,120.0,L-2607-233,2026-10-24,Fardo 30kg
+requisicao_estoque,2026-07-07,IND-01,almoco,SECOS,Feijao Carioca,KG,230.1,38.9,34.4,4.5,7.60,295.64,1,Cozinha Central Recife Antigo,80.0,L-2607-234,2026-10-24,Fardo 30kg
+solicitacao_compra,2026-07-07,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,28.8,56.9,0.0,56.9,4.45,253.21,2,Cozinha Satelite Complexo Suape,50.0,L-2607-235,2026-10-24,Fardo 30kg
+requisicao_estoque,2026-07-08,IND-01,almoco,SECOS,Farinha de Mandioca,KG,41.0,21.9,21.9,0.0,6.80,148.92,1,Cozinha Central Recife Antigo,35.0,L-2607-240,2026-10-26,Saca 25kg
+transferencia_unidade,2026-07-08,IND-01,ceia,SECOS,Azeite Composto,GL,11.2,4.0,4.0,0.0,89.00,356.00,2,Cozinha Satelite Complexo Suape,6.0,L-2607-241,2026-10-26,Galao 5L
+solicitacao_compra,2026-07-08,ESC-03,geral,SECOS,Extrato de Tomate 1kg,UN,10.8,17.4,0.0,17.4,11.90,207.06,3,Unidade Polo Caruaru,18.0,L-2607-242,2026-10-26,Sache/Lata 1kg
+transferencia_unidade,2026-07-09,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,27.7,6.7,6.7,0.0,18.50,123.95,2,Cozinha Satelite Complexo Suape,10.0,L-2607-247,2026-10-28,Pote 1kg
+requisicao_estoque,2026-07-09,ESC-03,almoco,SECOS,Cafe Tradicional 250g,UN,54.7,22.5,19.3,3.2,12.20,274.50,3,Unidade Polo Caruaru,24.0,L-2607-248,2026-10-28,Pacote 250g
+solicitacao_compra,2026-07-09,HOSP-02,geral,PROTEINAS,File de Frango Congelado,KG,33.7,64.5,0.0,64.5,18.90,1219.05,4,Unidade Vale Petrolina,60.0,L-2607-249,2026-09-03,Caixa 20kg
+requisicao_estoque,2026-07-10,ESC-03,almoco,PROTEINAS,Acem Bovino Congelado,KG,104.4,48.1,48.1,0.0,32.90,1582.49,3,Unidade Polo Caruaru,50.0,L-2607-254,2026-09-05,Caixa 20kg
+requisicao_estoque,2026-07-10,HOSP-02,ceia,PROTEINAS,Coxa com Sobrecoxa,KG,55.8,37.8,37.8,0.0,13.40,506.52,4,Unidade Vale Petrolina,45.0,L-2607-255,2026-09-05,Caixa 20kg
+solicitacao_compra,2026-07-10,IND-01,geral,PROTEINAS,Carne Moida Congelada,KG,15.5,14.9,0.0,14.9,21.50,320.35,5,Refeitorio Industrial Vitoria,40.0,L-2607-256,2026-09-05,Pacote 5kg
+requisicao_estoque,2026-07-11,HOSP-02,almoco,PROTEINAS,Charque Dianteira,KG,44.1,19.4,19.4,0.0,40.90,793.46,4,Unidade Vale Petrolina,25.0,L-2607-261,2026-09-07,Peca Vacuo 5kg
+transferencia_unidade,2026-07-12,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,87.9,22.9,22.9,0.0,4.45,101.91,5,Refeitorio Industrial Vitoria,50.0,L-2607-268,2026-11-03,Fardo 30kg
+requisicao_estoque,2026-07-13,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,31.2,9.8,9.8,0.0,11.90,116.62,1,Cozinha Central Recife Antigo,18.0,L-2607-275,2026-11-05,Sache/Lata 1kg
+transferencia_unidade,2026-07-13,IND-01,ceia,SECOS,Caldo de Galinha 1kg,UN,27.6,9.1,11.4,-2.3,18.50,168.35,2,Cozinha Satelite Complexo Suape,10.0,L-2607-276,2026-11-05,Pote 1kg
+solicitacao_compra,2026-07-13,ESC-03,geral,SECOS,Cafe Tradicional 250g,UN,13.2,27.1,0.0,27.1,12.20,330.62,3,Unidade Polo Caruaru,24.0,L-2607-277,2026-11-05,Pacote 250g
+transferencia_unidade,2026-07-14,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,81.9,70.7,70.7,0.0,18.90,1336.23,2,Cozinha Satelite Complexo Suape,60.0,L-2607-282,2026-09-13,Caixa 20kg
+requisicao_estoque,2026-07-14,ESC-03,almoco,PROTEINAS,Acem Bovino Congelado,KG,62.7,58.2,58.2,0.0,32.90,1914.78,3,Unidade Polo Caruaru,50.0,L-2607-283,2026-09-13,Caixa 20kg
+solicitacao_compra,2026-07-14,HOSP-02,geral,PROTEINAS,Coxa com Sobrecoxa,KG,40.4,41.2,0.0,41.2,13.40,552.08,4,Unidade Vale Petrolina,45.0,L-2607-284,2026-09-13,Caixa 20kg
+requisicao_estoque,2026-07-15,ESC-03,almoco,PROTEINAS,Carne Moida Congelada,KG,114.7,29.0,29.0,0.0,21.50,623.50,3,Unidade Polo Caruaru,40.0,L-2607-289,2026-09-15,Pacote 5kg
+requisicao_estoque,2026-07-15,HOSP-02,ceia,PROTEINAS,Charque Dianteira,KG,52.2,22.4,22.4,0.0,40.90,916.16,4,Unidade Vale Petrolina,25.0,L-2607-290,2026-09-15,Peca Vacuo 5kg
+solicitacao_compra,2026-07-15,IND-01,geral,SECOS,Arroz Parboilizado 1kg,KG,41.8,55.9,0.0,55.9,6.10,340.99,5,Refeitorio Industrial Vitoria,120.0,L-2607-291,2026-11-09,Fardo 30kg
+requisicao_estoque,2026-07-16,HOSP-02,almoco,SECOS,Feijao Carioca,KG,228.4,43.7,43.7,0.0,7.60,332.12,4,Unidade Vale Petrolina,80.0,L-2607-296,2026-11-11,Fardo 30kg
+transferencia_unidade,2026-07-16,IND-01,ceia,SECOS,Acucar Cristal 1kg,KG,96.7,36.6,36.6,0.0,4.45,162.87,5,Refeitorio Industrial Vitoria,50.0,L-2607-297,2026-11-11,Fardo 30kg
+solicitacao_compra,2026-07-16,IND-01,geral,SECOS,Farinha de Mandioca,KG,14.6,37.8,0.0,37.8,6.80,257.04,1,Cozinha Central Recife Antigo,35.0,L-2607-298,2026-11-11,Saca 25kg
+transferencia_unidade,2026-07-17,IND-01,almoco,SECOS,Azeite Composto,GL,14.9,4.0,4.0,0.0,89.00,356.00,5,Refeitorio Industrial Vitoria,6.0,L-2607-303,2026-11-13,Galao 5L
+requisicao_estoque,2026-07-17,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,41.5,9.3,9.3,0.0,11.90,110.67,1,Cozinha Central Recife Antigo,18.0,L-2607-304,2026-11-13,Sache/Lata 1kg
+solicitacao_compra,2026-07-17,IND-01,geral,SECOS,Caldo de Galinha 1kg,UN,4.6,4.8,0.0,4.8,18.50,88.80,2,Cozinha Satelite Complexo Suape,10.0,L-2607-305,2026-11-13,Pote 1kg
+requisicao_estoque,2026-07-18,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,42.8,11.1,11.1,0.0,12.20,135.42,1,Cozinha Central Recife Antigo,24.0,L-2607-310,2026-11-15,Pacote 250g
+transferencia_unidade,2026-07-19,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,52.5,22.6,22.6,0.0,13.40,302.84,2,Cozinha Satelite Complexo Suape,45.0,L-2607-317,,Caixa 20kg
+requisicao_estoque,2026-07-20,ESC-03,almoco,SECOS,Arroz Parboilizado 1kg,KG,226.4,92.4,92.4,0.0,6.10,563.64,3,Unidade Polo Caruaru,120.0,L-2607-324,2026-11-19,Fardo 30kg
+requisicao_estoque,2026-07-20,HOSP-02,ceia,SECOS,Feijao Carioca,KG,211.0,79.8,79.8,0.0,7.60,606.48,4,Unidade Vale Petrolina,80.0,L-2607-325,2026-11-19,Fardo 30kg
+solicitacao_compra,2026-07-20,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,38.5,20.6,0.0,20.6,4.45,91.67,5,Refeitorio Industrial Vitoria,50.0,L-2607-326,2026-11-19,Fardo 30kg
+requisicao_estoque,2026-07-21,HOSP-02,almoco,SECOS,Farinha de Mandioca,KG,43.2,32.3,22.1,10.2,6.80,219.64,4,Unidade Vale Petrolina,35.0,L-2607-331,2026-11-21,Saca 25kg
+transferencia_unidade,2026-07-21,IND-01,ceia,SECOS,Azeite Composto,GL,9.5,3.0,3.0,0.0,89.00,267.00,5,Refeitorio Industrial Vitoria,6.0,L-2607-332,2026-11-21,Galao 5L
+solicitacao_compra,2026-07-21,IND-01,geral,SECOS,Extrato de Tomate 1kg,UN,6.0,7.9,0.0,7.9,11.90,94.01,1,Cozinha Central Recife Antigo,18.0,L-2607-333,2026-11-21,Sache/Lata 1kg
+transferencia_unidade,2026-07-22,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,11.8,12.3,12.3,0.0,18.50,227.55,5,Refeitorio Industrial Vitoria,10.0,L-2607-338,2026-11-23,Pote 1kg
+requisicao_estoque,2026-07-22,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,45.7,11.6,11.6,0.0,12.20,141.52,1,Cozinha Central Recife Antigo,24.0,L-2607-339,2026-11-23,Pacote 250g
+solicitacao_compra,2026-07-22,IND-01,geral,PROTEINAS,File de Frango Congelado,KG,52.1,34.4,0.0,34.4,18.90,650.16,2,Cozinha Satelite Complexo Suape,60.0,L-2607-340,2026-08-30,Caixa 20kg
+requisicao_estoque,2026-07-23,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,117.2,21.6,21.6,0.0,32.90,710.64,1,Cozinha Central Recife Antigo,50.0,L-2607-345,2026-09-01,Caixa 20kg
+transferencia_unidade,2026-07-23,IND-01,ceia,PROTEINAS,Coxa com Sobrecoxa,KG,53.3,43.8,37.5,6.3,13.40,586.92,2,Cozinha Satelite Complexo Suape,45.0,L-2607-346,2026-09-01,Caixa 20kg
+solicitacao_compra,2026-07-23,ESC-03,geral,PROTEINAS,Carne Moida Congelada,KG,27.7,28.1,0.0,28.1,21.50,604.15,3,Unidade Polo Caruaru,40.0,L-2607-347,2026-09-01,Pacote 5kg
+transferencia_unidade,2026-07-24,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,36.2,15.9,15.9,0.0,40.90,650.31,2,Cozinha Satelite Complexo Suape,25.0,L-2607-352,2026-09-03,Peca Vacuo 5kg
+requisicao_estoque,2026-07-24,ESC-03,almoco,SECOS,Arroz Parboilizado 1kg,KG,229.8,146.6,116.4,30.2,6.10,894.26,3,Unidade Polo Caruaru,120.0,L-2607-353,2026-11-27,Fardo 30kg
+solicitacao_compra,2026-07-24,HOSP-02,geral,SECOS,Feijao Carioca,KG,40.0,91.2,0.0,91.2,7.60,693.12,4,Unidade Vale Petrolina,80.0,L-2607-354,2026-11-27,Fardo 30kg
+requisicao_estoque,2026-07-25,ESC-03,almoco,SECOS,Acucar Cristal 1kg,KG,122.3,34.5,34.5,0.0,4.45,153.53,3,Unidade Polo Caruaru,50.0,L-2607-359,2026-11-29,Fardo 30kg
+requisicao_estoque,2026-07-26,HOSP-02,almoco,SECOS,Extrato de Tomate 1kg,UN,24.0,13.3,13.3,0.0,11.90,158.27,4,Unidade Vale Petrolina,18.0,L-2607-366,2026-12-01,Sache/Lata 1kg
+transferencia_unidade,2026-07-27,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,100.4,45.3,45.3,0.0,18.90,856.17,5,Refeitorio Industrial Vitoria,60.0,L-2607-373,2026-09-09,Caixa 20kg
+requisicao_estoque,2026-07-27,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,98.3,31.7,31.7,0.0,32.90,1042.93,1,Cozinha Central Recife Antigo,50.0,L-2607-374,2026-09-09,Caixa 20kg
+solicitacao_compra,2026-07-27,IND-01,geral,PROTEINAS,Coxa com Sobrecoxa,UND,11.5,47.2,0.0,47.2,13.40,632.48,2,Cozinha Satelite Complexo Suape,45.0,L-2607-375,2026-09-09,Caixa 20kg
+requisicao_estoque,2026-07-28,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,72.3,18.7,18.7,0.0,21.50,402.05,1,Cozinha Central Recife Antigo,40.0,L-2607-380,2026-09-11,Pacote 5kg
+transferencia_unidade,2026-07-28,IND-01,ceia,PROTEINAS,Charque Dianteira,KG,39.6,10.3,10.3,0.0,40.90,421.27,2,Cozinha Satelite Complexo Suape,25.0,L-2607-381,2026-09-11,Peca Vacuo 5kg
+solicitacao_compra,2026-07-28,ESC-03,geral,SECOS,Arroz Parboilizado 1kg,KG,105.4,149.7,0.0,149.7,6.10,913.17,3,Unidade Polo Caruaru,120.0,L-2607-382,2026-12-05,Fardo 30kg
+transferencia_unidade,2026-07-29,IND-01,almoco,SECOS,Feijao Carioca,KG,201.5,62.6,55.9,6.7,7.60,475.76,2,Cozinha Satelite Complexo Suape,80.0,L-2607-387,2026-12-07,Fardo 30kg
+requisicao_estoque,2026-07-29,ESC-03,almoco,SECOS,Acucar Cristal 1kg,KG,77.3,22.3,22.3,0.0,4.45,99.24,3,Unidade Polo Caruaru,50.0,L-2607-388,2026-12-07,Fardo 30kg
+solicitacao_compra,2026-07-29,HOSP-02,geral,SECOS,Farinha de Mandioca,KG,23.0,23.9,0.0,23.9,6.80,162.52,4,Unidade Vale Petrolina,35.0,L-2607-389,2026-12-07,Saca 25kg
+requisicao_estoque,2026-07-30,ESC-03,almoco,SECOS,Azeite Composto,GL,16.8,7.0,7.0,0.0,89.00,623.00,3,Unidade Polo Caruaru,6.0,L-2607-394,2026-12-09,Galao 5L
+requisicao_estoque,2026-07-30,HOSP-02,ceia,SECOS,Extrato de Tomate 1kg,UN,46.4,19.4,19.4,0.0,11.90,230.86,4,Unidade Vale Petrolina,18.0,L-2607-395,2026-12-09,Sache/Lata 1kg
+solicitacao_compra,2026-07-30,IND-01,geral,SECOS,Caldo de Galinha 1kg,UN,3.0,6.3,0.0,6.3,18.50,116.55,5,Refeitorio Industrial Vitoria,10.0,L-2607-396,2026-12-09,Pote 1kg
+requisicao_estoque,2026-07-31,HOSP-02,almoco,SECOS,Cafe Tradicional 250g,UN,26.7,23.2,23.2,0.0,12.20,283.04,4,Unidade Vale Petrolina,24.0,L-2607-401,2026-12-11,Pacote 250g
+transferencia_unidade,2026-07-31,IND-01,ceia,PROTEINAS,File de Frango Congelado,KG,127.7,55.0,55.0,0.0,18.90,1039.50,5,Refeitorio Industrial Vitoria,60.0,L-2607-402,2026-09-17,Caixa 20kg
+solicitacao_compra,2026-07-31,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,37.2,60.8,0.0,60.8,32.90,2000.32,1,Cozinha Central Recife Antigo,50.0,L-2607-403,2026-09-17,Caixa 20kg
+transferencia_unidade,2026-08-01,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,59.6,18.7,12.2,6.5,13.40,250.58,5,Refeitorio Industrial Vitoria,45.0,L-2608-408,2026-09-19,Caixa 20kg
+requisicao_estoque,2026-08-02,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,162.5,48.0,31.8,16.2,6.10,292.80,1,Cozinha Central Recife Antigo,120.0,L-2608-415,2026-12-15,Fardo 30kg
+transferencia_unidade,2026-08-03,IND-01,almoco,SECOS,Farinha de Mandioca,KG,86.2,25.2,21.8,3.4,6.80,171.36,2,Cozinha Satelite Complexo Suape,35.0,L-2608-422,2026-12-17,Saca 25kg
+requisicao_estoque,2026-08-03,ESC-03,almoco,SECOS,Azeite Composto,GL,9.1,6.0,6.0,0.0,89.00,534.00,3,Unidade Polo Caruaru,6.0,L-2608-423,2026-12-17,Galao 5L
+solicitacao_compra,2026-08-03,HOSP-02,geral,SECOS,Extrato de Tomate 1kg,UN,4.9,13.1,0.0,13.1,11.90,155.89,4,Unidade Vale Petrolina,18.0,L-2608-424,2026-12-17,Sache/Lata 1kg
+requisicao_estoque,2026-08-04,ESC-03,almoco,SECOS,Caldo de Galinha 1kg,UN,17.5,7.4,7.4,0.0,18.50,136.90,3,Unidade Polo Caruaru,10.0,L-2608-429,2026-12-19,Pote 1kg
+requisicao_estoque,2026-08-04,HOSP-02,ceia,SECOS,Cafe Tradicional 250g,UN,53.2,22.3,17.2,5.1,12.20,272.06,4,Unidade Vale Petrolina,24.0,L-2608-430,2026-12-19,Pacote 250g
+solicitacao_compra,2026-08-04,IND-01,geral,PROTEINAS,File de Frango Congelado,KG,34.7,55.9,0.0,55.9,18.90,1056.51,5,Refeitorio Industrial Vitoria,60.0,L-2608-431,2026-09-25,Caixa 20kg
+requisicao_estoque,2026-08-05,HOSP-02,almoco,PROTEINAS,Acem Bovino Congelado,KG,79.0,40.5,34.8,5.7,32.90,1332.45,4,Unidade Vale Petrolina,50.0,L-2608-436,2026-09-27,Caixa 20kg
+transferencia_unidade,2026-08-05,IND-01,ceia,PROTEINAS,Coxa com Sobrecoxa,KG,122.5,44.4,31.5,12.9,13.40,594.96,5,Refeitorio Industrial Vitoria,45.0,L-2608-437,2026-09-27,Caixa 20kg
+solicitacao_compra,2026-08-05,IND-01,geral,PROTEINAS,Carne Moida Congelada,KG,32.4,37.5,0.0,37.5,21.50,806.25,1,Cozinha Central Recife Antigo,40.0,L-2608-438,2026-09-27,Pacote 5kg
+transferencia_unidade,2026-08-06,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,36.7,29.9,29.9,0.0,40.90,1222.91,5,Refeitorio Industrial Vitoria,25.0,L-2608-443,2026-09-29,Peca Vacuo 5kg
+requisicao_estoque,2026-08-06,IND-01,almoco,MERCEARIA,Azeite Composto,UN,149.7,115.5,101.4,14.1,6.10,704.55,1,Cozinha Central Recife Antigo,120.0,L-2608-444,2026-12-23,Frasco 500ml
+solicitacao_compra,2026-08-06,IND-01,geral,SECOS,Feijao Carioca,KG,70.8,84.0,0.0,84.0,7.60,638.40,2,Cozinha Satelite Complexo Suape,80.0,L-2608-445,2026-12-23,Fardo 30kg
+requisicao_estoque,2026-08-07,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,142.5,18.8,12.5,6.3,4.45,83.66,1,Cozinha Central Recife Antigo,50.0,L-2608-450,2026-12-25,Fardo 30kg
+transferencia_unidade,2026-08-07,IND-01,ceia,SECOS,Farinha de Mandioca,KG,84.1,28.0,28.0,0.0,6.80,190.40,2,Cozinha Satelite Complexo Suape,35.0,L-2608-451,2026-12-25,Saca 25kg
+solicitacao_compra,2026-08-07,ESC-03,geral,SECOS,Azeite Composto,GL,4.0,3.0,0.0,3.0,89.00,267.00,3,Unidade Polo Caruaru,6.0,L-2608-452,2026-12-25,Galao 5L
+transferencia_unidade,2026-08-08,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,32.6,18.6,18.6,0.0,11.90,221.34,2,Cozinha Satelite Complexo Suape,18.0,L-2608-457,2026-12-27,Sache/Lata 1kg
+requisicao_estoque,2026-08-09,ESC-03,almoco,PROTEINAS,File de Frango Congelado,KG,153.1,35.3,35.3,0.0,18.90,667.17,3,Unidade Polo Caruaru,60.0,L-2608-464,2026-10-05,Caixa 20kg
+requisicao_estoque,2026-08-10,HOSP-02,almoco,PROTEINAS,Carne Moida Congelada,KG,81.9,38.1,38.1,0.0,21.50,819.15,4,Unidade Vale Petrolina,40.0,L-2608-471,2026-10-07,Pacote 5kg
+transferencia_unidade,2026-08-10,IND-01,ceia,PROTEINAS,Charque Dianteira,KG,68.5,24.2,24.2,0.0,40.90,989.78,5,Refeitorio Industrial Vitoria,25.0,L-2608-472,2026-10-07,Peca Vacuo 5kg
+solicitacao_compra,2026-08-10,IND-01,geral,SECOS,Arroz Parboilizado 1kg,KG,55.6,49.3,0.0,49.3,6.10,300.73,1,Cozinha Central Recife Antigo,120.0,L-2608-473,2026-12-31,Fardo 30kg
+transferencia_unidade,2026-08-11,IND-01,almoco,SECOS,Feijao Carioca,KG,194.5,65.3,44.4,20.9,7.60,496.28,5,Refeitorio Industrial Vitoria,80.0,L-2608-478,2027-01-02,Fardo 30kg
+requisicao_estoque,2026-08-11,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,72.2,46.2,46.2,0.0,4.45,205.59,1,Cozinha Central Recife Antigo,50.0,L-2608-479,2027-01-02,Fardo 30kg
+solicitacao_compra,2026-08-11,IND-01,geral,SECOS,Farinha de Mandioca,KG,22.3,18.4,0.0,18.4,6.80,125.12,2,Cozinha Satelite Complexo Suape,35.0,L-2608-480,2027-01-02,Saca 25kg
+requisicao_estoque,2026-08-12,IND-01,almoco,SECOS,Azeite Composto,GL,10.1,3.0,3.0,0.0,89.00,267.00,1,Cozinha Central Recife Antigo,6.0,L-2608-485,2027-01-04,Galao 5L
+transferencia_unidade,2026-08-12,IND-01,ceia,SECOS,Extrato de Tomate 1kg,UN,34.0,22.3,22.3,0.0,11.90,265.37,2,Cozinha Satelite Complexo Suape,18.0,L-2608-486,2027-01-04,Sache/Lata 1kg
+solicitacao_compra,2026-08-12,ESC-03,geral,SECOS,Caldo de Galinha 1kg,UN,4.7,10.1,0.0,10.1,18.50,186.85,3,Unidade Polo Caruaru,10.0,L-2608-487,2027-01-04,Pote 1kg
+transferencia_unidade,2026-08-13,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,49.7,15.9,10.7,5.2,12.20,193.98,2,Cozinha Satelite Complexo Suape,24.0,L-2608-492,2027-01-06,Pacote 250g
+requisicao_estoque,2026-08-13,ESC-03,almoco,PROTEINAS,File de Frango Congelado,KG,114.6,37.3,37.3,0.0,18.90,704.97,3,Unidade Polo Caruaru,60.0,L-2608-493,2026-10-13,Caixa 20kg
+solicitacao_compra,2026-08-13,HOSP-02,geral,PROTEINAS,Acem Bovino Congelado,KG,44.7,52.1,0.0,52.1,32.90,1714.09,4,Unidade Vale Petrolina,50.0,L-2608-494,2026-10-13,Caixa 20kg
+requisicao_estoque,2026-08-14,ESC-03,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,69.5,56.1,41.8,14.3,13.40,751.74,3,Unidade Polo Caruaru,45.0,L-2608-499,2026-10-15,Caixa 20kg
+requisicao_estoque,2026-08-14,HOSP-02,ceia,PROTEINAS,Carne Moida Congelada,KG,88.3,30.4,30.4,0.0,21.50,653.60,4,Unidade Vale Petrolina,40.0,L-2608-500,2026-10-15,Pacote 5kg
+solicitacao_compra,2026-08-14,IND-01,geral,PROTEINAS,Charque Dianteira,KG,20.5,18.0,0.0,18.0,40.90,736.20,5,Refeitorio Industrial Vitoria,25.0,L-2608-501,2026-10-15,Peca Vacuo 5kg
+requisicao_estoque,2026-08-15,HOSP-02,almoco,SECOS,Arroz Parboilizado 1kg,KG,149.9,137.1,137.1,0.0,6.10,836.31,4,Unidade Vale Petrolina,120.0,L-2608-506,2027-01-10,Fardo 30kg
+transferencia_unidade,2026-08-16,IND-01,almoco,SECOS,Farinha de Mandioca,KG,47.2,26.5,26.5,0.0,6.80,180.20,5,Refeitorio Industrial Vitoria,35.0,L-2608-513,2027-01-12,Saca 25kg
+requisicao_estoque,2026-08-17,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,16.6,6.3,6.3,0.0,18.50,116.55,1,Cozinha Central Recife Antigo,10.0,L-2608-520,2027-01-14,Pote 1kg
+transferencia_unidade,2026-08-17,IND-01,ceia,SECOS,Cafe Tradicional 250g,UN,59.2,13.0,9.9,3.1,12.20,158.60,2,Cozinha Satelite Complexo Suape,24.0,L-2608-521,2027-01-14,Pacote 250g
+solicitacao_compra,2026-08-17,ESC-03,geral,PROTEINAS,File de Frango Congelado,KG,24.0,56.0,0.0,56.0,18.90,1058.40,3,Unidade Polo Caruaru,60.0,L-2608-522,2026-09-21,Caixa 20kg
+transferencia_unidade,2026-08-18,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,60.4,28.1,23.3,4.8,32.90,924.49,2,Cozinha Satelite Complexo Suape,50.0,L-2608-527,2026-09-23,Caixa 20kg
+requisicao_estoque,2026-08-18,ESC-03,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,121.8,48.8,37.6,11.2,13.40,653.92,3,Unidade Polo Caruaru,45.0,L-2608-528,2026-09-23,Caixa 20kg
+solicitacao_compra,2026-08-18,HOSP-02,geral,PROTEINAS,Carne Moida Congelada,KG,21.6,44.2,0.0,44.2,21.50,950.30,4,Unidade Vale Petrolina,40.0,L-2608-529,2026-09-23,Pacote 5kg
+requisicao_estoque,2026-08-19,ESC-03,almoco,PROTEINAS,Charque Dianteira,KG,62.1,11.5,8.7,2.8,40.90,470.35,3,Unidade Polo Caruaru,25.0,L-2608-534,2026-09-25,Peca Vacuo 5kg
+requisicao_estoque,2026-08-19,HOSP-02,ceia,SECOS,Arroz Parboilizado 1kg,KG,246.3,89.6,89.6,0.0,6.10,546.56,4,Unidade Vale Petrolina,120.0,L-2608-535,2027-01-18,Fardo 30kg
+solicitacao_compra,2026-08-19,IND-01,geral,SECOS,Feijao Carioca,KG,66.8,32.1,0.0,32.1,7.60,243.96,5,Refeitorio Industrial Vitoria,80.0,L-2608-536,2027-01-18,Fardo 30kg
+requisicao_estoque,2026-08-20,HOSP-02,almoco,SECOS,Acucar Cristal 1kg,KG,65.8,26.7,26.7,0.0,4.45,118.81,4,Unidade Vale Petrolina,50.0,L-2608-541,2027-01-20,Fardo 30kg
+transferencia_unidade,2026-08-20,IND-01,ceia,SECOS,Farinha de Mandioca,KG,41.3,41.9,41.9,0.0,6.80,284.92,5,Refeitorio Industrial Vitoria,35.0,L-2608-542,2027-01-20,Saca 25kg
+solicitacao_compra,2026-08-20,IND-01,geral,SECOS,Azeite Composto,GL,2.3,7.0,0.0,7.0,89.00,623.00,1,Cozinha Central Recife Antigo,6.0,L-2608-543,2027-01-20,Galao 5L
+transferencia_unidade,2026-08-21,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,46.3,19.7,19.7,0.0,11.90,234.43,5,Refeitorio Industrial Vitoria,18.0,L-2608-548,2027-01-22,Sache/Lata 1kg
+requisicao_estoque,2026-08-21,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,25.3,12.3,12.3,0.0,18.50,227.55,1,Cozinha Central Recife Antigo,10.0,L-2608-549,2027-01-22,Pote 1kg
+solicitacao_compra,2026-08-21,IND-01,geral,SECOS,Cafe Tradicional 250g,UN,8.6,11.0,0.0,11.0,12.20,134.20,2,Cozinha Satelite Complexo Suape,24.0,L-2608-550,2027-01-22,Pacote 250g
+requisicao_estoque,2026-08-22,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,104.2,35.5,35.5,0.0,18.90,670.95,1,Cozinha Central Recife Antigo,60.0,L-2608-555,2026-10-01,Caixa 20kg
+transferencia_unidade,2026-08-23,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,114.3,39.4,39.4,0.0,21.50,847.10,2,Cozinha Satelite Complexo Suape,40.0,L-2608-562,2026-10-03,Pacote 5kg
+requisicao_estoque,2026-08-24,ESC-03,almoco,SECOS,Feijao Carioca,KG,227.2,63.9,63.9,0.0,7.60,485.64,3,Unidade Polo Caruaru,80.0,L-2608-569,2027-01-28,Fardo 30kg
+requisicao_estoque,2026-08-24,HOSP-02,ceia,SECOS,Acucar Cristal 1kg,KG,123.7,43.6,43.6,0.0,4.45,194.02,4,Unidade Vale Petrolina,50.0,L-2608-570,2027-01-28,Fardo 30kg
+solicitacao_compra,2026-08-24,IND-01,geral,SECOS,Farinha de Mandioca,KG,25.7,24.4,0.0,24.4,6.80,165.92,5,Refeitorio Industrial Vitoria,35.0,L-2608-571,2027-01-28,Saca 25kg
+requisicao_estoque,2026-08-25,HOSP-02,almoco,SECOS,Azeite Composto,GL,10.0,6.0,6.0,0.0,89.00,534.00,4,Unidade Vale Petrolina,6.0,L-2608-576,2027-01-30,Galao 5L
+transferencia_unidade,2026-08-25,IND-01,ceia,SECOS,Extrato de Tomate 1kg,kg,46.3,7.2,7.2,0.0,11.90,85.68,5,Refeitorio Industrial Vitoria,18.0,L-2608-577,2027-01-30,Sache/Lata 1kg
+solicitacao_compra,2026-08-25,IND-01,geral,SECOS,Caldo de Galinha 1kg,UN,6.7,11.8,0.0,11.8,18.50,218.30,1,Cozinha Central Recife Antigo,10.0,L-2608-578,2027-01-30,Pote 1kg
+transferencia_unidade,2026-08-26,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,31.8,17.9,12.1,5.8,12.20,218.38,5,Refeitorio Industrial Vitoria,24.0,L-2608-583,2027-02-01,Pacote 250g
+requisicao_estoque,2026-08-26,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,83.2,33.1,33.1,0.0,18.90,625.59,1,Cozinha Central Recife Antigo,60.0,L-2608-584,2026-10-09,Caixa 20kg
+solicitacao_compra,2026-08-26,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,40.6,28.6,0.0,28.6,32.90,940.94,2,Cozinha Satelite Complexo Suape,50.0,L-2608-585,2026-10-09,Caixa 20kg
+requisicao_estoque,2026-08-27,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,125.7,26.7,26.7,0.0,13.40,357.78,1,Cozinha Central Recife Antigo,45.0,L-2608-590,2026-10-11,Caixa 20kg
+transferencia_unidade,2026-08-27,IND-01,ceia,PROTEINAS,Carne Moida Congelada,KG,85.3,23.0,15.5,7.5,21.50,494.50,2,Cozinha Satelite Complexo Suape,40.0,L-2608-591,2026-10-11,Pacote 5kg
+solicitacao_compra,2026-08-27,ESC-03,geral,PROTEINAS,Charque Dianteira,KG,14.3,8.9,0.0,8.9,40.90,364.01,3,Unidade Polo Caruaru,25.0,L-2608-592,2026-10-11,Peca Vacuo 5kg
+transferencia_unidade,2026-08-28,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,141.1,136.0,90.0,46.0,6.10,829.60,2,Cozinha Satelite Complexo Suape,120.0,L-2608-597,2027-02-05,Fardo 30kg
+requisicao_estoque,2026-08-28,ESC-03,almoco,SECOS,Feijao Carioca,KG,208.5,78.1,78.1,0.0,7.60,593.56,3,Unidade Polo Caruaru,80.0,L-2608-598,2027-02-05,Fardo 30kg
+solicitacao_compra,2026-08-28,HOSP-02,geral,SECOS,Acucar Cristal 1kg,KG,33.7,48.5,0.0,48.5,4.45,215.83,4,Unidade Vale Petrolina,50.0,L-2608-599,2027-02-05,Fardo 30kg
+requisicao_estoque,2026-08-29,ESC-03,almoco,SECOS,Farinha de Mandioca,KG,58.3,17.5,17.5,0.0,6.80,119.00,3,Unidade Polo Caruaru,35.0,L-2608-604,2027-02-07,Saca 25kg
+requisicao_estoque,2026-08-30,HOSP-02,almoco,SECOS,Caldo de Galinha 1kg,UN,21.3,11.2,11.2,0.0,18.50,207.20,4,Unidade Vale Petrolina,10.0,L-2608-611,2027-02-09,Pote 1kg
+transferencia_unidade,2026-08-31,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,76.0,27.1,27.1,0.0,32.90,891.59,5,Refeitorio Industrial Vitoria,50.0,L-2608-618,2026-10-19,Caixa 20kg
+requisicao_estoque,2026-08-31,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,85.0,52.1,52.1,0.0,13.40,698.14,1,Cozinha Central Recife Antigo,45.0,L-2608-619,2026-10-19,Caixa 20kg
+solicitacao_compra,2026-08-31,IND-01,geral,PROTEINAS,Carne Moida Congelada,KG,29.1,45.4,0.0,45.4,21.50,976.10,2,Cozinha Satelite Complexo Suape,40.0,L-2608-620,2026-10-19,Pacote 5kg
+requisicao_estoque,2026-09-01,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,42.1,12.9,12.9,0.0,40.90,527.61,1,Cozinha Central Recife Antigo,25.0,L-2609-625,2026-10-21,Peca Vacuo 5kg
+transferencia_unidade,2026-09-01,IND-01,ceia,SECOS,Arroz Parboilizado 1kg,KG,305.8,140.5,140.5,0.0,6.10,857.05,2,Cozinha Satelite Complexo Suape,120.0,L-2609-626,2027-02-13,Fardo 30kg
+solicitacao_compra,2026-09-01,ESC-03,geral,SECOS,Feijao Carioca,KG,43.9,37.8,0.0,37.8,7.60,287.28,3,Unidade Polo Caruaru,80.0,L-2609-627,2027-02-13,Fardo 30kg
+transferencia_unidade,2026-09-02,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,93.4,21.9,21.9,0.0,4.45,97.45,2,Cozinha Satelite Complexo Suape,50.0,L-2609-632,2027-02-15,Fardo 30kg
+requisicao_estoque,2026-09-02,ESC-03,almoco,SECOS,Farinha de Mandioca,KG,89.3,12.5,11.1,1.4,6.80,85.00,3,Unidade Polo Caruaru,35.0,L-2609-633,2027-02-15,Saca 25kg
+solicitacao_compra,2026-09-02,HOSP-02,geral,SECOS,Azeite Composto,GL,4.3,3.0,0.0,3.0,89.00,267.00,4,Unidade Vale Petrolina,6.0,L-2609-634,2027-02-15,Galao 5L
+requisicao_estoque,2026-09-03,ESC-03,almoco,SECOS,Extrato de Tomate 1kg,UN,42.7,8.6,7.3,1.3,11.90,102.34,3,Unidade Polo Caruaru,18.0,L-2609-639,2027-02-17,Sache/Lata 1kg
+requisicao_estoque,2026-09-03,HOSP-02,ceia,SECOS,Caldo de Galinha 1kg,UN,16.2,7.9,5.2,2.7,18.50,146.15,4,Unidade Vale Petrolina,10.0,L-2609-640,2027-02-17,Pote 1kg
+solicitacao_compra,2026-09-03,IND-01,geral,SECOS,Cafe Tradicional 250g,UN,15.6,28.8,0.0,28.8,12.20,351.36,5,Refeitorio Industrial Vitoria,24.0,L-2609-641,2027-02-17,Pacote 250g
+requisicao_estoque,2026-09-04,HOSP-02,almoco,PROTEINAS,File de Frango Congelado,KG,66.4,37.8,47.3,-9.5,18.90,714.42,4,Unidade Vale Petrolina,60.0,L-2609-646,2026-10-27,Caixa 20kg
+transferencia_unidade,2026-09-04,IND-01,ceia,PROTEINAS,Acem Bovino Congelado,KG,116.5,22.0,15.8,6.2,32.90,723.80,5,Refeitorio Industrial Vitoria,50.0,L-2609-647,2026-10-27,Caixa 20kg
+solicitacao_compra,2026-09-04,IND-01,geral,PROTEINAS,Coxa com Sobrecoxa,KG,29.7,40.7,0.0,40.7,13.40,545.38,1,Cozinha Central Recife Antigo,45.0,L-2609-648,2026-10-27,Caixa 20kg
+transferencia_unidade,2026-09-05,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,72.5,41.4,36.1,5.3,21.50,890.10,5,Refeitorio Industrial Vitoria,40.0,L-2609-653,2026-10-29,Pacote 5kg
+requisicao_estoque,2026-09-06,IND-01,almoco,SECOS,Feijao Carioca,KG,132.0,69.4,58.5,10.9,7.60,527.44,1,Cozinha Central Recife Antigo,80.0,L-2609-660,2027-02-23,Fardo 30kg
+transferencia_unidade,2026-09-07,IND-01,almoco,SECOS,Azeite Composto,GL,14.7,7.0,5.5,1.5,89.00,623.00,2,Cozinha Satelite Complexo Suape,6.0,L-2609-667,2027-02-25,Galao 5L
+requisicao_estoque,2026-09-07,ESC-03,almoco,SECOS,Extrato de Tomate 1kg,UN,28.3,20.7,20.7,0.0,11.90,246.33,3,Unidade Polo Caruaru,18.0,L-2609-668,2027-02-25,Sache/Lata 1kg
+solicitacao_compra,2026-09-07,HOSP-02,geral,SECOS,Caldo de Galinha 1kg,UN,4.0,4.0,0.0,4.0,18.50,74.00,4,Unidade Vale Petrolina,10.0,L-2609-669,2027-02-25,Pote 1kg
+requisicao_estoque,2026-09-08,ESC-03,almoco,SECOS,Cafe Tradicional 250g,UN,58.4,10.9,9.7,1.2,12.20,132.98,3,Unidade Polo Caruaru,24.0,L-2609-674,2027-02-27,Pacote 250g
+requisicao_estoque,2026-09-08,HOSP-02,ceia,PROTEINAS,File de Frango Congelado,KG,153.5,68.2,68.2,0.0,18.90,1288.98,4,Unidade Vale Petrolina,60.0,L-2609-675,2026-11-04,Caixa 20kg
+solicitacao_compra,2026-09-08,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,43.0,55.8,0.0,55.8,32.90,1835.82,5,Refeitorio Industrial Vitoria,50.0,L-2609-676,2026-11-04,Caixa 20kg
+requisicao_estoque,2026-09-09,HOSP-02,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,82.2,37.7,37.7,0.0,13.40,505.18,4,Unidade Vale Petrolina,45.0,L-2609-681,2026-11-06,Caixa 20kg
+transferencia_unidade,2026-09-09,IND-01,ceia,PROTEINAS,Carne Moida Congelada,KG,100.4,45.7,45.7,0.0,21.50,982.55,5,Refeitorio Industrial Vitoria,40.0,L-2609-682,2026-11-06,Pacote 5kg
+solicitacao_compra,2026-09-09,IND-01,geral,PROTEINAS,Charque Dianteira,KG,7.4,14.3,0.0,14.3,40.90,584.87,1,Cozinha Central Recife Antigo,25.0,L-2609-683,2026-11-06,Peca Vacuo 5kg
+transferencia_unidade,2026-09-10,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,305.6,111.7,111.7,0.0,6.10,681.37,5,Refeitorio Industrial Vitoria,120.0,L-2609-688,2027-03-03,Fardo 30kg
+requisicao_estoque,2026-09-10,IND-01,almoco,SECOS,Feijao Carioca,KG,119.9,95.6,95.6,0.0,7.60,726.56,1,Cozinha Central Recife Antigo,80.0,L-2609-689,2027-03-03,Fardo 30kg
+solicitacao_compra,2026-09-10,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,18.7,25.2,0.0,25.2,4.45,112.14,2,Cozinha Satelite Complexo Suape,50.0,L-2609-690,2027-03-03,Fardo 30kg
+requisicao_estoque,2026-09-11,IND-01,almoco,SECOS,Farinha de Mandioca,KG,95.2,36.9,32.4,4.5,6.80,250.92,1,Cozinha Central Recife Antigo,35.0,L-2609-695,2027-03-05,Saca 25kg
+transferencia_unidade,2026-09-11,IND-01,ceia,SECOS,Azeite Composto,GL,15.0,5.0,5.0,0.0,89.00,445.00,2,Cozinha Satelite Complexo Suape,6.0,L-2609-696,2027-03-05,Galao 5L
+solicitacao_compra,2026-09-11,ESC-03,geral,SECOS,Extrato de Tomate 1kg,UN,8.2,18.0,0.0,18.0,11.90,214.20,3,Unidade Polo Caruaru,18.0,L-2609-697,2027-03-05,Sache/Lata 1kg
+transferencia_unidade,2026-09-12,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,21.7,6.2,6.2,0.0,18.50,114.70,2,Cozinha Satelite Complexo Suape,10.0,L-2609-702,2027-03-07,Pote 1kg
+requisicao_estoque,2026-09-13,ESC-03,almoco,PROTEINAS,Acem Bovino Congelado,KG,86.9,60.2,60.2,0.0,32.90,1980.58,3,Unidade Polo Caruaru,50.0,L-2609-709,2026-11-14,Caixa 20kg
+requisicao_estoque,2026-09-14,HOSP-02,almoco,PROTEINAS,Charque Dianteira,KG,41.3,25.9,25.9,0.0,40.90,1059.31,4,Unidade Vale Petrolina,25.0,L-2609-716,2026-11-16,Peca Vacuo 5kg
+transferencia_unidade,2026-09-14,IND-01,ceia,SECOS,Arroz Parboilizado 1kg,KG,224.1,116.4,83.1,33.3,6.10,710.04,5,Refeitorio Industrial Vitoria,120.0,L-2609-717,2027-03-11,Fardo 30kg
+solicitacao_compra,2026-09-14,IND-01,geral,SECOS,Feijao Carioca,KG,59.2,67.0,0.0,67.0,7.60,509.20,1,Cozinha Central Recife Antigo,80.0,L-2609-718,2027-03-11,Fardo 30kg
+transferencia_unidade,2026-09-15,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,99.9,34.0,34.0,0.0,4.45,151.30,5,Refeitorio Industrial Vitoria,50.0,L-2609-723,2027-03-13,Fardo 30kg
+requisicao_estoque,2026-09-15,IND-01,almoco,SECOS,Farinha de Mandioca,KG,64.4,19.0,19.0,0.0,6.80,129.20,1,Cozinha Central Recife Antigo,35.0,L-2609-724,2027-03-13,Saca 25kg
+solicitacao_compra,2026-09-15,IND-01,geral,SECOS,Azeite Composto,GL,3.6,3.0,0.0,3.0,89.00,267.00,2,Cozinha Satelite Complexo Suape,6.0,L-2609-725,2027-03-13,Galao 5L
+requisicao_estoque,2026-09-16,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,40.7,13.9,13.9,0.0,11.90,165.41,1,Cozinha Central Recife Antigo,18.0,L-2609-730,2026-12-15,Sache/Lata 1kg
+transferencia_unidade,2026-09-16,IND-01,ceia,SECOS,Caldo de Galinha 1kg,UN,12.7,9.6,6.7,2.9,18.50,177.60,2,Cozinha Satelite Complexo Suape,10.0,L-2609-731,2026-12-15,Pote 1kg
+solicitacao_compra,2026-09-16,ESC-03,geral,SECOS,Cafe Tradicional 250g,gl,20.1,11.4,0.0,11.4,12.20,139.08,3,Unidade Polo Caruaru,24.0,L-2609-732,2026-12-15,Pacote 250g
+transferencia_unidade,2026-09-17,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,68.4,36.8,32.5,4.3,18.90,695.52,2,Cozinha Satelite Complexo Suape,60.0,L-2609-737,2026-10-23,Caixa 20kg
+requisicao_estoque,2026-09-17,ESC-03,almoco,PROTEINAS,Acem Bovino Congelado,KG,66.0,60.0,51.6,8.4,32.90,1974.00,3,Unidade Polo Caruaru,50.0,L-2609-738,2026-10-23,Caixa 20kg
+solicitacao_compra,2026-09-17,HOSP-02,geral,PROTEINAS,Coxa com Sobrecoxa,KG,20.8,34.4,0.0,34.4,13.40,460.96,4,Unidade Vale Petrolina,45.0,L-2609-739,2026-10-23,Caixa 20kg
+requisicao_estoque,2026-09-18,ESC-03,almoco,PROTEINAS,Carne Moida Congelada,KG,47.2,32.3,32.3,0.0,21.50,694.45,3,Unidade Polo Caruaru,40.0,L-2609-744,2026-10-25,Pacote 5kg
+requisicao_estoque,2026-09-18,HOSP-02,ceia,PROTEINAS,Charque Dianteira,KG,29.2,25.9,17.2,8.7,40.90,1059.31,4,Unidade Vale Petrolina,25.0,L-2609-745,2026-10-25,Peca Vacuo 5kg
+solicitacao_compra,2026-09-18,IND-01,geral,SECOS,Arroz Parboilizado 1kg,KG,105.8,79.5,0.0,79.5,6.10,484.95,5,Refeitorio Industrial Vitoria,120.0,L-2609-746,2026-12-19,Fardo 30kg
+requisicao_estoque,2026-09-19,HOSP-02,almoco,SECOS,Feijao Carioca,KG,204.9,51.5,51.5,0.0,7.60,391.40,4,Unidade Vale Petrolina,80.0,L-2609-751,2026-12-21,Fardo 30kg
+transferencia_unidade,2026-09-20,IND-01,almoco,SECOS,Azeite Composto,GL,11.1,4.0,4.0,0.0,89.00,356.00,5,Refeitorio Industrial Vitoria,6.0,L-2609-758,2026-12-23,Galao 5L
+requisicao_estoque,2026-09-21,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,38.4,12.9,12.9,0.0,12.20,157.38,1,Cozinha Central Recife Antigo,24.0,L-2609-765,2026-12-25,Pacote 250g
+transferencia_unidade,2026-09-21,IND-01,ceia,PROTEINAS,File de Frango Congelado,KG,127.7,27.5,27.5,0.0,18.90,519.75,2,Cozinha Satelite Complexo Suape,60.0,L-2609-766,2026-10-31,Caixa 20kg
+solicitacao_compra,2026-09-21,ESC-03,geral,PROTEINAS,Acem Bovino Congelado,KG,14.2,27.9,0.0,27.9,32.90,917.91,3,Unidade Polo Caruaru,50.0,L-2609-767,2026-10-31,Caixa 20kg
+transferencia_unidade,2026-09-22,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,60.3,44.7,44.7,0.0,13.40,598.98,2,Cozinha Satelite Complexo Suape,45.0,L-2609-772,2026-11-02,Caixa 20kg
+requisicao_estoque,2026-09-22,ESC-03,almoco,PROTEINAS,Carne Moida Congelada,KG,74.7,20.7,20.7,0.0,21.50,445.05,3,Unidade Polo Caruaru,40.0,L-2609-773,2026-11-02,Pacote 5kg
+solicitacao_compra,2026-09-22,HOSP-02,geral,PROTEINAS,Charque Dianteira,KG,11.9,9.0,0.0,9.0,40.90,368.10,4,Unidade Vale Petrolina,25.0,L-2609-774,2026-11-02,Peca Vacuo 5kg
+requisicao_estoque,2026-09-23,ESC-03,almoco,SECOS,Arroz Parboilizado 1kg,KG,276.0,74.0,74.0,0.0,6.10,451.40,3,Unidade Polo Caruaru,120.0,L-2609-779,2026-12-29,Fardo 30kg
+requisicao_estoque,2026-09-23,HOSP-02,ceia,SECOS,Feijao Carioca,KG,194.1,38.0,38.0,0.0,7.60,288.80,4,Unidade Vale Petrolina,80.0,L-2609-780,2026-12-29,Fardo 30kg
+solicitacao_compra,2026-09-23,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,15.3,21.2,0.0,21.2,4.45,94.34,5,Refeitorio Industrial Vitoria,50.0,L-2609-781,2026-12-29,Fardo 30kg
+requisicao_estoque,2026-09-24,HOSP-02,almoco,SECOS,Farinha de Mandioca,KG,47.5,38.2,38.2,0.0,6.80,259.76,4,Unidade Vale Petrolina,35.0,L-2609-786,2026-12-31,Saca 25kg
+transferencia_unidade,2026-09-24,IND-01,ceia,SECOS,Azeite Composto,GL,15.4,2.0,2.0,0.0,89.00,178.00,5,Refeitorio Industrial Vitoria,6.0,L-2609-787,2026-12-31,Galao 5L
+solicitacao_compra,2026-09-24,IND-01,geral,SECOS,Extrato de Tomate 1kg,UN,8.5,11.6,0.0,11.6,11.90,138.04,1,Cozinha Central Recife Antigo,18.0,L-2609-788,2026-12-31,Sache/Lata 1kg
+transferencia_unidade,2026-09-25,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,23.8,5.6,5.6,0.0,18.50,103.60,5,Refeitorio Industrial Vitoria,10.0,L-2609-793,2027-01-02,Pote 1kg
+requisicao_estoque,2026-09-25,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,63.6,26.6,26.6,0.0,12.20,324.52,1,Cozinha Central Recife Antigo,24.0,L-2609-794,2027-01-02,Pacote 250g
+solicitacao_compra,2026-09-25,IND-01,geral,PROTEINAS,File de Frango Congelado,KG,46.3,45.4,0.0,45.4,18.90,858.06,2,Cozinha Satelite Complexo Suape,60.0,L-2609-795,2026-11-08,Caixa 20kg
+requisicao_estoque,2026-09-26,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,95.3,36.8,36.8,0.0,32.90,1210.72,1,Cozinha Central Recife Antigo,50.0,L-2609-800,2026-11-10,Caixa 20kg
+transferencia_unidade,2026-09-27,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,28.2,30.2,30.2,0.0,40.90,1235.18,2,Cozinha Satelite Complexo Suape,25.0,L-2609-807,2026-11-12,Peca Vacuo 5kg
+requisicao_estoque,2026-09-28,ESC-03,almoco,SECOS,Acucar Cristal 1kg,KG,101.7,42.4,31.7,10.7,4.45,188.68,3,Unidade Polo Caruaru,50.0,L-2609-814,2027-01-08,Fardo 30kg
+requisicao_estoque,2026-09-28,HOSP-02,ceia,SECOS,Farinha de Mandioca,KG,77.5,20.5,18.1,2.4,6.80,139.40,4,Unidade Vale Petrolina,35.0,L-2609-815,2027-01-08,Saca 25kg
+solicitacao_compra,2026-09-28,IND-01,geral,SECOS,Azeite Composto,GL,4.9,7.0,0.0,7.0,89.00,623.00,5,Refeitorio Industrial Vitoria,6.0,L-2609-816,2027-01-08,Galao 5L
+requisicao_estoque,2026-09-29,HOSP-02,almoco,SECOS,Extrato de Tomate 1kg,UN,42.2,8.9,8.9,0.0,11.90,105.91,4,Unidade Vale Petrolina,18.0,L-2609-821,2027-01-10,Sache/Lata 1kg
+transferencia_unidade,2026-09-29,IND-01,ceia,SECOS,Caldo de Galinha 1kg,UN,12.8,5.1,5.1,0.0,18.50,94.35,5,Refeitorio Industrial Vitoria,10.0,L-2609-822,2027-01-10,Pote 1kg
+solicitacao_compra,2026-09-29,IND-01,geral,SECOS,Cafe Tradicional 250g,UN,6.2,29.5,0.0,29.5,12.20,359.90,1,Cozinha Central Recife Antigo,24.0,L-2609-823,2027-01-10,Pacote 250g
+transferencia_unidade,2026-09-30,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,123.9,68.1,68.1,0.0,18.90,1287.09,5,Refeitorio Industrial Vitoria,60.0,L-2609-828,2026-11-18,Caixa 20kg
+requisicao_estoque,2026-09-30,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,104.4,61.1,61.1,0.0,32.90,2010.19,1,Cozinha Central Recife Antigo,50.0,L-2609-829,2026-11-18,Caixa 20kg
+solicitacao_compra,2026-09-30,IND-01,geral,PROTEINAS,Coxa com Sobrecoxa,KG,14.5,45.2,0.0,45.2,13.40,605.68,2,Cozinha Satelite Complexo Suape,45.0,L-2609-830,2026-11-18,Caixa 20kg
+requisicao_estoque,2026-10-01,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,95.9,47.1,47.1,0.0,21.50,1012.65,1,Cozinha Central Recife Antigo,40.0,L-2610-835,2026-11-20,Pacote 5kg
+transferencia_unidade,2026-10-01,IND-01,ceia,PROTEINAS,Charque Dianteira,KG,65.1,16.0,16.0,0.0,40.90,654.40,2,Cozinha Satelite Complexo Suape,25.0,L-2610-836,2026-11-20,Peca Vacuo 5kg
+solicitacao_compra,2026-10-01,ESC-03,geral,SECOS,Arroz Parboilizado 1kg,KG,106.0,137.2,0.0,137.2,6.10,836.92,3,Unidade Polo Caruaru,120.0,L-2610-837,2027-01-14,Fardo 30kg
+transferencia_unidade,2026-10-02,IND-01,almoco,SECOS,Feijao Carioca,KG,201.7,57.3,57.3,0.0,7.60,435.48,2,Cozinha Satelite Complexo Suape,80.0,L-2610-842,2027-01-16,Fardo 30kg
+requisicao_estoque,2026-10-02,ESC-03,almoco,SECOS,Acucar Cristal 1kg,KG,94.6,52.7,52.7,0.0,4.45,234.52,3,Unidade Polo Caruaru,50.0,L-2610-843,2027-01-16,Fardo 30kg
+solicitacao_compra,2026-10-02,HOSP-02,geral,SECOS,Farinha de Mandioca,KG,26.7,29.0,0.0,29.0,6.80,197.20,4,Unidade Vale Petrolina,35.0,L-2610-844,2027-01-16,Saca 25kg
+requisicao_estoque,2026-10-03,ESC-03,almoco,SECOS,Azeite Composto,GL,12.9,4.0,3.2,0.8,89.00,356.00,3,Unidade Polo Caruaru,6.0,L-2610-849,2027-01-18,Galao 5L
+requisicao_estoque,2026-10-04,HOSP-02,almoco,SECOS,Cafe Tradicional 250g,UN,31.7,28.0,28.0,0.0,12.20,341.60,4,Unidade Vale Petrolina,24.0,L-2610-856,2027-01-20,Pacote 250g
+transferencia_unidade,2026-10-05,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,71.9,44.7,44.7,0.0,13.40,598.98,5,Refeitorio Industrial Vitoria,45.0,L-2610-863,2026-11-28,Caixa 20kg
+requisicao_estoque,2026-10-05,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,68.6,38.8,28.0,10.8,21.50,834.20,1,Cozinha Central Recife Antigo,40.0,L-2610-864,2026-11-28,Pacote 5kg
+solicitacao_compra,2026-10-05,IND-01,geral,PROTEINAS,Charque Dianteira,KG,8.1,18.1,0.0,18.1,40.90,740.29,2,Cozinha Satelite Complexo Suape,25.0,L-2610-865,2026-11-28,Peca Vacuo 5kg
+requisicao_estoque,2026-10-06,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,246.5,53.3,38.6,14.7,6.10,325.13,1,Cozinha Central Recife Antigo,120.0,L-2610-870,2027-01-24,Fardo 30kg
+transferencia_unidade,2026-10-06,IND-01,ceia,SECOS,Feijao Carioca,KG,202.4,47.2,47.2,0.0,7.60,358.72,2,Cozinha Satelite Complexo Suape,80.0,L-2610-871,2027-01-24,Fardo 30kg
+solicitacao_compra,2026-10-06,ESC-03,geral,SECOS,Acucar Cristal 1kg,KG,16.0,26.8,0.0,26.8,4.45,119.26,3,Unidade Polo Caruaru,50.0,L-2610-872,2027-01-24,Fardo 30kg
+transferencia_unidade,2026-10-07,IND-01,almoco,SECOS,Farinha de Mandioca,KG,100.6,37.4,25.9,11.5,6.80,254.32,2,Cozinha Satelite Complexo Suape,35.0,L-2610-877,2027-01-26,Saca 25kg
+requisicao_estoque,2026-10-07,ESC-03,almoco,SECOS,Azeite Composto,GL,6.8,6.0,6.0,0.0,89.00,534.00,3,Unidade Polo Caruaru,6.0,L-2610-878,2026-01-10,Galao 5L
+solicitacao_compra,2026-10-07,HOSP-02,geral,SECOS,Extrato de Tomate 1kg,UN,10.6,18.9,0.0,18.9,11.90,224.91,4,Unidade Vale Petrolina,18.0,L-2610-879,2027-01-26,Sache/Lata 1kg
+requisicao_estoque,2026-10-08,ESC-03,almoco,SECOS,Caldo de Galinha 1kg,UN,11.5,12.5,8.2,4.3,18.50,231.25,3,Unidade Polo Caruaru,10.0,L-2610-884,2027-01-28,Pote 1kg
+requisicao_estoque,2026-10-08,HOSP-02,ceia,SECOS,Cafe Tradicional 250g,UN,34.3,28.4,28.4,0.0,12.20,346.48,4,Unidade Vale Petrolina,24.0,L-2610-885,2027-01-28,Pacote 250g
+solicitacao_compra,2026-10-08,IND-01,geral,PROTEINAS,File de Frango Congelado,KG,18.1,45.9,0.0,45.9,18.90,867.51,5,Refeitorio Industrial Vitoria,60.0,L-2610-886,2026-12-04,Caixa 20kg
+requisicao_estoque,2026-10-09,HOSP-02,almoco,PROTEINAS,Acem Bovino Congelado,KG,86.4,35.5,25.9,9.6,32.90,1167.95,4,Unidade Vale Petrolina,50.0,L-2610-891,2026-12-06,Caixa 20kg
+transferencia_unidade,2026-10-09,IND-01,ceia,PROTEINAS,Coxa com Sobrecoxa,KG,114.3,45.1,45.1,0.0,13.40,604.34,5,Refeitorio Industrial Vitoria,45.0,L-2610-892,2026-12-06,Caixa 20kg
+solicitacao_compra,2026-10-09,IND-01,geral,PROTEINAS,Carne Moida Congelada,KG,14.1,46.7,0.0,46.7,21.50,1004.05,1,Cozinha Central Recife Antigo,40.0,L-2610-893,2026-12-06,Pacote 5kg
+transferencia_unidade,2026-10-10,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,33.9,30.4,30.4,0.0,40.90,1243.36,5,Refeitorio Industrial Vitoria,25.0,L-2610-898,2026-12-08,Peca Vacuo 5kg
+requisicao_estoque,2026-10-11,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,58.4,26.9,26.9,0.0,4.45,119.70,1,Cozinha Central Recife Antigo,50.0,L-2610-905,2027-02-03,Fardo 30kg
+transferencia_unidade,2026-10-12,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,41.9,19.0,19.0,0.0,11.90,226.10,2,Cozinha Satelite Complexo Suape,18.0,L-2610-912,2027-02-05,Sache/Lata 1kg
+requisicao_estoque,2026-10-12,ESC-03,almoco,SECOS,Caldo de Galinha 1kg,UN,11.3,8.7,8.7,0.0,18.50,160.95,3,Unidade Polo Caruaru,10.0,L-2610-913,2027-02-05,Pote 1kg
+solicitacao_compra,2026-10-12,HOSP-02,geral,SECOS,Cafe Tradicional 250g,UN,14.4,28.9,0.0,28.9,12.20,352.58,4,Unidade Vale Petrolina,24.0,L-2610-914,2027-02-05,Pacote 250g
+requisicao_estoque,2026-10-13,ESC-03,almoco,PROTEINAS,File de Frango Congelado,KG,99.8,42.6,34.6,8.0,18.90,805.14,3,Unidade Polo Caruaru,60.0,L-2610-919,2026-12-14,Caixa 20kg
+requisicao_estoque,2026-10-13,HOSP-02,ceia,PROTEINAS,Acem Bovino Congelado,KG,66.1,59.6,59.6,0.0,32.90,1960.84,4,Unidade Vale Petrolina,50.0,L-2610-920,2026-12-14,Caixa 20kg
+solicitacao_compra,2026-10-13,IND-01,geral,PROTEINAS,Coxa com Sobrecoxa,KG,21.8,31.2,0.0,31.2,13.40,418.08,5,Refeitorio Industrial Vitoria,45.0,L-2610-921,2026-12-14,Caixa 20kg
+requisicao_estoque,2026-10-14,HOSP-02,almoco,PROTEINAS,Carne Moida Congelada,KG,98.1,30.0,30.0,0.0,21.50,645.00,4,Unidade Vale Petrolina,40.0,L-2610-926,2026-12-16,Pacote 5kg
+transferencia_unidade,2026-10-14,IND-01,ceia,PROTEINAS,Charque Dianteira,KG,37.9,13.2,13.2,0.0,40.90,539.88,5,Refeitorio Industrial Vitoria,25.0,L-2610-927,2026-12-16,Peca Vacuo 5kg
+solicitacao_compra,2026-10-14,IND-01,geral,SECOS,Arroz Parboilizado 1kg,KG,48.9,113.5,0.0,113.5,6.10,692.35,1,Cozinha Central Recife Antigo,120.0,L-2610-928,2027-02-09,Fardo 30kg
+transferencia_unidade,2026-10-15,IND-01,almoco,SECOS,Feijao Carioca,KG,192.5,34.3,26.9,7.4,7.60,260.68,5,Refeitorio Industrial Vitoria,80.0,L-2610-933,2027-02-11,Fardo 30kg
+requisicao_estoque,2026-10-15,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,90.8,61.3,61.3,0.0,4.45,272.79,1,Cozinha Central Recife Antigo,50.0,L-2610-934,2027-02-11,Fardo 30kg
+solicitacao_compra,2026-10-15,IND-01,geral,SECOS,Farinha de Mandioca,KG,28.7,21.6,0.0,21.6,6.80,146.88,2,Cozinha Satelite Complexo Suape,35.0,L-2610-935,2027-02-11,Saca 25kg
+requisicao_estoque,2026-10-16,IND-01,almoco,SECOS,Azeite Composto,GL,15.0,6.0,6.0,0.0,89.00,534.00,1,Cozinha Central Recife Antigo,6.0,L-2610-940,2027-02-13,Galao 5L
+transferencia_unidade,2026-10-16,IND-01,ceia,SECOS,Extrato de Tomate 1kg,UN,48.5,20.7,20.7,0.0,11.90,246.33,2,Cozinha Satelite Complexo Suape,18.0,L-2610-941,2027-02-13,Sache/Lata 1kg
+solicitacao_compra,2026-10-16,ESC-03,geral,SECOS,Caldo de Galinha 1kg,UN,3.4,5.1,0.0,5.1,18.50,94.35,3,Unidade Polo Caruaru,10.0,L-2610-942,2027-02-13,Pote 1kg
+transferencia_unidade,2026-10-17,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,39.9,13.3,13.3,0.0,12.20,162.26,2,Cozinha Satelite Complexo Suape,24.0,L-2610-947,2027-02-15,Pacote 250g
+requisicao_estoque,2026-10-18,ESC-03,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,128.5,45.7,45.7,0.0,13.40,612.38,3,Unidade Polo Caruaru,45.0,L-2610-954,2026-11-24,Caixa 20kg
+requisicao_estoque,2026-10-19,HOSP-02,almoco,SECOS,Arroz Parboilizado 1kg,KG,324.0,92.5,92.5,0.0,6.10,564.25,4,Unidade Vale Petrolina,120.0,L-2610-961,2027-02-19,Fardo 30kg
+transferencia_unidade,2026-10-19,IND-01,ceia,SECOS,Feijao Carioca,KG,209.6,65.5,65.5,0.0,7.60,497.80,5,Refeitorio Industrial Vitoria,80.0,L-2610-962,2027-02-19,Fardo 30kg
+solicitacao_compra,2026-10-19,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,42.6,34.9,0.0,34.9,4.45,155.31,1,Cozinha Central Recife Antigo,50.0,L-2610-963,2027-02-19,Fardo 30kg
+transferencia_unidade,2026-10-20,IND-01,almoco,SECOS,Farinha de Mandioca,KG,92.0,21.4,19.0,2.4,6.80,145.52,5,Refeitorio Industrial Vitoria,35.0,L-2610-968,2027-02-21,Saca 25kg
+requisicao_estoque,2026-10-20,IND-01,almoco,SECOS,Azeite Composto,GL,14.0,6.0,6.0,0.0,89.00,534.00,1,Cozinha Central Recife Antigo,6.0,L-2610-969,2027-02-21,Galao 5L
+solicitacao_compra,2026-10-20,IND-01,geral,SECOS,Extrato de Tomate 1kg,UN,15.2,17.4,0.0,17.4,11.90,207.06,2,Cozinha Satelite Complexo Suape,18.0,L-2610-970,2027-02-21,Sache/Lata 1kg
+requisicao_estoque,2026-10-21,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,27.8,10.5,10.5,0.0,18.50,194.25,1,Cozinha Central Recife Antigo,10.0,L-2610-975,2027-02-23,Pote 1kg
+transferencia_unidade,2026-10-21,IND-01,ceia,SECOS,Cafe Tradicional 250g,UN,61.9,26.0,26.0,0.0,12.20,317.20,2,Cozinha Satelite Complexo Suape,24.0,L-2610-976,2027-02-23,Pacote 250g
+solicitacao_compra,2026-10-21,ESC-03,geral,PROTEINAS,File de Frango Congelado,UN ,33.9,41.5,0.0,41.5,18.90,784.35,3,Unidade Polo Caruaru,60.0,L-2610-977,2026-11-30,Caixa 20kg
+transferencia_unidade,2026-10-22,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,67.1,53.7,53.7,0.0,32.90,1766.73,2,Cozinha Satelite Complexo Suape,50.0,L-2610-982,2026-12-02,Caixa 20kg
+requisicao_estoque,2026-10-22,ESC-03,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,120.6,48.5,48.5,0.0,13.40,649.90,3,Unidade Polo Caruaru,45.0,L-2610-983,2026-12-02,Caixa 20kg
+solicitacao_compra,2026-10-22,HOSP-02,geral,PROTEINAS,Carne Moida Congelada,KG,12.2,14.0,0.0,14.0,21.50,301.00,4,Unidade Vale Petrolina,40.0,L-2610-984,2026-12-02,Pacote 5kg
+requisicao_estoque,2026-10-23,ESC-03,almoco,PROTEINAS,Charque Dianteira,KG,67.4,22.8,22.8,0.0,40.90,932.52,3,Unidade Polo Caruaru,25.0,L-2610-989,2026-12-04,Peca Vacuo 5kg
+requisicao_estoque,2026-10-23,HOSP-02,ceia,SECOS,Arroz Parboilizado 1kg,KG,287.6,118.1,118.1,0.0,6.10,720.41,4,Unidade Vale Petrolina,120.0,L-2610-990,2027-02-27,Fardo 30kg
+solicitacao_compra,2026-10-23,IND-01,geral,SECOS,Feijao Carioca,KG,67.5,35.0,0.0,35.0,7.60,266.00,5,Refeitorio Industrial Vitoria,80.0,L-2610-991,2027-02-27,Fardo 30kg
+requisicao_estoque,2026-10-24,HOSP-02,almoco,SECOS,Acucar Cristal 1kg,KG,105.0,45.0,39.8,5.2,4.45,200.25,4,Unidade Vale Petrolina,50.0,L-2610-996,2027-03-01,Fardo 30kg
+transferencia_unidade,2026-10-25,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,21.8,6.4,6.4,0.0,11.90,76.16,5,Refeitorio Industrial Vitoria,18.0,L-2610-103,2027-03-03,Sache/Lata 1kg
+requisicao_estoque,2026-10-26,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,171.5,33.6,29.9,3.7,18.90,635.04,1,Cozinha Central Recife Antigo,60.0,L-2610-110,2026-12-10,Caixa 20kg
+transferencia_unidade,2026-10-26,IND-01,ceia,PROTEINAS,Acem Bovino Congelado,KG,58.0,55.3,55.3,0.0,32.90,1819.37,2,Cozinha Satelite Complexo Suape,50.0,L-2610-111,2026-12-10,Caixa 20kg
+solicitacao_compra,2026-10-26,ESC-03,geral,PROTEINAS,Coxa com Sobrecoxa,KG,18.3,33.2,0.0,33.2,13.40,444.88,3,Unidade Polo Caruaru,45.0,L-2610-112,2026-12-10,Caixa 20kg
+transferencia_unidade,2026-10-27,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,61.1,44.1,44.1,0.0,21.50,948.15,2,Cozinha Satelite Complexo Suape,40.0,L-2610-117,2026-12-12,Pacote 5kg
+requisicao_estoque,2026-10-27,ESC-03,almoco,PROTEINAS,Charque Dianteira,KG,58.3,12.6,8.2,4.4,40.90,515.34,3,Unidade Polo Caruaru,25.0,L-2610-118,2026-12-12,Peca Vacuo 5kg
+solicitacao_compra,2026-10-27,HOSP-02,geral,SECOS,Arroz Parboilizado 1kg,KG,101.8,92.3,0.0,92.3,6.10,563.03,4,Unidade Vale Petrolina,120.0,L-2610-119,2027-03-07,Fardo 30kg
+requisicao_estoque,2026-10-28,ESC-03,almoco,SECOS,Feijao Carioca,KG,166.4,79.1,79.1,0.0,7.60,601.16,3,Unidade Polo Caruaru,80.0,L-2610-124,2027-03-09,Fardo 30kg
+requisicao_estoque,2026-10-28,HOSP-02,ceia,SECOS,Acucar Cristal 1kg,KG,96.0,46.2,46.2,0.0,4.45,205.59,4,Unidade Vale Petrolina,50.0,L-2610-125,2027-03-09,Fardo 30kg
+solicitacao_compra,2026-10-28,IND-01,geral,SECOS,Farinha de Mandioca,KG,12.1,32.1,0.0,32.1,6.80,218.28,5,Refeitorio Industrial Vitoria,35.0,L-2610-126,2027-03-09,Saca 25kg
+requisicao_estoque,2026-10-29,HOSP-02,almoco,SECOS,Azeite Composto,GL,15.8,7.0,7.0,0.0,89.00,623.00,4,Unidade Vale Petrolina,6.0,L-2610-131,2027-03-11,Galao 5L
+transferencia_unidade,2026-10-29,IND-01,ceia,SECOS,Extrato de Tomate 1kg,UN,30.9,13.5,13.5,0.0,11.90,160.65,5,Refeitorio Industrial Vitoria,18.0,L-2610-132,2027-03-11,Sache/Lata 1kg
+solicitacao_compra,2026-10-29,IND-01,geral,SECOS,Caldo de Galinha 1kg,UN,2.5,7.9,0.0,7.9,18.50,146.15,1,Cozinha Central Recife Antigo,10.0,L-2610-133,2027-03-11,Pote 1kg
+transferencia_unidade,2026-10-30,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,61.9,20.3,17.7,2.6,12.20,247.66,5,Refeitorio Industrial Vitoria,24.0,L-2610-138,2027-03-13,Pacote 250g
+requisicao_estoque,2026-10-30,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,155.5,21.8,21.8,0.0,18.90,412.02,1,Cozinha Central Recife Antigo,60.0,L-2610-139,2026-12-18,Caixa 20kg
+solicitacao_compra,2026-10-30,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,16.6,46.2,0.0,46.2,32.90,1519.98,2,Cozinha Satelite Complexo Suape,50.0,L-2610-140,2026-12-18,Caixa 20kg
+requisicao_estoque,2026-10-31,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,102.4,21.2,21.2,0.0,13.40,284.08,1,Cozinha Central Recife Antigo,45.0,L-2610-145,2026-12-20,Caixa 20kg
+transferencia_unidade,2026-11-01,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,252.8,49.1,61.4,-12.3,6.10,299.51,2,Cozinha Satelite Complexo Suape,120.0,L-2611-152,2027-03-17,Fardo 30kg
+requisicao_estoque,2026-11-02,ESC-03,almoco,SECOS,Farinha de Mandioca,KG,95.5,41.8,41.8,0.0,6.80,284.24,3,Unidade Polo Caruaru,35.0,L-2611-159,2027-03-19,Saca 25kg
+requisicao_estoque,2026-11-02,HOSP-02,ceia,SECOS,Azeite Composto,GL,16.8,7.0,7.0,0.0,89.00,623.00,4,Unidade Vale Petrolina,6.0,L-2611-160,2027-03-19,Galao 5L
+solicitacao_compra,2026-11-02,IND-01,geral,SECOS,Extrato de Tomate 1kg,UN,7.2,8.4,0.0,8.4,11.90,99.96,5,Refeitorio Industrial Vitoria,18.0,L-2611-161,2027-03-19,Sache/Lata 1kg
+requisicao_estoque,2026-11-03,HOSP-02,almoco,SECOS,Caldo de Galinha 1kg,UN,23.3,5.8,5.8,0.0,18.50,107.30,4,Unidade Vale Petrolina,10.0,L-2611-166,2027-03-21,Pote 1kg
+transferencia_unidade,2026-11-03,IND-01,ceia,SECOS,Cafe Tradicional 250g,UN,54.3,9.0,7.5,1.5,12.20,109.80,5,Refeitorio Industrial Vitoria,24.0,L-2611-167,2027-03-21,Pacote 250g
+solicitacao_compra,2026-11-03,IND-01,geral,PROTEINAS,File de Frango Congelado,KG,33.4,65.8,0.0,65.8,18.90,1243.62,1,Cozinha Central Recife Antigo,60.0,L-2611-168,2026-12-26,Caixa 20kg
+transferencia_unidade,2026-11-04,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,111.4,37.7,37.7,0.0,32.90,1240.33,5,Refeitorio Industrial Vitoria,50.0,L-2611-173,2026-12-28,Caixa 20kg
+requisicao_estoque,2026-11-04,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,74.1,16.7,16.7,0.0,13.40,223.78,1,Cozinha Central Recife Antigo,45.0,L-2611-174,2026-12-28,Caixa 20kg
+solicitacao_compra,2026-11-04,IND-01,geral,PROTEINAS,Carne Moida Congelada,KG,25.4,33.5,0.0,33.5,21.50,720.25,2,Cozinha Satelite Complexo Suape,40.0,L-2611-175,2026-12-28,Pacote 5kg
+requisicao_estoque,2026-11-05,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,39.1,23.3,23.3,0.0,40.90,952.97,1,Cozinha Central Recife Antigo,25.0,L-2611-180,2026-12-30,Peca Vacuo 5kg
+transferencia_unidade,2026-11-05,IND-01,ceia,SECOS,Arroz Parboilizado 1kg,KG,302.1,119.0,119.0,0.0,6.10,725.90,2,Cozinha Satelite Complexo Suape,120.0,L-2611-181,2027-03-25,Fardo 30kg
+solicitacao_compra,2026-11-05,ESC-03,geral,SECOS,Feijao Carioca,KG,59.1,28.8,0.0,28.8,7.60,218.88,3,Unidade Polo Caruaru,80.0,L-2611-182,2027-03-25,Fardo 30kg
+transferencia_unidade,2026-11-06,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,127.2,41.1,41.1,0.0,4.45,182.90,2,Cozinha Satelite Complexo Suape,50.0,L-2611-187,2027-03-27,Fardo 30kg
+requisicao_estoque,2026-11-06,ESC-03,almoco,SECOS,Farinha de Mandioca,KG,43.8,34.1,30.1,4.0,6.80,231.88,3,Unidade Polo Caruaru,35.0,L-2611-188,2027-03-27,Saca 25kg
+solicitacao_compra,2026-11-06,HOSP-02,geral,SECOS,Azeite Composto,GL,2.4,6.0,0.0,6.0,89.00,534.00,4,Unidade Vale Petrolina,6.0,L-2611-189,2027-03-27,Galao 5L
+requisicao_estoque,2026-11-07,ESC-03,almoco,SECOS,Extrato de Tomate 1kg,UN,29.3,11.5,11.5,0.0,11.90,136.85,3,Unidade Polo Caruaru,18.0,L-2611-194,2027-03-29,Sache/Lata 1kg
+requisicao_estoque,2026-11-08,HOSP-02,almoco,PROTEINAS,File de Frango Congelado,KG,157.9,53.2,53.2,0.0,18.90,1005.48,4,Unidade Vale Petrolina,60.0,L-2611-201,2027-01-05,Caixa 20kg
+transferencia_unidade,2026-11-09,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,87.7,29.5,22.0,7.5,21.50,634.25,5,Refeitorio Industrial Vitoria,40.0,L-2611-208,2027-01-07,Pacote 5kg
+requisicao_estoque,2026-11-09,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,48.2,13.2,11.9,1.3,40.90,539.88,1,Cozinha Central Recife Antigo,25.0,L-2611-209,2027-01-07,Peca Vacuo 5kg
+solicitacao_compra,2026-11-09,IND-01,geral,SECOS,Arroz Parboilizado 1kg,KG,50.1,44.3,0.0,44.3,6.10,270.23,2,Cozinha Satelite Complexo Suape,120.0,L-2611-210,2027-04-02,Fardo 30kg
+requisicao_estoque,2026-11-10,IND-01,almoco,SECOS,Feijao Carioca,KG,130.5,97.6,83.3,14.3,7.60,741.76,1,Cozinha Central Recife Antigo,80.0,L-2611-215,2027-04-04,Fardo 30kg
+transferencia_unidade,2026-11-10,IND-01,ceia,SECOS,Acucar Cristal 1kg,KG,88.4,51.2,51.2,0.0,4.45,227.84,2,Cozinha Satelite Complexo Suape,50.0,L-2611-216,2027-04-04,Fardo 30kg
+solicitacao_compra,2026-11-10,ESC-03,geral,SECOS,Farinha de Mandioca,KG,25.6,15.5,0.0,15.5,6.80,105.40,3,Unidade Polo Caruaru,35.0,L-2611-217,2027-04-04,Saca 25kg
+transferencia_unidade,2026-11-11,IND-01,almoco,SECOS,Azeite Composto,GL,9.9,5.0,5.0,0.0,89.00,445.00,2,Cozinha Satelite Complexo Suape,6.0,L-2611-222,2027-04-06,Galao 5L
+requisicao_estoque,2026-11-11,ESC-03,almoco,MERCEARIA,Azeite Composto,UN,36.9,19.4,19.4,0.0,11.90,230.86,3,Unidade Polo Caruaru,18.0,L-2611-223,2027-04-06,Frasco 500ml
+solicitacao_compra,2026-11-11,HOSP-02,geral,SECOS,Caldo de Galinha 1kg,UN,5.3,6.2,0.0,6.2,18.50,114.70,4,Unidade Vale Petrolina,10.0,L-2611-224,2027-04-06,Pote 1kg
+requisicao_estoque,2026-11-12,ESC-03,almoco,SECOS,Cafe Tradicional 250g,UN,48.9,18.1,18.1,0.0,12.20,220.82,3,Unidade Polo Caruaru,24.0,L-2611-229,2027-04-08,Pacote 250g
+requisicao_estoque,2026-11-12,HOSP-02,ceia,PROTEINAS,File de Frango Congelado,KG,123.5,72.6,72.6,0.0,18.90,1372.14,4,Unidade Vale Petrolina,60.0,L-2611-230,2027-01-13,Caixa 20kg
+solicitacao_compra,2026-11-12,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,21.8,37.1,0.0,37.1,32.90,1220.59,5,Refeitorio Industrial Vitoria,50.0,L-2611-231,2027-01-13,Caixa 20kg
+requisicao_estoque,2026-11-13,HOSP-02,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,58.1,43.3,43.3,0.0,13.40,580.22,4,Unidade Vale Petrolina,45.0,L-2611-236,2027-01-15,Caixa 20kg
+transferencia_unidade,2026-11-13,IND-01,ceia,PROTEINAS,Carne Moida Congelada,KG,79.2,14.5,14.5,0.0,21.50,311.75,5,Refeitorio Industrial Vitoria,40.0,L-2611-237,2027-01-15,Pacote 5kg
+solicitacao_compra,2026-11-13,IND-01,geral,PROTEINAS,Charque Dianteira,KG,20.2,11.7,0.0,11.7,40.90,478.53,1,Cozinha Central Recife Antigo,25.0,L-2611-238,2027-01-15,Peca Vacuo 5kg
+transferencia_unidade,2026-11-14,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,313.7,80.1,67.8,12.3,6.10,488.61,5,Refeitorio Industrial Vitoria,120.0,L-2611-243,2027-04-12,Fardo 30kg
+requisicao_estoque,2026-11-15,IND-01,almoco,SECOS,Farinha de Mandioca,KG,52.7,33.5,33.5,0.0,6.80,227.80,1,Cozinha Central Recife Antigo,35.0,L-2611-250,2027-04-14,Saca 25kg
+transferencia_unidade,2026-11-16,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,14.6,4.1,4.1,0.0,18.50,75.85,2,Cozinha Satelite Complexo Suape,10.0,L-2611-257,2027-04-16,Pote 1kg
+requisicao_estoque,2026-11-16,ESC-03,almoco,SECOS,Cafe Tradicional 250g,UN,51.2,23.8,18.9,4.9,12.20,290.36,3,Unidade Polo Caruaru,24.0,L-2611-258,2027-04-16,Pacote 250g
+solicitacao_compra,2026-11-16,HOSP-02,geral,PROTEINAS,File de Frango Congelado,KG,22.4,28.2,0.0,28.2,18.90,532.98,4,Unidade Vale Petrolina,60.0,L-2611-259,2026-12-22,Caixa 20kg
+requisicao_estoque,2026-11-17,ESC-03,almoco,PROTEINAS,Acem Bovino Congelado,KG,62.0,60.1,60.1,0.0,32.90,1977.29,3,Unidade Polo Caruaru,50.0,L-2611-264,2026-12-24,Caixa 20kg
+requisicao_estoque,2026-11-17,HOSP-02,ceia,PROTEINAS,Coxa com Sobrecoxa,KG,125.4,29.2,29.2,0.0,13.40,391.28,4,Unidade Vale Petrolina,45.0,L-2611-265,2026-12-24,Caixa 20kg
+solicitacao_compra,2026-11-17,IND-01,geral,PROTEINAS,Carne Moida Congelada,KG,12.8,30.4,0.0,30.4,21.50,653.60,5,Refeitorio Industrial Vitoria,40.0,L-2611-266,2026-12-24,Pacote 5kg
+requisicao_estoque,2026-11-18,HOSP-02,almoco,PROTEINAS,Charque Dianteira,KG,30.5,22.5,22.5,0.0,40.90,920.25,4,Unidade Vale Petrolina,25.0,L-2611-271,2026-12-26,Peca Vacuo 5kg
+transferencia_unidade,2026-11-18,IND-01,ceia,SECOS,Arroz Parboilizado 1kg,KG,308.8,57.4,51.1,6.3,6.10,350.14,5,Refeitorio Industrial Vitoria,120.0,L-2611-272,2027-04-20,Fardo 30kg
+solicitacao_compra,2026-11-18,IND-01,geral,SECOS,Feijao Carioca,KG,33.5,89.8,0.0,89.8,7.60,682.48,1,Cozinha Central Recife Antigo,80.0,L-2611-273,2027-04-20,Fardo 30kg
+transferencia_unidade,2026-11-19,IND-01,almoco,SECOS,Acucar Cristal 1kg,KG,87.8,46.0,40.1,5.9,4.45,204.70,5,Refeitorio Industrial Vitoria,50.0,L-2611-278,2027-04-22,Fardo 30kg
+requisicao_estoque,2026-11-19,IND-01,almoco,SECOS,Farinha de Mandioca,KG,78.1,19.8,19.8,0.0,6.80,134.64,1,Cozinha Central Recife Antigo,35.0,L-2611-279,2027-04-22,Saca 25kg
+solicitacao_compra,2026-11-19,IND-01,geral,SECOS,Azeite Composto,GL,5.0,2.0,0.0,2.0,89.00,178.00,2,Cozinha Satelite Complexo Suape,6.0,L-2611-280,2027-04-22,Galao 5L
+requisicao_estoque,2026-11-20,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,26.7,15.0,15.0,0.0,11.90,178.50,1,Cozinha Central Recife Antigo,18.0,L-2611-285,2027-04-24,Sache/Lata 1kg
+transferencia_unidade,2026-11-20,IND-01,ceia,SECOS,Caldo de Galinha 1kg,UN,25.2,12.2,12.2,0.0,18.50,225.70,2,Cozinha Satelite Complexo Suape,10.0,L-2611-286,2027-04-24,Pote 1kg
+solicitacao_compra,2026-11-20,ESC-03,geral,SECOS,Cafe Tradicional 250g,UN,21.2,10.1,0.0,10.1,12.20,123.22,3,Unidade Polo Caruaru,24.0,L-2611-287,2027-04-24,Pacote 250g
+transferencia_unidade,2026-11-21,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,123.4,71.4,71.4,0.0,18.90,1349.46,2,Cozinha Satelite Complexo Suape,60.0,L-2611-292,2027-01-01,Caixa 20kg
+requisicao_estoque,2026-11-22,ESC-03,almoco,PROTEINAS,Carne Moida Congelada,KG,85.7,34.5,34.5,0.0,21.50,741.75,3,Unidade Polo Caruaru,40.0,L-2611-299,2027-01-03,Pacote 5kg
+requisicao_estoque,2026-11-23,HOSP-02,almoco,SECOS,Feijao Carioca,KG,187.4,58.2,58.2,0.0,7.60,442.32,4,Unidade Vale Petrolina,80.0,L-2611-306,2027-04-30,Fardo 30kg
+transferencia_unidade,2026-11-23,IND-01,ceia,SECOS,Acucar Cristal 1kg,KG,79.6,18.5,18.5,0.0,4.45,82.33,5,Refeitorio Industrial Vitoria,50.0,L-2611-307,2027-04-30,Fardo 30kg
+solicitacao_compra,2026-11-23,IND-01,geral,SECOS,Farinha de Mandioca,KG,11.4,13.3,0.0,13.3,6.80,90.44,1,Cozinha Central Recife Antigo,35.0,L-2611-308,2027-04-30,Saca 25kg
+transferencia_unidade,2026-11-24,IND-01,almoco,SECOS,Azeite Composto,GL,16.5,2.0,2.0,0.0,89.00,178.00,5,Refeitorio Industrial Vitoria,6.0,L-2611-313,2027-05-02,Galao 5L
+requisicao_estoque,2026-11-24,IND-01,almoco,SECOS,Extrato de Tomate 1kg,UN,30.9,8.6,8.6,0.0,11.90,102.34,1,Cozinha Central Recife Antigo,18.0,L-2611-314,2027-05-02,Sache/Lata 1kg
+solicitacao_compra,2026-11-24,IND-01,geral,SECOS,Caldo de Galinha 1kg,UN,7.4,10.9,0.0,10.9,18.50,201.65,2,Cozinha Satelite Complexo Suape,10.0,L-2611-315,2027-05-02,Pote 1kg
+requisicao_estoque,2026-11-25,IND-01,almoco,SECOS,Cafe Tradicional 250g,UN,46.3,18.1,18.1,0.0,12.20,220.82,1,Cozinha Central Recife Antigo,24.0,L-2611-320,2027-05-04,Pacote 250g
+transferencia_unidade,2026-11-25,IND-01,ceia,PROTEINAS,File de Frango Congelado,KG,80.0,66.7,66.7,0.0,18.90,1260.63,2,Cozinha Satelite Complexo Suape,60.0,L-2611-321,2027-01-09,Caixa 20kg
+solicitacao_compra,2026-11-25,ESC-03,geral,PROTEINAS,Acem Bovino Congelado,KG,40.5,45.4,0.0,45.4,32.90,1493.66,3,Unidade Polo Caruaru,50.0,L-2611-322,2027-01-09,Caixa 20kg
+transferencia_unidade,2026-11-26,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,115.9,18.0,18.0,0.0,13.40,241.20,2,Cozinha Satelite Complexo Suape,45.0,L-2611-327,2027-01-11,Caixa 20kg
+requisicao_estoque,2026-11-26,ESC-03,almoco,PROTEINAS,Carne Moida Congelada,KG,75.9,38.7,38.7,0.0,21.50,832.05,3,Unidade Polo Caruaru,40.0,L-2611-328,2027-01-11,Pacote 5kg
+solicitacao_compra,2026-11-26,HOSP-02,geral,PROTEINAS,Charque Dianteira,KG,16.0,30.4,0.0,30.4,40.90,1243.36,4,Unidade Vale Petrolina,25.0,L-2611-329,2027-01-11,Peca Vacuo 5kg
+requisicao_estoque,2026-11-27,ESC-03,almoco,SECOS,Arroz Parboilizado 1kg,KG,193.1,137.8,137.8,0.0,6.10,840.58,3,Unidade Polo Caruaru,120.0,L-2611-334,2027-05-08,Fardo 30kg
+requisicao_estoque,2026-11-27,HOSP-02,ceia,SECOS,Feijao Carioca,KG,202.4,94.7,94.7,0.0,7.60,719.72,4,Unidade Vale Petrolina,80.0,L-2611-335,,Fardo 30kg
+solicitacao_compra,2026-11-27,IND-01,geral,SECOS,Acucar Cristal 1kg,KG,43.9,38.1,0.0,38.1,4.45,169.55,5,Refeitorio Industrial Vitoria,50.0,L-2611-336,2027-05-08,Fardo 30kg
+requisicao_estoque,2026-11-28,HOSP-02,almoco,SECOS,Farinha de Mandioca,KG,39.3,39.1,39.1,0.0,6.80,265.88,4,Unidade Vale Petrolina,35.0,L-2611-341,2027-05-10,Saca 25kg
+transferencia_unidade,2026-11-29,IND-01,almoco,SECOS,Caldo de Galinha 1kg,UN,13.0,7.2,7.2,0.0,18.50,133.20,5,Refeitorio Industrial Vitoria,10.0,L-2611-348,2027-05-12,Pote 1kg
+requisicao_estoque,2026-11-30,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,74.0,57.8,57.8,0.0,32.90,1901.62,1,Cozinha Central Recife Antigo,50.0,L-2611-355,2027-01-19,Caixa 20kg
+transferencia_unidade,2026-11-30,IND-01,ceia,PROTEINAS,Coxa com Sobrecoxa,KG,79.3,23.9,23.9,0.0,13.40,320.26,2,Cozinha Satelite Complexo Suape,45.0,L-2611-356,2027-01-19,Caixa 20kg
+solicitacao_compra,2026-11-30,ESC-03,geral,PROTEINAS,Carne Moida Congelada,KG,34.6,46.5,0.0,46.5,21.50,999.75,3,Unidade Polo Caruaru,40.0,L-2611-357,2027-01-19,Pacote 5kg
+transferencia_unidade,2026-12-01,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,28.0,29.9,29.9,0.0,40.90,1222.91,2,Cozinha Satelite Complexo Suape,25.0,L-2612-362,2027-01-21,Peca Vacuo 5kg
+requisicao_estoque,2026-12-01,ESC-03,almoco,SECOS,Arroz Parboilizado 1kg,KG,150.9,75.5,75.5,0.0,6.10,460.55,3,Unidade Polo Caruaru,120.0,L-2612-363,2027-05-16,Fardo 30kg
+solicitacao_compra,2026-12-01,HOSP-02,geral,SECOS,Feijao Carioca,KG,58.8,34.5,0.0,34.5,7.60,262.20,4,Unidade Vale Petrolina,80.0,L-2612-364,2027-05-16,Fardo 30kg
+requisicao_estoque,2026-12-02,ESC-03,almoco,SECOS,Acucar Cristal 1kg,KG,138.5,62.5,62.5,0.0,4.45,278.13,3,Unidade Polo Caruaru,50.0,L-2612-369,2027-05-18,Fardo 30kg
+requisicao_estoque,2026-12-02,HOSP-02,ceia,SECOS,Farinha de Mandioca,KG,43.4,36.4,36.4,0.0,6.80,247.52,4,Unidade Vale Petrolina,35.0,L-2612-370,2027-05-18,Saca 25kg
+solicitacao_compra,2026-12-02,IND-01,geral,SECOS,Azeite Composto,GL,4.1,2.0,0.0,2.0,89.00,178.00,5,Refeitorio Industrial Vitoria,6.0,L-2612-371,2027-05-18,Galao 5L
+requisicao_estoque,2026-12-03,HOSP-02,almoco,SECOS,Extrato de Tomate 1kg,UN,49.1,10.7,10.7,0.0,11.90,127.33,4,Unidade Vale Petrolina,18.0,L-2612-376,2027-05-20,Sache/Lata 1kg
+transferencia_unidade,2026-12-03,IND-01,ceia,SECOS,Caldo de Galinha 1kg,UN,25.9,4.8,4.8,0.0,18.50,88.80,5,Refeitorio Industrial Vitoria,10.0,L-2612-377,2027-05-20,Pote 1kg
+solicitacao_compra,2026-12-03,IND-01,geral,SECOS,Cafe Tradicional 250g,UN,7.8,14.9,0.0,14.9,12.20,181.78,1,Cozinha Central Recife Antigo,24.0,L-2612-378,2027-05-20,Pacote 250g
+transferencia_unidade,2026-12-04,IND-01,almoco,PROTEINAS,File de Frango Congelado,KG,67.2,35.0,35.0,0.0,18.90,661.50,5,Refeitorio Industrial Vitoria,60.0,L-2612-383,2027-01-27,Caixa 20kg
+requisicao_estoque,2026-12-04,IND-01,almoco,PROTEINAS,Acem Bovino Congelado,KG,102.7,30.1,30.1,0.0,32.90,990.29,1,Cozinha Central Recife Antigo,50.0,L-2612-384,2027-01-27,Caixa 20kg
+solicitacao_compra,2026-12-04,IND-01,geral,PROTEINAS,Coxa com Sobrecoxa,KG,30.7,47.1,0.0,47.1,13.40,631.14,2,Cozinha Satelite Complexo Suape,45.0,L-2612-385,2027-01-27,Caixa 20kg
+requisicao_estoque,2026-12-05,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,94.0,38.5,38.5,0.0,21.50,827.75,1,Cozinha Central Recife Antigo,40.0,L-2612-390,2027-01-29,Pacote 5kg
+transferencia_unidade,2026-12-06,IND-01,almoco,SECOS,Feijao Carioca,KG,177.0,43.1,43.1,0.0,7.60,327.56,2,Cozinha Satelite Complexo Suape,80.0,L-2612-397,2027-05-26,Fardo 30kg
+requisicao_estoque,2026-12-07,ESC-03,almoco,SECOS,Azeite Composto,GL,15.1,6.0,6.0,0.0,89.00,534.00,3,Unidade Polo Caruaru,6.0,L-2612-404,2027-05-28,Galao 5L
+requisicao_estoque,2026-12-07,HOSP-02,ceia,SECOS,Extrato de Tomate 1kg,UN,38.1,10.4,10.4,0.0,11.90,123.76,4,Unidade Vale Petrolina,18.0,L-2612-405,2027-05-28,Sache/Lata 1kg
+solicitacao_compra,2026-12-07,IND-01,geral,SECOS,Caldo de Galinha 1kg,UN,3.7,12.1,0.0,12.1,18.50,223.85,5,Refeitorio Industrial Vitoria,10.0,L-2612-406,2027-05-28,Pote 1kg
+requisicao_estoque,2026-12-08,HOSP-02,almoco,SECOS,Cafe Tradicional 250g,UN,55.8,12.8,12.8,0.0,12.20,156.16,4,Unidade Vale Petrolina,24.0,L-2612-411,2027-05-30,Pacote 250g
+transferencia_unidade,2026-12-08,IND-01,ceia,PROTEINAS,File de Frango Congelado,KG,74.6,38.5,38.5,0.0,18.90,727.65,5,Refeitorio Industrial Vitoria,60.0,L-2612-412,2027-02-04,Caixa 20kg
+solicitacao_compra,2026-12-08,IND-01,geral,PROTEINAS,Acem Bovino Congelado,KG,30.5,44.8,0.0,44.8,32.90,1473.92,1,Cozinha Central Recife Antigo,50.0,L-2612-413,2027-02-04,Caixa 20kg
+transferencia_unidade,2026-12-09,IND-01,almoco,PROTEINAS,Coxa com Sobrecoxa,KG,79.4,46.8,32.9,13.9,13.40,627.12,5,Refeitorio Industrial Vitoria,45.0,L-2612-418,2027-02-06,Caixa 20kg
+requisicao_estoque,2026-12-09,IND-01,almoco,PROTEINAS,Carne Moida Congelada,KG,69.1,44.3,44.3,0.0,21.50,952.45,1,Cozinha Central Recife Antigo,40.0,L-2612-419,2027-02-06,Pacote 5kg
+solicitacao_compra,2026-12-09,IND-01,geral,PROTEINAS,Charque Dianteira,KG,9.6,19.9,0.0,19.9,40.90,813.91,2,Cozinha Satelite Complexo Suape,25.0,L-2612-420,2027-02-06,Peca Vacuo 5kg
+requisicao_estoque,2026-12-10,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,216.5,58.2,58.2,0.0,6.10,355.02,1,Cozinha Central Recife Antigo,120.0,L-2612-425,2027-06-03,Fardo 30kg
+transferencia_unidade,2026-12-10,IND-01,ceia,SECOS,Feijao Carioca,KG,194.4,85.7,85.7,0.0,7.60,651.32,2,Cozinha Satelite Complexo Suape,80.0,L-2612-426,2027-06-03,Fardo 30kg
+solicitacao_compra,2026-12-10,ESC-03,geral,SECOS,Acucar Cristal 1kg,KG,15.7,59.2,0.0,59.2,4.45,263.44,3,Unidade Polo Caruaru,50.0,L-2612-427,2027-06-03,Fardo 30kg
+transferencia_unidade,2026-12-11,IND-01,almoco,SECOS,Farinha de Mandioca,KG,48.2,38.9,38.9,0.0,6.80,264.52,2,Cozinha Satelite Complexo Suape,35.0,L-2612-432,2027-06-05,Saca 25kg
+requisicao_estoque,2026-12-11,ESC-03,almoco,SECOS,Azeite Composto,GL,14.0,2.0,2.0,0.0,89.00,178.00,3,Unidade Polo Caruaru,6.0,L-2612-433,2027-06-05,Galao 5L
+solicitacao_compra,2026-12-11,HOSP-02,geral,SECOS,Extrato de Tomate 1kg,UN,9.3,18.9,0.0,18.9,11.90,224.91,4,Unidade Vale Petrolina,18.0,L-2612-434,2027-06-05,Sache/Lata 1kg
+requisicao_estoque,2026-12-12,ESC-03,almoco,SECOS,Caldo de Galinha 1kg,UN,19.6,7.2,7.2,0.0,18.50,133.20,3,Unidade Polo Caruaru,10.0,L-2612-439,2027-06-07,Pote 1kg
+requisicao_estoque,2026-12-13,HOSP-02,almoco,PROTEINAS,Acem Bovino Congelado,KG,78.3,42.0,29.7,12.3,32.90,1381.80,4,Unidade Vale Petrolina,50.0,L-2612-446,2027-02-14,Caixa 20kg
+transferencia_unidade,2026-12-14,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,39.9,28.6,28.6,0.0,40.90,1169.74,5,Refeitorio Industrial Vitoria,25.0,L-2612-453,2027-02-16,Peca Vacuo 5kg
+requisicao_estoque,2026-12-14,IND-01,almoco,SECOS,Arroz Parboilizado 1kg,KG,332.5,108.7,108.7,0.0,6.10,663.07,1,Cozinha Central Recife Antigo,120.0,L-2612-454,2027-06-11,Fardo 30kg
+solicitacao_compra,2026-12-14,IND-01,geral,SECOS,Feijao Carioca,KG,48.6,70.9,0.0,70.9,7.60,538.84,2,Cozinha Satelite Complexo Suape,80.0,L-2612-455,2027-06-11,Fardo 30kg
+requisicao_estoque,2026-06-28,IND-01,almoco,PROTEINAS,Charque Dianteira,KG,41.1,23.2,18.9,4.3,40.90,948.88,1,Cozinha Central Recife Antigo,25.0,L-2606-170,2026-08-12,Peca Vacuo 5kg
+solicitacao_compra,2026-09-24,IND-01,geral,SECOS,Extrato de Tomate 1kg,UN,8.5,11.6,0.0,11.6,11.90,138.04,1,Cozinha Central Recife Antigo,18.0,L-2609-788,2026-12-31,Sache/Lata 1kg

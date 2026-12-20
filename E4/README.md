@@ -21,7 +21,7 @@ E4/
 
 ## Como rodar
 
-Na raiz do repositório, com os 8 CSVs originais em `dados_brutos/` (os mesmos da E3):
+Na raiz do repositório. Os 8 CSVs originais já estão versionados em `dados_brutos/` (os mesmos da E3):
 
 ```bash
 pip install pandas numpy jupyter

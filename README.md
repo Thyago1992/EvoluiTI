@@ -150,6 +150,7 @@ EvoluiTI/
 ├── README.md
 ├── Dicionário de Dados do GastroCore.md   # Diagnóstico do modelo: 15 tabelas, 211 campos
 ├── gastrocore_consolidado_tratado.xlsx    # 8 CSVs tratados, com legenda e log
+├── dados_brutos/                          # Base de 6 meses: os 8 CSVs originais e o gastrocore_schema.json 2.2.0
 │
 ├── E1/                                    # Compreensão do negócio
 ├── E2/                                    # Exploração em Excel
@@ -163,7 +164,8 @@ EvoluiTI/
 │   └── dados_tratados/                    # Bases analítica e modelável, 8 tabelas limpas e log
 ├── E5/                                    # Análise exploratória (EDA)
 │   ├── E5_eda.ipynb                       # EDA que lê a base da E4 (versão que vale)
-│   ├── resultados/                        # Hipóteses, bivariadas e dias atípicos
+│   ├── E5_relatorio_analitico.md          # Relatório analítico com os gráficos comentados
+│   ├── resultados/                        # Hipóteses, bivariadas, dias atípicos e figs/ (gráficos)
 │   └── EDA_... .ipynb e Relatorio_... .docx  # Versão anterior, mantida para histórico
 ├── E6/                                    # Painel Power BI
 │   ├── E6_Prato_Certo.pbix
@@ -185,6 +187,8 @@ EvoluiTI/
 ## 🗄 Os Dados
 
 > ⚠️ Os dados são **sintéticos**: imitam a operação real, mas não pertencem a clientes.
+
+Os 8 CSVs abaixo e o `gastrocore_schema.json` 2.2.0 estão em [`dados_brutos/`](dados_brutos/), exatamente como vieram do Portal APONTI. Nenhum script altera esses arquivos (a E4 confere o hash SHA-256 no início e no fim).
 
 | CSV                                     | Linhas | O que guarda                                                   |
 |-----------------------------------------|--------|----------------------------------------------------------------|
@@ -225,17 +229,17 @@ cd EvoluiTI
 
 ### 2. Rode o SQL da E3
 
-Coloque os 8 CSVs originais da base de 6 meses em `dados_brutos/` e execute:
+Os 8 CSVs originais da base de 6 meses já estão em `dados_brutos/`. Na raiz do repositório:
 
 ```bash
-mkdir -p dados_brutos dados_tratados
+mkdir -p dados_tratados
 duckdb prato_certo.duckdb < E3/E3_consultas_prato_certo.sql
 ```
 
 No Windows (PowerShell):
 
 ```powershell
-mkdir dados_brutos, dados_tratados
+mkdir dados_tratados
 Get-Content E3\E3_consultas_prato_certo.sql | duckdb prato_certo.duckdb
 ```
 
@@ -245,7 +249,7 @@ Get-Content E3\E3_consultas_prato_certo.sql | duckdb prato_certo.duckdb
 
 ### 3. Rode o notebook da E4
 
-Com os mesmos 8 CSVs em `dados_brutos/`:
+Também lê `dados_brutos/`:
 
 ```bash
 pip install pandas numpy jupyter
@@ -405,13 +409,13 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 
 ## 📌 Pendências
 
-- [ ] Versionar os 8 CSVs da base de 6 meses e o JSON 2.2.0 (`docs/` ainda tem a base da Sprint 1)
+- [x] Versionar os 8 CSVs da base de 6 meses e o JSON 2.2.0 em `dados_brutos/` (`docs/` guarda a base da Sprint 1)
 - [x] Refazer a E4 com a base de 6 meses
 - [x] E5: análise exploratória das hipóteses
 - [x] E5: recalcular tudo direto da base da E4 (`E5/E5_eda.ipynb`)
 - [x] E6: painel no Power BI, com nomes de exibição acentuados, camada Gold, relatório e PEA
-- [ ] Atualizar o relatório analítico da E5 em Word com os resultados do notebook novo
-- [ ] Remover os arquivos vazios `E3/resultados_csv/teste` e `E6/teste`
+- [x] Refazer o relatório analítico da E5 com os resultados do notebook novo (`E5/E5_relatorio_analitico.md`)
+- [x] Remover os arquivos vazios `E3/resultados_csv/teste` e `E6/teste`
 - [ ] Sprint 2: Kardex (`stock_movements`) sem dados; definir a fonte do consumo real diário por unidade
 - [ ] Sprint 3: Previsão de Compras Sazonal; definir o per capita e o estoque válido
 - [ ] Sprint 4: plano de economia em R$ e kg para o Demo Day; definir a meta (o mesmo "prejuízo evitável" do PEA)
@@ -454,7 +458,7 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - 📄 [E4 · README da preparação](E4/README.md)
 - 📄 [E5 · README da análise exploratória](E5/README.md)
 - 📓 [E5 · Notebook da EDA](E5/E5_eda.ipynb)
-- 📄 [E5 · Relatório analítico (versão anterior)](E5/Relatorio_Analitico_EDA_Desperdicio_CMV_Pernambuco.docx)
+- 📄 [E5 · Relatório analítico](E5/E5_relatorio_analitico.md)
 - 📄 [E6 · README do painel](E6/README.md)
 - 📄 [E6 · Relatório do painel (PDF)](E6/E6_relatorio_painel.pdf)
 - 📄 [E6 · Planejamento Estratégico - Analytics (PDF)](E6/E6_PEA_Prato_Certo.pdf)

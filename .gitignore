@@ -1,0 +1,9 @@
+# Saídas geradas ao rodar os scripts na raiz (as cópias versionadas ficam em E3/, E4/ e E6/)
+dados_tratados/
+/dados_gold/
+*.duckdb
+*.duckdb.wal
+
+# Python e Jupyter
+__pycache__/
+.ipynb_checkpoints/
