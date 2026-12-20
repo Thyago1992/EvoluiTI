@@ -1,0 +1,13 @@
+id_insumo,nome_origem,nome_insumo,categoria,grupo,classe_abc_cmv,classe_abc_desvio,ranking_desvio
+1,Acem Bovino em Cubos,Acém Bovino em Cubos,Proteína bovina,Proteínas,A,A,1
+2,Coxa e Sobrecoxa Desossada,Coxa e Sobrecoxa Desossada,Proteína de aves,Proteínas,A,A,2
+3,Peito de Frango Sem Osso,Peito de Frango Sem Osso,Proteína de aves,Proteínas,A,A,3
+4,Alcatra Fatiada p/ Bife,Alcatra Fatiada p/ Bife,Proteína bovina,Proteínas,A,A,4
+5,File de Tilapia Fresco,Filé de Tilápia Fresco,Proteína de peixe,Proteínas,A,A,5
+6,Lombo Suino Fatiado,Lombo Suíno Fatiado,Proteína suína,Proteínas,A,A,6
+7,Batata Inglesa Lisa,Batata Inglesa Lisa,Hortifrúti,Hortifrúti,B,B,7
+8,Feijao Carioca Selecionado,Feijão Carioca Selecionado,Grãos e cereais,Grãos e cereais,B,B,8
+9,Mandioca Manteiga Macaxeira,Mandioca Manteiga Macaxeira,Hortifrúti,Hortifrúti,B,B,9
+10,Abobora Jacarezinho,Abóbora Jacarezinho,Hortifrúti,Hortifrúti,C,B,10
+11,Arroz Parboilizado Tipo 1,Arroz Parboilizado Tipo 1,Grãos e cereais,Grãos e cereais,B,C,11
+12,Tomate Longa Vida,Tomate Longa Vida,Hortifrúti,Hortifrúti,C,C,12

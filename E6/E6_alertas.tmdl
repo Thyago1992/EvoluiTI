@@ -1,0 +1,97 @@
+createOrReplace
+
+	ref table _Medidas
+
+		measure 'Fundo alerta resto' = IF ( [Resto-ingesto (g/pax)] > 35, "#F8D7DA" )
+			displayFolder: 9. Alertas
+
+		measure 'Fundo alerta desvio' = IF ( [Desvio de CMV %] > 0.10, "#F8D7DA" )
+			displayFolder: 9. Alertas
+
+		measure 'Fundo alerta CMV' = SWITCH ( TRUE (), [CMV %] > 0.36, "#F8D7DA", [CMV %] > 0.32, "#FFF3CD" )
+			displayFolder: 9. Alertas
+
+		measure 'Fundo alerta perda' = IF ( [Perda no açougue %] > [Limite de perda % (ponderado)], "#F8D7DA" )
+			displayFolder: 9. Alertas
+
+		measure 'Fundo alerta estoque' = SWITCH ( SELECTEDVALUE ( fato_estoque[status_estoque] ), "Vencido", "#F8D7DA", "Vencendo", "#FFF3CD" )
+			displayFolder: 9. Alertas
+
+		measure 'Fundo alerta risco térmico' = IF ( [Turnos em risco térmico] > 0, "#F8D7DA" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta risco térmico' = IF ( [Turnos em risco térmico] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta fora da faixa' = IF ( [Aferições fora da faixa] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta estoque em risco' = IF ( [Valor em risco] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta abaixo do mínimo' = IF ( [Lotes abaixo do mínimo] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta degelo' = IF ( [Lotes críticos no degelo] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta lotes acima' = IF ( [Lotes acima do limite] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor aferição' = IF ( SUM ( fato_termometria[conforme] ) = 0, "#C62828", "#2E7D32" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor causa' = IF ( SELECTEDVALUE ( fato_desperdicio[causa] ) = "Atraso no transporte (Hot Box)", "#C62828", "#1F4E79" )
+			displayFolder: 9. Alertas
+
+		measure 'Erro de previsão (pax)' = SUM ( fato_cardapio[erro_pax] )
+			formatString: #,0
+			displayFolder: 10. Comensais
+
+		measure 'Taxa de comparecimento %' = DIVIDE ( [Pax servido], [Pax previsto] )
+			formatString: 0.0%
+			displayFolder: 10. Comensais
+
+		measure 'Turnos com erro de 6% ou mais' = CALCULATE ( [Turnos], fato_cardapio[faixa_erro_pax] = "6% ou mais" )
+			formatString: #,0
+			displayFolder: 10. Comensais
+
+		measure 'Pax previsto por dia' = DIVIDE ( [Pax previsto], DISTINCTCOUNT ( fato_cardapio[data] ) )
+			formatString: #,0
+			displayFolder: 10. Comensais
+
+		measure 'Pax servido por dia' = DIVIDE ( [Pax servido], DISTINCTCOUNT ( fato_cardapio[data] ) )
+			formatString: #,0
+			displayFolder: 10. Comensais
+
+		measure 'Ocupação da capacidade %' = DIVIDE ( [Pax servido], SUMX ( SUMMARIZE ( fato_cardapio, fato_cardapio[data], dim_unidade[id_filial], dim_unidade[capacidade_refeicoes_dia] ), dim_unidade[capacidade_refeicoes_dia] ) )
+			formatString: 0.0%
+			displayFolder: 10. Comensais
+
+		measure 'Z resto (g/pax)' = VAR f = SELECTEDVALUE ( fato_cardapio[id_filial] ) VAR tu = SELECTEDVALUE ( fato_cardapio[turno] ) VAR Base = CALCULATETABLE ( fato_cardapio, REMOVEFILTERS ( fato_cardapio ), REMOVEFILTERS ( dim_tempo ), REMOVEFILTERS ( dim_unidade ), REMOVEFILTERS ( dim_turno ), REMOVEFILTERS ( dim_receita ), fato_cardapio[id_filial] = f, fato_cardapio[turno] = tu ) VAR Media = AVERAGEX ( Base, DIVIDE ( fato_cardapio[resto_ingesto_kg] * 1000, fato_cardapio[pax_servido] ) ) VAR DP = STDEVX.P ( Base, DIVIDE ( fato_cardapio[resto_ingesto_kg] * 1000, fato_cardapio[pax_servido] ) ) RETURN IF ( HASONEVALUE ( fato_cardapio[id_filial] ) && HASONEVALUE ( fato_cardapio[turno] ) && HASONEVALUE ( fato_cardapio[data] ), DIVIDE ( [Resto-ingesto (g/pax)] - Media, DP ) )
+			formatString: +0.00;-0.00;0.00
+			displayFolder: 11. Anomalias
+
+		measure 'Z desvio CMV' = VAR f = SELECTEDVALUE ( fato_cardapio[id_filial] ) VAR tu = SELECTEDVALUE ( fato_cardapio[turno] ) VAR Base = CALCULATETABLE ( fato_cardapio, REMOVEFILTERS ( fato_cardapio ), REMOVEFILTERS ( dim_tempo ), REMOVEFILTERS ( dim_unidade ), REMOVEFILTERS ( dim_turno ), REMOVEFILTERS ( dim_receita ), fato_cardapio[id_filial] = f, fato_cardapio[turno] = tu ) VAR Media = AVERAGEX ( Base, DIVIDE ( fato_cardapio[desvio_cmv_reais], fato_cardapio[cmv_orcado_reais] ) ) VAR DP = STDEVX.P ( Base, DIVIDE ( fato_cardapio[desvio_cmv_reais], fato_cardapio[cmv_orcado_reais] ) ) RETURN IF ( HASONEVALUE ( fato_cardapio[id_filial] ) && HASONEVALUE ( fato_cardapio[turno] ) && HASONEVALUE ( fato_cardapio[data] ), DIVIDE ( [Desvio de CMV %] - Media, DP ) )
+			formatString: +0.00;-0.00;0.00
+			displayFolder: 11. Anomalias
+
+		measure 'Anomalias de resto' = COUNTROWS ( FILTER ( SUMMARIZE ( fato_cardapio, fato_cardapio[data], fato_cardapio[id_filial], fato_cardapio[turno] ), [Z resto (g/pax)] > 2 ) )
+			formatString: #,0
+			displayFolder: 11. Anomalias
+
+		measure 'Anomalias de desvio' = COUNTROWS ( FILTER ( SUMMARIZE ( fato_cardapio, fato_cardapio[data], fato_cardapio[id_filial], fato_cardapio[turno] ), [Z desvio CMV] > 2 ) )
+			formatString: #,0
+			displayFolder: 11. Anomalias
+
+		measure 'Fundo alerta Z resto' = IF ( [Z resto (g/pax)] > 2, "#F8D7DA" )
+			displayFolder: 9. Alertas
+
+		measure 'Fundo alerta Z desvio' = IF ( [Z desvio CMV] > 2, "#F8D7DA" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta anomalias resto' = IF ( [Anomalias de resto] > 0, "#C62828" )
+			displayFolder: 9. Alertas
+
+		measure 'Cor alerta anomalias desvio' = IF ( [Anomalias de desvio] > 0, "#C62828" )
+			displayFolder: 9. Alertas
