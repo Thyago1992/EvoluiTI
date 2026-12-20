@@ -164,8 +164,8 @@ EvoluiTI/
 │   └── dados_tratados/                    # Bases analítica e modelável, 8 tabelas limpas e log
 ├── E5/                                    # Análise exploratória (EDA)
 │   ├── E5_eda.ipynb                       # EDA que lê a base da E4 (versão que vale)
-│   ├── resultados/                        # Hipóteses, bivariadas e dias atípicos
-│   ├── E5_relatorio_analitico.docx        # Relatório analítico em Word
+│   ├── E5_relatorio_analitico.md          # Relatório analítico com os gráficos comentados
+│   ├── resultados/                        # Hipóteses, bivariadas, dias atípicos e figs/ (gráficos)
 │   └── EDA_... .ipynb e Relatorio_... .docx  # Versão anterior, mantida para histórico
 ├── E6/                                    # Painel Power BI
 │   ├── E6_Prato_Certo.pbix
@@ -414,7 +414,7 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - [x] E5: análise exploratória das hipóteses
 - [x] E5: recalcular tudo direto da base da E4 (`E5/E5_eda.ipynb`)
 - [x] E6: painel no Power BI, com nomes de exibição acentuados, camada Gold, relatório e PEA
-- [x] Atualizar o relatório analítico da E5 em Word com os resultados do notebook novo (`E5/E5_relatorio_analitico.docx`)
+- [x] Refazer o relatório analítico da E5 com os resultados do notebook novo (`E5/E5_relatorio_analitico.md`)
 - [x] Remover os arquivos vazios `E3/resultados_csv/teste` e `E6/teste`
 - [ ] Sprint 2: Kardex (`stock_movements`) sem dados; definir a fonte do consumo real diário por unidade
 - [ ] Sprint 3: Previsão de Compras Sazonal; definir o per capita e o estoque válido
@@ -458,7 +458,7 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - 📄 [E4 · README da preparação](E4/README.md)
 - 📄 [E5 · README da análise exploratória](E5/README.md)
 - 📓 [E5 · Notebook da EDA](E5/E5_eda.ipynb)
-- 📄 [E5 · Relatório analítico em Word](E5/E5_relatorio_analitico.docx)
+- 📄 [E5 · Relatório analítico](E5/E5_relatorio_analitico.md)
 - 📄 [E6 · README do painel](E6/README.md)
 - 📄 [E6 · Relatório do painel (PDF)](E6/E6_relatorio_painel.pdf)
 - 📄 [E6 · Planejamento Estratégico - Analytics (PDF)](E6/E6_PEA_Prato_Certo.pdf)
