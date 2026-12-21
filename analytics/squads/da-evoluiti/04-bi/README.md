@@ -4,6 +4,7 @@ O painel da Sprint 4 é o da entrega E6: [`E6/E6_Prato_Certo.pbix`](../../../../
 
 | Peça | Onde está |
 | --- | --- |
+| Pitch do projeto (5 slides) | [`EvoluiTI_Pitch_FAP2026.pdf`](EvoluiTI_Pitch_FAP2026.pdf) |
 | Painel Power BI | [`E6/E6_Prato_Certo.pbix`](../../../../E6/E6_Prato_Certo.pbix) |
 | Guia de montagem e medidas | [`E6/README.md`](../../../../E6/README.md) e [`E6/E6_medidas_dax.md`](../../../../E6/E6_medidas_dax.md) |
 | Relatório do painel | [`E6/E6_relatorio_painel.pdf`](../../../../E6/E6_relatorio_painel.pdf) |
@@ -23,5 +24,7 @@ Hoje o `.pbix` lê a Gold pelos CSVs de `E6/dados_gold/`. Para cumprir "conectad
 As views da Sprint 3 (`03-gold-ml/`) também podem entrar no painel pelo mesmo conector.
 
 ## Pendente: Demo Day
+
+O [pitch do projeto](EvoluiTI_Pitch_FAP2026.pdf) apresenta o desafio, o aprendizado, o planejado e o realizado, a solução proposta (controle de perdas por turno) e os próximos passos. Ele ainda não traz o plano de economia.
 
 A sprint pede uma apresentação de 5 minutos para a diretoria da Bondegusto, com um **plano quantificado de economia em R$ e kg**. O plano depende de definir a meta de economia (por exemplo: trazer todos os turnos para 35 g de resto e o FC real de volta ao da ficha).

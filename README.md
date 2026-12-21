@@ -116,7 +116,7 @@ As entregas E1 a E6 seguem o roteiro do APONTI. As sprints da CESIC ficam em `an
 | 1 · Diagnóstico, Dicionário e Data Quality Gate | [`01-quality/`](analytics/squads/da-evoluiti/01-quality/) | `dq_gate.py` com PB ≥ PL, FC ≥ 1, vencidos, ruptura e chaves órfãs; dicionário em `Dicionário de Dados do GastroCore.md` | ✅ |
 | 2 · Medallion e Star Schema | [`02-star-schema/`](analytics/squads/da-evoluiti/02-star-schema/) | Schema `analytics` no PostgreSQL, idempotente (`IF NOT EXISTS` e `ON CONFLICT`) | ✅ · Kardex pendente |
 | 3 · Gold, Views e Algoritmos | [`03-gold-ml/`](analytics/squads/da-evoluiti/03-gold-ml/) | `vw_cmv_planejado_vs_real`, desperdício e conformidade térmica, Curva ABC 80/15/5, Z-Score | ✅ · previsão de compras pendente |
-| 4 · BI Executivo e Demo Day | [`04-bi/`](analytics/squads/da-evoluiti/04-bi/) | Painel Power BI da E6 e como ligá-lo ao schema `analytics` | ✅ · plano de economia pendente |
+| 4 · BI Executivo e Demo Day | [`04-bi/`](analytics/squads/da-evoluiti/04-bi/) | Painel Power BI da E6, como ligá-lo ao schema `analytics` e o [pitch do projeto](analytics/squads/da-evoluiti/04-bi/EvoluiTI_Pitch_FAP2026.pdf) | ✅ · plano de economia pendente |
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -181,7 +181,7 @@ EvoluiTI/
     ├── 01-quality/                        # Sprint 1: EDA de qualidade e Data Quality Gate (dq_gate.py)
     ├── 02-star-schema/                    # Sprint 2: schema analytics no PostgreSQL
     ├── 03-gold-ml/                        # Sprint 3: views, Curva ABC e Z-Score
-    └── 04-bi/                             # Sprint 4: painel e conexão ao analytics
+    └── 04-bi/                             # Sprint 4: pitch, painel e conexão ao analytics
 ```
 
 ## 🗄 Os Dados
@@ -468,6 +468,7 @@ Na planilha `gastrocore_consolidado_tratado.xlsx`:
 - 📄 [Sprint 2 · Star schema `analytics` no PostgreSQL](analytics/squads/da-evoluiti/02-star-schema/README.md)
 - 📄 [Sprint 3 · Views Gold, Curva ABC e Z-Score](analytics/squads/da-evoluiti/03-gold-ml/README.md)
 - 📄 [Sprint 4 · BI Executivo](analytics/squads/da-evoluiti/04-bi/README.md)
+- 🎤 [Sprint 4 · Pitch do projeto (PDF)](analytics/squads/da-evoluiti/04-bi/EvoluiTI_Pitch_FAP2026.pdf)
 - 📄 [Perguntas para a nutricionista RT](analytics/squads/da-evoluiti/01-quality/perguntas_rt.md)
 
 ## 📝 Licença
